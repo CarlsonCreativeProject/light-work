@@ -16,7 +16,7 @@ Light Work analyzes photos locally. The [MediaPipe Tasks notice](https://pypi.or
 
 ## Install
 
-1. Download `Light-Work-0.1.1.dmg` and `SHA256SUMS.txt` from the same GitHub release. In Terminal, type `shasum -a 256`, add a space, drag the disk image into Terminal and press Return. Compare the result with the line for `Light-Work-0.1.0.dmg` in `SHA256SUMS.txt`. Stop if they differ.
+1. Download `Light-Work-0.1.1.dmg` and `SHA256SUMS.txt` from the same GitHub release. In Terminal, type `shasum -a 256`, add a space, drag the disk image into Terminal and press Return. Compare the result with the line for `Light-Work-0.1.1.dmg` in `SHA256SUMS.txt`. Stop if they differ.
 2. Open the disk image. Drag **Light Work** (the folder with the app icon) to **Applications**. Wait for copying to finish, then eject the disk image. Keep the app, plug-in, helper and models together in that folder. If you already have a copy, finish any retained sessions and preserve your old folder before installing.
 3. In Lightroom Classic, open **File → Plug-in Manager → Add**. Choose **Applications → Light Work → Lightwork.lrplugin**. Enable only one Light Work entry.
 4. In Library, select a test copy and choose **Library → Plug-in Extras → Open in Light Work**. Check **Light Work → About Light Work** for the version.
