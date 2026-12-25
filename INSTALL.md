@@ -1,6 +1,6 @@
 # Install Light Work for Lightroom Classic
 
-These instructions apply to a published beta disk image. During development, see [Building Light Work](BUILDING.md).
+These instructions cover the 0.1.0 beta, build 38. For a local build, see [Building Light Work](BUILDING.md).
 
 Light Work helps studio photographers clean up backgrounds while keeping control of the subject, edges and shadows. Start with Lightroom’s rendering, review the batch in Grid and fine-tune individual photos in Retouch. Return approved versions to the catalog beside your originals.
 
@@ -16,11 +16,15 @@ Light Work analyzes photos locally. The [MediaPipe Tasks notice](https://pypi.or
 
 ## Install
 
-1. Download `Light-Work-0.1.0.dmg` from the project’s GitHub Releases page and compare its SHA-256 checksum with the one in the release. In Terminal, type `shasum -a 256`, add a space, drag the downloaded file into Terminal and press Return. If the values differ, stop.
+1. Download `Light-Work-0.1.0.dmg` and `SHA256SUMS.txt` from the same GitHub release. In Terminal, type `shasum -a 256`, add a space, drag the disk image into Terminal and press Return. Compare the result with the line for `Light-Work-0.1.0.dmg` in `SHA256SUMS.txt`. Stop if they differ.
 2. Open the disk image. Drag **Light Work** (the folder with the app icon) to **Applications**. Wait for copying to finish, then eject the disk image. Keep the app, plug-in, helper and models together in that folder. If you already have a copy, finish any retained sessions and preserve your old folder before installing.
 3. In Lightroom Classic, open **File → Plug-in Manager → Add**. Choose **Applications → Light Work → Lightwork.lrplugin**. Enable only one Light Work entry.
 4. In Library, select a test copy and choose **Library → Plug-in Extras → Open in Light Work**. Check **Light Work → About Light Work** for the version.
 5. Inspect the selection and cleanup. Approve a photo, choose **Save Approved to Lightroom** and start with 16-bit TIFF. Verify the returned file before closing the session.
+
+## Source and library replacements
+
+The [matching source archives](README.md#matching-source-and-downloads) belong with the same beta download. The installed folder contains `Notices`. For compatible Qt library replacements, see [library replacement instructions](THIRD-PARTY-NOTICES.md#qt-and-library-replacement). Keep the original app for recovery.
 
 ## Recovery and removal
 

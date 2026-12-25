@@ -2,7 +2,7 @@
 
 Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The current MLX libraries target macOS 27.0. The rehearsal ran on 27.2.1. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
 
-**Scope.** You can run source tests, use the standalone engine or build an internal rehearsal. The public build is blocked pending reviewed artifacts, notices and redistribution decisions. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
+**Scope.** The first five sections cover development and internal rehearsals. For the build 38 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
 
 ## 1. Prepare local dependencies
 
@@ -110,8 +110,62 @@ Keep the application, Lightroom plug-in, `LightworkVision` and `models` together
 
 The image and its verification files are for internal testing only. The launcher and helper are locally signed. This developer route does not establish distribution rights, notarization, clean-machine compatibility or live Lightroom delivery.
 
-## Release gate
+## Build from release archives
 
-The default [macOS build](StudioBackdrop/packaging/macos.sh) requires a trusted standalone Python bootstrap, a new output directory and reviewed local artifacts. The [input verifier](StudioBackdrop/packaging/release_inputs.py) requires an arm64 Python archive, engine source hashes, pinned desktop and detector wheel sets including transitive dependencies, model clearances and reviewed notices. The [manifest](StudioBackdrop/packaging/components.json) intentionally leaves these unresolved. The [release image script](StudioBackdrop/packaging/release_dmg.py) rejects rehearsal output and repeats verification against the release fingerprint. Neither route publishes anything.
+These instructions describe the 0.1.0 build 38 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
 
-Before distribution, verify the actual extracted installer on a clean system, including offline startup, Lightroom delivery and recovery, batch quality, native-library obligations and the corresponding source for the shipped version.
+### Verify and unpack
+
+Start in a directory containing the three source archives and `SHA256SUMS.txt`. Check each archive before extracting it. The disk image is optional for building.
+
+~~~sh
+set -e
+for archive in Light-Work-0.1.0-{source.tar.gz,runtime-sources.tar.gz,YOLO11n-pose-source.zip}; do
+  grep -F "  $archive" SHA256SUMS.txt | shasum -a 256 -c
+done
+python3.12 -I -B -c 'import platform, sys; assert platform.machine() == "arm64" and sys.version_info[:3] == (3, 12, 16)'
+work="$(mktemp -d)"
+work="$(cd "$work" && pwd -P)"
+mkdir "$work/source" "$work/runtime" "$work/pose"
+tar -xzf Light-Work-0.1.0-source.tar.gz -C "$work/source"
+tar -xzf Light-Work-0.1.0-runtime-sources.tar.gz -C "$work/runtime"
+unzip -q Light-Work-0.1.0-YOLO11n-pose-source.zip -d "$work/pose"
+(cd "$work/pose/YOLO-source" && shasum -a 256 -c SHA256SUMS.txt)
+(cd "$work/runtime/Runtime" && shasum -a 256 -c SHA256SUMS.txt)
+manifest="$(find "$work/source" -path '*/StudioBackdrop/packaging/components.json' -type f)"
+test -f "$manifest"
+source_root="${manifest%/StudioBackdrop/packaging/components.json}"
+~~~
+
+Confirm all three archive names report `OK`. The pose archive documents the conversion. Use the exact published ONNX file for the build, since a new export may differ.
+
+### Restore the pinned inputs
+
+Follow [model provisioning](MODEL-FILES.md#verify-before-installation) for all six files, using `$source_root` as the repository root. Place the verified files in `$source_root/Code-Only-Method/studio-backdrop/models`. If you have the matching installation, copy the four selector files from `models` and U²-Net and LaMa from `Light Work.app/Contents/Resources/StudioBackdrop/models`, then run the same checks.
+
+The runtime archive supplies the two custom OpenCV wheels, `engine-0.1.0.json` and reviewed notice texts in `Artifacts`. From the directory containing `restore-inputs.py`, run the connected preparation step below. It fetches the remaining public PyPI wheels by filename and SHA-256 from the [component manifest](StudioBackdrop/packaging/components.json). It also downloads and verifies the [Astral Python archive](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) and repacks it for the builder.
+
+~~~sh
+cd "$work/runtime"
+python3.12 -I -B restore-inputs.py "$manifest"
+artifacts="$work/runtime/Artifacts"
+~~~
+
+The input archive is `cpython-3.12.16+20261215-aarch64-apple-darwin-install_only.tar.gz` with SHA-256 `8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4`. Repacking removes the leading `python/` directory so `bin/python3.12` is at the root, preserving entry order, contents, modes and relative links. The gzip header uses an empty filename and zero timestamp. The resulting `python-3.12.16-astral-20261215-macos-arm64.tar.gz` must match the manifest hash `e39084fa888b620aa728e78eadfdd1dd77b84079fd85d2dc731fdd3dc358d720`. Stop if any input fails verification.
+
+### Build and verify the disk image
+
+The [input verifier](StudioBackdrop/packaging/release_inputs.py) checks the models, source inventory, notices, approvals and pinned wheel sets. It installs offline into isolated environments. The [release image script](StudioBackdrop/packaging/release_dmg.py) checks the build fingerprint, creates the image locally and verifies the extracted installation.
+
+~~~sh
+cd "$source_root"
+bootstrap="$(python3.12 -I -B -c 'import sys; print(sys.executable)')"
+STUDIO_RELEASE_BOOTSTRAP="$bootstrap" STUDIO_RELEASE_ARTIFACTS="$artifacts" \
+  bash StudioBackdrop/packaging/macos.sh "$work/build"
+PYTHONPATH="$source_root/Code-Only-Method/studio-backdrop/src" \
+  "$work/build/desktop/bin/python" -B -m StudioBackdrop.packaging.release_dmg \
+  --build "$work/build" --artifacts "$artifacts" --output "$work/image"
+(cd "$work/image" && shasum -a 256 -c Light-Work-0.1.0.dmg.sha256)
+~~~
+
+The local image is `$work/image/Light-Work-0.1.0.dmg`. Its checksum verifies this build. Signing and image metadata can vary. For a downloaded image use the release’s `SHA256SUMS.txt`. Check the actual installer on a clean Mac, including offline startup, Lightroom delivery and session recovery. See [third-party notices](THIRD-PARTY-NOTICES.md#qt-and-library-replacement) for library replacements.

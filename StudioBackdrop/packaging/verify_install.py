@@ -25,7 +25,7 @@ def check_names(directory, names):
         raise ValueError(f"Unexpected contents in {directory}")
 
 
-def fingerprint(root, *, folder_icon=False):
+def fingerprint(root, *, folder_icon=False, release=False):
     """Record files and relative links, including executable permissions."""
     entries = {}
     if folder_icon:
@@ -37,6 +37,8 @@ def fingerprint(root, *, folder_icon=False):
         if folder_icon and name == "Icon\r":
             continue
         if path.name in {".DS_Store", "private-developer-build", "private-model-directory.txt"}:
+            raise ValueError(f"Forbidden file: {name}")
+        if release and path.name == "direct_url.json":
             raise ValueError(f"Forbidden file: {name}")
         if path.is_symlink():
             link = os.readlink(path)
@@ -106,7 +108,7 @@ def verify(root, *, release=False):
     if folder_icon:
         required_directories.append("Icon\r")
     check_names(root, required_directories)
-    entries = fingerprint(root, folder_icon=folder_icon)
+    entries = fingerprint(root, folder_icon=folder_icon, release=release)
     verify_license_payload(root / APP)
     plugin = root / PLUGIN
     check_names(plugin, [f"{name}.lua" for name in preflight._PLUGIN_FILES])

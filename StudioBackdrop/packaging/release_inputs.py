@@ -221,9 +221,15 @@ def install_wheels(python, artifacts, wheels, destination, environment):
                    env=environment, check=True)
     interpreter = destination / "bin/python"
     pip = next(path for path in wheels if path.lower().startswith("pip-"))
+    # Pip executes from this wheel before it can check the requirements hashes.
+    with (artifacts / pip).open("rb") as wheel:
+        if hashlib.file_digest(wheel, "sha256").hexdigest() != wheels[pip]:
+            raise ValueError("Invalid bootstrap pip wheel SHA-256.")
     requirements = destination / "requirements.lock"
+    # Direct URL requirements embed the local artifact path in dist-info.
+    # Use the verified wheel names and versions with an offline wheel directory.
     requirements.write_text("".join(
-        f"{(artifacts / name).as_uri()} --hash=sha256:{digest}\n"
+        f"{name.split('-')[0]}=={name.split('-')[1]} --hash=sha256:{digest}\n"
         for name, digest in wheels.items()
     ))
     # Bootstrap pip from its verified wheel without invoking ensurepip or
@@ -236,7 +242,7 @@ def install_wheels(python, artifacts, wheels, destination, environment):
     subprocess.run([
         interpreter, "-I", "-B", "-c", bootstrap, artifacts / pip,
         "--isolated", "--disable-pip-version-check", "install",
-        "--no-index", "--no-cache-dir", "--only-binary=:all:", "--require-hashes",
+        "--no-index", "--find-links", artifacts, "--no-cache-dir", "--only-binary=:all:", "--require-hashes",
         "--no-deps", "-r", requirements,
     ], env=environment, check=True)
     subprocess.run([interpreter, "-I", "-B", "-m", "pip", "--disable-pip-version-check", "check"],

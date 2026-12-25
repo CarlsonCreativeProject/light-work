@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -62,7 +63,17 @@ def test_reject_ffmpeg_files_and_native_dependencies(tmp_path, name):
         check_codecs.check_codec_name(f"@rpath/{library.name}")
 
 
-def test_provisioning_refuses_current_inventory_before_creating_output(tmp_path):
+@pytest.fixture
+def uncleared_manifest():
+    manifest = json.loads(models.COMPONENTS.read_text())
+    manifest["core"]["redistribution"] = {}
+    return manifest
+
+
+def test_provisioning_refuses_uncleared_inventory_before_creating_output(
+    tmp_path, monkeypatch, uncleared_manifest
+):
+    monkeypatch.setattr(models, "load_components", lambda: uncleared_manifest)
     target = tmp_path / "build"
     with pytest.raises(ValueError, match="redistribution"):
         release_inputs.provision(tmp_path, target)
@@ -89,6 +100,7 @@ def test_product_gate_requires_every_model_and_both_build_toolchains(tmp_path, m
     with pytest.raises(ValueError, match="LaMa"):
         release_inputs.verified_inputs(manifest, tmp_path)
     manifest["lama"] = {**release_inputs.LAMA, "redistribution": clearance}
+    manifest.pop("build", None)
     with pytest.raises(ValueError, match="build lock"):
         release_inputs.verified_inputs(manifest, tmp_path)
     manifest["build"] = {release_inputs.TARGET: {"desktop": [], "vision": []}}
@@ -195,10 +207,19 @@ def test_build_uses_distinct_interpreters_and_copies_only_reviewed_inputs(tmp_pa
     assert len(list((output / "install/Lightwork.lrplugin").iterdir())) == 6
 
 
-def test_release_shell_fails_before_creating_output(tmp_path):
+def test_release_shell_fails_before_creating_output(tmp_path, uncleared_manifest):
+    # The isolated bootstrap reads its own manifest beside the copied scripts.
+    studio = tmp_path / "StudioBackdrop"
+    for name in ("packaging/macos.sh", "packaging/release_inputs.py",
+                 "app/models.py", "app/version.py", "app/general_remove.py"):
+        target = studio / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(release_inputs.STUDIO / name, target)
+    (studio / "packaging/components.json").write_text(json.dumps(uncleared_manifest))
     destination = tmp_path / "release"
     result = subprocess.run(
         ["bash", "StudioBackdrop/packaging/macos.sh", destination],
+        cwd=tmp_path,
         env={"PATH": "/usr/bin:/bin", "STUDIO_RELEASE_ARTIFACTS": str(tmp_path),
              "STUDIO_RELEASE_BOOTSTRAP": sys.executable},
         capture_output=True, text=True,
@@ -215,6 +236,7 @@ def test_rehearsal_refuses_existing_destination(tmp_path):
     sentinel.write_text("keep")
     result = subprocess.run(
         ["bash", "StudioBackdrop/packaging/macos.sh", destination],
+        cwd=release_inputs.STUDIO.parent,
         env={"PATH": "/usr/bin:/bin", "STUDIO_BUILD_MODE": "rehearsal"},
         capture_output=True,
     )
@@ -244,6 +266,16 @@ def test_fingerprint_records_relative_links_and_rejects_escapes(tmp_path):
         verify_install.fingerprint(root)
 
 
+@pytest.mark.parametrize("bundle", ["Light Work.app/Contents/Resources", "LightworkVision/_internal"])
+def test_fingerprint_rejects_local_wheel_metadata(tmp_path, bundle):
+    metadata = tmp_path / bundle / "numpy-2.5.5.dist-info/direct_url.json"
+    metadata.parent.mkdir(parents=True)
+    metadata.write_text(json.dumps({"url": (tmp_path / "wheel.whl").as_uri()}))
+    assert metadata.relative_to(tmp_path).as_posix() in verify_install.fingerprint(tmp_path)
+    with pytest.raises(ValueError, match="Forbidden file: .*direct_url.json"):
+        verify_install.fingerprint(tmp_path, release=True)
+
+
 def test_wheels_are_provisioned_offline_with_hashes(tmp_path, monkeypatch):
     calls = []
 
@@ -254,12 +286,20 @@ def test_wheels_are_provisioned_offline_with_hashes(tmp_path, monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", record)
     destination = tmp_path / "venv"
-    wheels = {"pip-1-py3-none-any.whl": "a" * 64, "dependency-1-py3-none-any.whl": "b" * 64}
+    pip = tmp_path / "pip-1-py3-none-any.whl"
+    pip.write_bytes(b"fixture")
+    digest = hashlib.sha256(pip.read_bytes()).hexdigest()
+    wheels = {pip.name: digest, "opencv_contrib_python-1+local.3-py3-none-any.whl": "b" * 64}
     release_inputs.install_wheels("python", tmp_path, wheels, destination, {})
     assert "--without-pip" in calls[0]
     assert {"--no-index", "--no-deps", "--only-binary=:all:", "--require-hashes"} <= set(calls[1])
+    assert calls[1][calls[1].index("--find-links") + 1] == tmp_path
     assert calls[2][-1] == "check"
     assert (destination / "requirements.lock").read_text().splitlines() == [
-        f"{(tmp_path / filename).as_uri()} --hash=sha256:{digest}"
-        for filename, digest in wheels.items()
+        f"pip==1 --hash=sha256:{digest}",
+        f"opencv_contrib_python==1+local.3 --hash=sha256:{'b' * 64}",
     ]
+    pip.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="bootstrap pip wheel SHA-256"):
+        release_inputs.install_wheels("python", tmp_path, wheels, tmp_path / "second", {})
+    assert len(calls) == 4

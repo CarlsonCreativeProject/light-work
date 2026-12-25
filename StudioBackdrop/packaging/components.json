@@ -1,311 +1,1146 @@
 {
-  "schema": 1,
+  "artifact_hash_format": {
+    "entry_shape": {
+      "platform": {
+        "artifact filename": "SHA-256"
+      }
+    },
+    "platforms": [
+      "macos-arm64",
+      "windows-x64"
+    ],
+    "status": "macOS arm64 for the public AGPL-3.0-only release with the accompanying notices, application and third-party sources. No other target reviewed."
+  },
+  "build": {
+    "macos-arm64": {
+      "additional": [
+        {
+          "hashes": {
+            "macos-arm64": {
+              "altgraph-0.17.5-py2.py3-none-any.whl": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597"
+            }
+          },
+          "name": "altgraph",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/altgraph/0.17.5/",
+          "version": "0.17.5"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "flatbuffers-26.12.11-py3-none-any.whl": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"
+            }
+          },
+          "name": "flatbuffers",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0. Retain Google terms for both pins. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/flatbuffers/26.12.11/",
+          "version": "26.12.11"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "llvmlite-0.50.0-cp312-cp312-macosx_12_0_arm64.whl": "55f50a6b7c0b8de88b05d6bc407d70a60486ce024013997dc97e202bd187c75b"
+            }
+          },
+          "name": "llvmlite",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-2-Clause and Apache-2.0 with LLVM exception. Retain third-party texts."
+          },
+          "source": "https://pypi.org/project/llvmlite/0.50.0/",
+          "version": "0.50.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "macholib-1.16.4-py2.py3-none-any.whl": "da1a3fa8266e30f0ce7e97c6a54eefaae8edd1e5f86f3eb8b95457cae90265ea"
+            }
+          },
+          "name": "macholib",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/macholib/1.16.4/",
+          "version": "1.16.4"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "ml_dtypes-0.7.0-cp312-cp312-macosx_10_13_universal2.whl": "3cfe29fc79a00f4555c5319a32c549c10ec075ec888974ab4c0a59598e1f0f48"
+            }
+          },
+          "name": "ml_dtypes",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0 and MPL-2.0 for Eigen. Include ml_dtypes source archive with Eigen and the license texts."
+          },
+          "source": "https://pypi.org/project/ml_dtypes/0.7.0/",
+          "version": "0.7.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "numba-0.68.1-cp312-cp312-macosx_12_0_arm64.whl": "7de5e5d00e6c8967fc861be2a015eb8ad701ab3cf65d7f4a2c4d950990cf65d3"
+            }
+          },
+          "name": "numba",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD per wheel license and included third-party texts."
+          },
+          "source": "https://pypi.org/project/numba/0.68.1/",
+          "version": "0.68.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+            }
+          },
+          "name": "packaging",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0 or BSD-2-Clause. Retain both texts."
+          },
+          "source": "https://pypi.org/project/packaging/26.4/",
+          "version": "26.4"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "protobuf-7.37.0-cp310-abi3-macosx_10_9_universal2.whl": "707d3e47a92fa0756dba406fef964afd19b43983dbeb95fda408c9915b78cd18"
+            }
+          },
+          "name": "protobuf",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-3-Clause per included wheel license."
+          },
+          "source": "https://pypi.org/project/protobuf/7.37.0/",
+          "version": "7.37.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "pygments-2.21.0-py3-none-any.whl": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+            }
+          },
+          "name": "pygments",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-2-Clause per included wheel license and third-party notices."
+          },
+          "source": "https://pypi.org/project/pygments/2.21.0/",
+          "version": "2.21.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "pyinstaller-6.22.3-py3-none-macosx_10_13_universal2.whl": "052f4a1cd4f81092ccb7a18fe8ebc9ecf832a5917317e39fb3775af4e959b253"
+            }
+          },
+          "name": "pyinstaller",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "GPL-2.0-or-later with bootloader exception for combined executables. Apache-2.0 runtime hooks. See included COPYING. Supply unchanged source separately."
+          },
+          "source": "https://pypi.org/project/pyinstaller/6.22.3/",
+          "version": "6.22.3"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b"
+            }
+          },
+          "name": "pyinstaller_hooks_contrib",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0 hooks and GPL build tools. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/pyinstaller_hooks_contrib/2026.11/",
+          "version": "2026.11"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
+            }
+          },
+          "name": "setuptools",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT and bundled vendor licenses. Retain vendor notices and provide source including vendored modules."
+          },
+          "source": "https://pypi.org/project/setuptools/84.2.1/",
+          "version": "84.2.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl": "65674daaf4722d392c7d01859bf26a38e878a7a7d9d49ae2a8eba49ff70df084"
+            }
+          },
+          "name": "shiboken6",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "LGPL-3.0-only. Linked as replaceable libraries. Provide Qt Base, SVG, Image Formats and PySide 6.12.1 sources including Shiboken, GPL/LGPL texts, attributions and Runtime/Replacement.md."
+          },
+          "source": "https://pypi.org/project/shiboken6/6.12.1/",
+          "version": "6.12.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+            }
+          },
+          "name": "typing_extensions",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "PSF-2.0 per wheel license."
+          },
+          "source": "https://pypi.org/project/typing_extensions/4.16.0/",
+          "version": "4.16.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "pip-26.3-py3-none-any.whl": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+            }
+          },
+          "name": "pip",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/pip/26.3/",
+          "version": "26.3"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "absl_py-2.5.1-py3-none-any.whl": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+            }
+          },
+          "name": "absl_py",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/absl_py/2.5.1/",
+          "version": "2.5.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+            }
+          },
+          "name": "certifi",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MPL-2.0. Retain certificate bundle notice and complete certifi source archive."
+          },
+          "source": "https://pypi.org/project/certifi/2026.11.20/",
+          "version": "2026.11.20"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl": "f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf"
+            }
+          },
+          "name": "cffi",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT-0. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/cffi/2.1.1/",
+          "version": "2.1.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl": "c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8"
+            }
+          },
+          "name": "contourpy",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-3-Clause. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/contourpy/1.4.0/",
+          "version": "1.4.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "cycler-0.12.1-py3-none-any.whl": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+            }
+          },
+          "name": "cycler",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-3-Clause. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/cycler/0.12.1/",
+          "version": "0.12.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "flatbuffers-25.12.19-py2.py3-none-any.whl": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4"
+            }
+          },
+          "name": "flatbuffers",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0. Retain Google terms for both pins. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/flatbuffers/25.12.19/",
+          "version": "25.12.19"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl": "42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160"
+            }
+          },
+          "name": "fonttools",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/fonttools/4.69.1/",
+          "version": "4.69.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl": "1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1"
+            }
+          },
+          "name": "kiwisolver",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-3-Clause. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/kiwisolver/1.5.1/",
+          "version": "1.5.1"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl": "ef31985c4dedb5f1424e1aec6849a47dd37689cb7fa3c20b1b82187f26806261"
+            }
+          },
+          "name": "matplotlib",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Matplotlib license per wheel. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/matplotlib/3.11.2/",
+          "version": "3.11.2"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "pycparser-3.12-py3-none-any.whl": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+            }
+          },
+          "name": "pycparser",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-3-Clause. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/pycparser/3.12/",
+          "version": "3.12"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "pyparsing-3.3.4-py3-none-any.whl": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"
+            }
+          },
+          "name": "pyparsing",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/pyparsing/3.3.4/",
+          "version": "3.3.4"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "python_dateutil-4.0.0-py3-none-any.whl": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+            }
+          },
+          "name": "python_dateutil",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "BSD-3-Clause. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/python_dateutil/4.0.0/",
+          "version": "4.0.0"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "sounddevice-0.5.6-py3-none-macosx_10_6_x86_64.macosx_10_6_universal2.whl": "e3aef00ad8b1d1740eb66d9a7671eab88a4d2b8fa4ab33498d742e63b65c309c"
+            }
+          },
+          "name": "sounddevice",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "MIT. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/sounddevice/0.5.6/",
+          "version": "0.5.6"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "tzdata-2026.6-py2.py3-none-any.whl": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+            }
+          },
+          "name": "tzdata",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0. Build dependency. No standalone copy distributed in the app."
+          },
+          "source": "https://pypi.org/project/tzdata/2026.6/",
+          "version": "2026.6"
+        },
+        {
+          "hashes": {
+            "macos-arm64": {
+              "opencv_contrib_python-5.1.0.95+lightwork.3-cp312-cp312-macosx_15_0_arm64.whl": "23098d62599759b6e7569bbcb8ecc1881a472c56dce51f8e488be30f67a81b6b"
+            }
+          },
+          "name": "opencv_contrib_python",
+          "redistribution": {
+            "cleared": true,
+            "evidence": "Apache-2.0 and permissive bundled terms. Modified still image build, both wheel variants use the same extension. See OpenCV-build.txt, OpenCV credits, source archive and still_opencv.sh."
+          },
+          "source": "https://pypi.org/project/opencv-contrib-python-headless/5.1.0.95/",
+          "version": "5.1.0.95+lightwork.3"
+        }
+      ],
+      "desktop": [
+        "altgraph-0.17.5-py2.py3-none-any.whl",
+        "flatbuffers-26.12.11-py3-none-any.whl",
+        "imagecodecs-2026.11.11-cp312-abi3-macosx_12_0_arm64.whl",
+        "llvmlite-0.50.0-cp312-cp312-macosx_12_0_arm64.whl",
+        "macholib-1.16.4-py2.py3-none-any.whl",
+        "ml_dtypes-0.7.0-cp312-cp312-macosx_10_13_universal2.whl",
+        "mlx-0.33.0-cp312-cp312-macosx_27_0_arm64.whl",
+        "mlx_metal-0.33.0-py3-none-macosx_27_0_arm64.whl",
+        "numba-0.68.1-cp312-cp312-macosx_12_0_arm64.whl",
+        "numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
+        "onnx-1.23.2-cp312-abi3-macosx_13_0_universal2.whl",
+        "onnxruntime-1.32.0-cp312-cp312-macosx_14_0_arm64.whl",
+        "opencv_contrib_python_headless-5.1.0.95+lightwork.3-cp312-cp312-macosx_15_0_arm64.whl",
+        "packaging-26.4-py3-none-any.whl",
+        "pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+        "pip-26.3-py3-none-any.whl",
+        "protobuf-7.37.0-cp310-abi3-macosx_10_9_universal2.whl",
+        "psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl",
+        "pygments-2.21.0-py3-none-any.whl",
+        "pyinstaller-6.22.3-py3-none-macosx_10_13_universal2.whl",
+        "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+        "pymatting-1.1.16-py3-none-any.whl",
+        "pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl",
+        "pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl",
+        "scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl",
+        "setuptools-84.2.1-py3-none-any.whl",
+        "shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl",
+        "tifffile-2026.12.12-py3-none-any.whl",
+        "typing_extensions-4.16.0-py3-none-any.whl"
+      ],
+      "notices": {
+        "AGPL-3.0.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "BiRefNet-MIT.txt": "92a7089e0915fc32bc40067560b398f1e6a7a5958abd7d04eda393629a5acefb",
+        "Big-LaMa-FFC-LICENSE.txt": "236045f6e0cfd8b222f6bda7314504e490f7188db303a164559a5ed8b3d7146e",
+        "Big-LaMa-LICENSE.txt": "4ceeeac5a802e86c413c22b16cce8e9a22027b0250c97e6f8ac97c14cf0542c0",
+        "Big-LaMa.txt": "51d91d6cd844fda7ae2413f4eb703d75628bb7a4058ea4dc121f176f446680bd",
+        "CPython-3.12.16-LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+        "CPython-embedded.txt": "b283eec336738a31323ffe1a1988293de45a1a5ec9fa9a9cf53d4e1194449e0a",
+        "FTL.txt": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+        "FreeType-credit.txt": "358061a0b92571e8e474a7c85dd24387326e11e3e2b25a215a3d0d4fb084e293",
+        "HarfBuzz-14.5.0-COPYING.txt": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+        "MediaPipe-LICENSE.txt": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+        "MediaPipe-NOTICE.txt": "803e878dd2eab56c75529ef422590b09aa35fac381017ee6f9c0766a0995adc6",
+        "MediaPipe-changes.txt": "c7b1685576a87a774dbf884b84987139e06fc1feca54a381d731ade54219629d",
+        "Model-notices.txt": "526d8a60658714f2c6771212979497a1ca08161a816842a30fca0964ac1969a9",
+        "OpenCV-MLAS-LICENSE.txt": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+        "OpenCV-OpenCV-COPYRIGHT.txt": "5b8559278fabdb2d38e5251facf259e394f5dc2c604c5e91c1b3befb99ecbc11",
+        "OpenCV-OpenCV-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "OpenCV-OpenCV-contrib-LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "OpenCV-build.txt": "638c540210149bbe57f0e86a488d4c086a4aad231cb843e8ea0e66d8e3cc7993",
+        "OpenCV-libjpeg-turbo-LICENSE.md.txt": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+        "OpenCV-libjpeg-turbo-README.ijg.txt": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+        "OpenCV-libpng-LICENSE.txt": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "OpenCV-libtiff-LICENSE.md.txt": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+        "OpenCV-opencv-python-LICENSE.txt": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c",
+        "OpenCV-zlib-LICENSE.txt": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+        "OpenSSL-3.5.10-LICENSE.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+        "Qt-aglfn-LICENSE.txt": "40818155548ff41c67d3a40edf355e9658992b292c227f4c1147425cedc746c6",
+        "Qt-aglfn-attribution.txt": "a072cec33b390acd250d0aa9508a4b6c3a91df37be9476a29edfa56422ceacec",
+        "Qt-blake2-LICENSE.txt": "4103f471877ed0bae500752c5fcd7ecca409d4a4a8dc2ad40437daba60f1a2bc",
+        "Qt-blake2-attribution.txt": "885d8e5a6c91083db31a7159b5fa35b76785efc2111d2d7a11d23ad51b4867e5",
+        "Qt-cocoa-platform-plugin-LICENSE.txt": "e9e5b9f66d21c0e88a4179525ab39cd8d7eac9af78a8404f322c32b0874783d5",
+        "Qt-cocoa-platform-plugin-attribution.txt": "53d721d60ba3453dd902d8412d5e690de82e666b30e13986009174e7acae9a0a",
+        "Qt-doubleconversion-LICENSE.txt": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+        "Qt-doubleconversion-attribution.txt": "b7145b04c819545347e33945e708e26d1477d05dd48e3276c485f62af1ec6f38",
+        "Qt-easing-LICENSE.txt": "92fac99458f1754b73edf50f9c9983e0efaa06ad96e2afd5e538c79f45b4b191",
+        "Qt-easing-attribution.txt": "ea247d4299d67369fd94c9dee98cf25fd5799f4cb9c7d80ed12d90c63ce6e65f",
+        "Qt-emoji-segmenter-attribution.txt": "e28e4f776f18e4499d2dcc0e627cc127fc13b8214b292e6a0caa80550ce5bca2",
+        "Qt-forkfd-LICENSE.txt": "d0d683ae18e78fbef90eb41168fb781920da2d12bf80704490f0882915c18ae0",
+        "Qt-forkfd-attribution.txt": "842f32e00d1e7eb2b9634a95dd40ab3d2b690cf68f23571c44e63f76e3ca031b",
+        "Qt-freetype-LICENSE.txt": "bf543cdda11864477b8d2ca2aa9afc2aaa8f9133461b4d962ed6ec73646256a1",
+        "Qt-freetype-attribution.txt": "fd705e137927b6030ee68ba695a42fa75a37d2867b4f97bc95090955111c43c7",
+        "Qt-freetype-bdf-LICENSE.txt": "e4e792f29e66750f2e410fd7b50a567652c180f6ee15e1a4dfa0bb5cde524537",
+        "Qt-freetype-bdf-attribution.txt": "5604e00ab451643ce73be5940d39211e21dc2cc91c91373a0007209e47918099",
+        "Qt-freetype-pcf-LICENSE.txt": "6938597bfdeca0db191a8f9ede52eaf2482c2c71a0094c084747a1235f9958fe",
+        "Qt-freetype-pcf-attribution.txt": "b84f66f3906b68c77cf005187449e895fc389c7cbb5b7a1a570a60e18a07d8fb",
+        "Qt-freetype-zlib-LICENSE.txt": "2b1f5d615382a151af3eb71462ad17d89e2efee8fa7664058d35d3d9237ebb19",
+        "Qt-freetype-zlib-attribution.txt": "8d5a24d21e61b32645e1a9a29c674c0b72859753c1176105925bfb61ef012542",
+        "Qt-grayraster-LICENSE.txt": "bf543cdda11864477b8d2ca2aa9afc2aaa8f9133461b4d962ed6ec73646256a1",
+        "Qt-grayraster-attribution.txt": "ad088007767ae725c37e5ca427f7eeea62a3f810d3bb60c15de5948fd89670ba",
+        "Qt-harfbuzz-ng-LICENSE.txt": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+        "Qt-harfbuzz-ng-attribution.txt": "124da3ddacf6cc585c8104777a249218710a580eca585d8d78ecd255fbb11ba5",
+        "Qt-icc-srgb-color-profile-LICENSE.txt": "9e34ff47b3a44814e183342e7e198d127a6740e29d20e8381fba7688dafc79dd",
+        "Qt-icc-srgb-color-profile-attribution.txt": "4f7bd52bf77e4ff9060e844675a096df8da9a86edf4454d9034d0a7be3c737f3",
+        "Qt-libdbus-1-headers-LICENSE.txt": "ad90aa08bb1a9b7056aa51e2e215b36630855457cde5dffd36aa0faa7b169f24",
+        "Qt-libdbus-1-headers-attribution.txt": "1ebd17db23f9cd2693a2a26ca59c00a81112c552ce882d7996b67759ca6c55a3",
+        "Qt-libjpeg-attribution.txt": "a6867dc65fd5515ce6e0ece22a2ef554b8d74d82e6f8ba9bf93954e3efeb66c5",
+        "Qt-libpng-LICENSE.txt": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "Qt-libpng-attribution.txt": "1d9400db0b38c934f644c7516b7675d52b990f77e35f9cf4c60530f139f15450",
+        "Qt-libpsl-LICENSE.txt": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3",
+        "Qt-libpsl-attribution.txt": "63d695ce59b258e50274cf7715f6b82f71154e11f11db583bf20f5ccbf4fbf06",
+        "Qt-libtiff-LICENSE.txt": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7",
+        "Qt-libtiff-attribution.txt": "721730e5cbbb341ccd6d5114cfa45152552075993be4b9901cf461c04f89a188",
+        "Qt-libwebp-LICENSE.txt": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "Qt-libwebp-attribution.txt": "32388889d385dcef84dffdb1b26fb4190c66a593c748b488b1ad6d0a402c0efe",
+        "Qt-md4-attribution.txt": "851ea39f9000dfd581e37f13614b8ce7e11d4bbc6e1a57a1d0a2392980e7ac6f",
+        "Qt-md4c-LICENSE.txt": "e547c9a66c120b19f9838a1f7c2f51137f5c71ba27b70c3611b673f2cdb4e02e",
+        "Qt-md4c-attribution.txt": "1bea2644e9eb19f3e4fe31ef8d4f2943ebf28b2f8de16d1b8f212aa17f16adde",
+        "Qt-md5-attribution.txt": "f1bd7cd825c124ba9b385bbdeb3032ea5d26709778983bf31405da571a1272e7",
+        "Qt-opengl-es2-headers-LICENSE.txt": "2e484f3c26ff5008c704a3ca9dd809d43f24a004a1abb6c202660fbff0d19715",
+        "Qt-opengl-es2-headers-attribution.txt": "06a23b1c4b6c0d14b64cd137bf66fa661ec892583e5c1ece7a397f5196740f15",
+        "Qt-opengl-headers-LICENSE.txt": "2e484f3c26ff5008c704a3ca9dd809d43f24a004a1abb6c202660fbff0d19715",
+        "Qt-opengl-headers-attribution.txt": "cb650989a1b471a48829d44c9b9115d4216acd056d991162c814f2004b7aa2a2",
+        "Qt-pcre2-LICENSE.txt": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+        "Qt-pcre2-attribution.txt": "5de6cf41b7f00572fcd534d0f82702e6ebf87bcb8386a3b93881398578aef6e4",
+        "Qt-pcre2-sljit-LICENSE.txt": "5f216505c0f6ea3273caec89e766eef93cdeb7bbb0c429f9360116d7c938feeb",
+        "Qt-pcre2-sljit-attribution.txt": "921d5c87d448dcbf39dc86e17071a4d7d6669e34d74cd259b2563bfccfb547ca",
+        "Qt-pixman-LICENSE.txt": "942c4f2a80394d3f53599b8382e9f27349b95c45d92b69b84f26d404f4dd74a5",
+        "Qt-pixman-attribution.txt": "661c2c43502a8a60dc547d791dcb26d68ed1e2024098757e31a281c757c2babd",
+        "Qt-psl-data-LICENSE.txt": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+        "Qt-psl-data-attribution.txt": "6250a440f141baecc3c40d82b539a77d3493bf95d246dc596e48b92bed50960b",
+        "Qt-qeventdispatcher_cf-LICENSE.txt": "e9e5b9f66d21c0e88a4179525ab39cd8d7eac9af78a8404f322c32b0874783d5",
+        "Qt-qeventdispatcher_cf-attribution.txt": "c011011af9f0f5bdcf43b721aafa6347340c9c50cccc417c45c6763c36db10de",
+        "Qt-rfc6234-LICENSE.txt": "7ccebd514aaabc86192f957d773cebf06577c12fe9f25ecd419c6cac5da7a14c",
+        "Qt-rfc6234-attribution.txt": "46bd3dcd8ac5f92157fa774ccee898e45a1688b26edf01e39cccdc4a9ad0b593",
+        "Qt-sha1-attribution.txt": "f49ac9192b71a9a7ac78ab289d4579c04338a97f8f9deb973d93d2acca6314da",
+        "Qt-sha3_endian-LICENSE.txt": "2fed6f252ca4a7e813811de3cd3cd08183edd4138bdee909410ef6eee394e82c",
+        "Qt-sha3_endian-attribution.txt": "252f2c92b7cf487daa8cabd1d02ae48ca022a5f88b895e19daf66599de942b82",
+        "Qt-sha3_keccak-LICENSE.txt": "1f2786e2c5befeb4dcba6638db6528bf96ef5d2cf24bc85ab5a81ef00abef59d",
+        "Qt-sha3_keccak-attribution.txt": "125823df870cae2dfed1e6999659f667051c0696d37c2a8d392dda14f0960661",
+        "Qt-siphash-attribution.txt": "19fa4479df337a20e223c611e0f2d7474d8738dd2634abfce313af2f4bcb97e5",
+        "Qt-smooth-scaling-algorithm-LICENSE.txt": "46b3cbfa2f2946b93291506351e9be1dd0a28d2a53260f5aa488abd36fbeca9d",
+        "Qt-smooth-scaling-algorithm-attribution.txt": "a95a8208e119f9caaf45427494d2f18d587639c3bd2c11448bfef1e632881de5",
+        "Qt-sqlite-attribution.txt": "d841a0138cb0175c33011cd48f7594204c80b9610152d69f105b26362286ae46",
+        "Qt-tika-mimetypes-attribution.txt": "57b81de2773a40274e74400ab0ade5c633009212b39038996c868c5b8d08ea55",
+        "Qt-tinycbor-LICENSE.txt": "3c6ba0b5bfa7830505301ffb336a17b0748e0d61c4d34216e9dc98f10e40395e",
+        "Qt-tinycbor-attribution.txt": "b92e4ae240715b77ecc9b0474dc1d0cd3079c49535504dc9606b2ce01a340fe6",
+        "Qt-tlexpected-attribution.txt": "d5d090feb74788bda72970f55d087f50e0be3c5b7d09b7cc15d5454c4a37c86d",
+        "Qt-unicode-character-database-attribution.txt": "f9465e1c64c63019ac36094dbb721dc2c21c25fd914212972f86f9c8b64c8327",
+        "Qt-unicode-cldr-attribution.txt": "fcbfc820dbc89378a3eadadcb0718ef9829630974aa324921889b08b85799ebd",
+        "Qt-xsvg-LICENSE.txt": "3a946598a9f674d44df764279ca0b85b5d6faba08f3bc75d8e0fcf6cd729a9bd",
+        "Qt-xsvg-attribution.txt": "0106109869a04c6f61b57c9aa0116c4ae4777a2e7b711464af058fc6f4fe7e1c",
+        "Qt-zlib-LICENSE.txt": "d7e3139972874dc8abdbbfce27ec1e6f942b28279dd7d27453630a8b4610e080",
+        "Qt-zlib-attribution.txt": "1cc6251b01eaa1f803d7394b631bfbece27c3b2f9530182dab098cd5cb55fa3d",
+        "Runtime-credits.txt": "c331df95b78ca025ce6c5e2f4fb2cda1a59a7e1c10d7d1f131cec02a05adc676",
+        "Shiboken6-PSF-3.7.0.txt": "e5bdc4b568f0016df16652c4769bafde76641b61409149100ee53b708c8f1219",
+        "Shiboken6-buffer-attribution.txt": "1b643e281a9ccb592cfb5df7fc457b9b466f35de6e91ccce76589e85e047573c",
+        "Shiboken6-signature-attribution.txt": "6197e61575b0f1a65fc4a32647e48c6a4897aa104ad9e5e397cec8fecdcc2f59",
+        "U2-Net.txt": "3f6a84f114c481568f12263d91ee3cac6b8e1bde14e823caa4a4c5294c9bb366",
+        "certifi-certifi-2026.11.20.dist-info__licenses__LICENSE.txt": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+        "dav1d-1.5.3-PATENTS.txt": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b",
+        "dav1d-1.5.4-COPYING.txt": "dd92c3c2247c5651606fc23a5e2d6a1ebc5ace9a3e49cbde0e12f05ad1cb1ee5",
+        "dav1d-1.5.4-PATENTS.txt": "335eca574598bf4ca181b12f708d6669e5a5e78c8e1513e5b35fa1f03901484b",
+        "imagecodecs-imagecodecs-2026.11.11.dist-info__licenses__LICENSE.txt": "c59a71d3c53f228474d44b89a365269631c85ce7534bdd8885dec746752c689a",
+        "imagecodecs-imagecodecs__licenses__LICENSE-aom.txt": "60f3f7e003a4a7736aad7c008380fbfbcd3bf19544c589efebba824a2b9e145b",
+        "imagecodecs-imagecodecs__licenses__LICENSE-bcdec.txt": "2414c782587f6e96661cb0d19d752432ddecfcc1a221b4cb12bc2253a54dc5ac",
+        "imagecodecs-imagecodecs__licenses__LICENSE-bitshuffle.txt": "ef357c2061cf67db298f9f1565572ee229ad9263582a9f9d0ebff5094f5d10ac",
+        "imagecodecs-imagecodecs__licenses__LICENSE-blosc.txt": "d7d6ea3deb4f9b68cf5e327cc554f5b1ffd5eca3cdc9e60f797ec50b6160d66a",
+        "imagecodecs-imagecodecs__licenses__LICENSE-blosc2.txt": "867a31a572af0050b5e6c06d35a41f0da48dde9f92abbbaeae9ec6149767e9d4",
+        "imagecodecs-imagecodecs__licenses__LICENSE-brotli.txt": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+        "imagecodecs-imagecodecs__licenses__LICENSE-brunsli.txt": "b4e611efee1cc5b4ad1f347098f2d7c72c6a1f20ab69dc12e303ba2e203250fa",
+        "imagecodecs-imagecodecs__licenses__LICENSE-bzip2.txt": "01c5ea784da676b8138406f99436abbb8d366a096d4f2403070188a40bda578b",
+        "imagecodecs-imagecodecs__licenses__LICENSE-cfitsio.txt": "7d4fff8fb7a2044eb6b33df24515f68bda852aa1a1e85a15397187b86e098658",
+        "imagecodecs-imagecodecs__licenses__LICENSE-charls.txt": "ecf7240c5291e2ce2c72f6325a0a62e579d90c68d3e3e2e310a8054e7bd66d7a",
+        "imagecodecs-imagecodecs__licenses__LICENSE-dav1d.txt": "b327887de263238deaa80c34cdd2ff3e0ba1d35db585ce14a37ce3e74ee389e9",
+        "imagecodecs-imagecodecs__licenses__LICENSE-fastlz.txt": "709981ca7882d4f07861df4306639c9ebe9020157b878f3c473a7d7c19b4f4dc",
+        "imagecodecs-imagecodecs__licenses__LICENSE-giflib.txt": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e",
+        "imagecodecs-imagecodecs__licenses__LICENSE-hdf5.txt": "4a406d78a1602aaa8dcf6f1f39037d6cebcc94ced69f69174da93a2179ec1c28",
+        "imagecodecs-imagecodecs__licenses__LICENSE-highway.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "imagecodecs-imagecodecs__licenses__LICENSE-isa-l.txt": "7bcc982660112d893a8c670d0536fef11cab71df877b52445d507bf47b0e0d5e",
+        "imagecodecs-imagecodecs__licenses__LICENSE-jpeg.txt": "31f366acfb6259456d9046eb7f16875e387f8bf029d37ac4c4397bf63f22fd6b",
+        "imagecodecs-imagecodecs__licenses__LICENSE-jpegli.txt": "8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede",
+        "imagecodecs-imagecodecs__licenses__LICENSE-jpg_0xc3.txt": "e3accfeda2f4742c7a9960eb1db49695cda887618f18d2ccf91597795e27ac65",
+        "imagecodecs-imagecodecs__licenses__LICENSE-jxrlib.txt": "223d21eac633788ada036025b083079bbd7b7f62ec82379cc45f75d1380931ce",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lcms2.txt": "c725daac91a9259ce5e195683c0eeb797d345035c36ac5ba114c9fa80e11639a",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lerc.txt": "b5726bddcd8e94536717d7e125a366f163d0b20818b63cd452fd69b0d59bc598",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libaec.txt": "efcef27f44a3faab503b3b29b05c8a6b9ad9746e7c7a72a17b056e5842aaf119",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libaivf.txt": "e0ba04d4885bf25b03e20c8078e5f4b241bfe6a941d4a9bcc14cab09e2c27e62",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libdeflate.txt": "5d246dd2537307b80fed9ba5fdddf5d0fe7a8f023393a071182b9daed56b40fe",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libjpeg-turbo.txt": "8412238c5ad95965cf3c3197791e9dea8b5fae505d133449e33ee2fa754fe61e",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libjpeg.txt": "6a731707955f8cc7cf36142707b265abe6ebbb176b5205482d81d8d879b9566b",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libjxl.txt": "8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede",
+        "imagecodecs-imagecodecs__licenses__LICENSE-liblj92.txt": "03c1c62c95b2b6c821840e05d25da8b51ccfca3a1672662605b30e3f1890294b",
+        "imagecodecs-imagecodecs__licenses__LICENSE-liblzma.txt": "eb520d41cbbf04e4ea6e0a59391a34124b0ca0d17c7f6e7d68c9d0b2237245f2",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libmng.txt": "ba280734838eb3f22a85b92a7e62de357d4d4c325029dce723b0cb125c417c35",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libpng.txt": "f9850940c6606003eea9c8864b2a3f177eb5c963614aba5a3c5a24c47dd043ab",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libspng.txt": "09076fdf6eeedecde9657b2148d83585c970413f47470a2ded7951c6414526fc",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libtiff.txt": "92b72ba97e6c2749c2a94bc0ef646b47080217f1e772a482b33cf5a5f98a6506",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libultrahdr.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libwebp.txt": "e293d1dddc9785200b1f58a4f5293543cf8566d9e0b8a3c02fad955035b19f42",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libxml2.txt": "7fb0a66f3989f9bd5c7e5438a3de02cd4a7a47dde0aea2f7ea2ba2ff454ee6a4",
+        "imagecodecs-imagecodecs__licenses__LICENSE-libyuv.txt": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lz4.txt": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lzf.txt": "78411e481503fad783a6581bf78946812decae397004caf149639dac84182d4c",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lzfse.txt": "d7ca50feb21e9cae41dc2b24db5efaa06c59d345b432de7bab533e2b659fa4f4",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lzham.txt": "a3e05f02cf0d4915dab3718e47cfd6fc7ba9ebce588e07eb5bd2be2861383f4c",
+        "imagecodecs-imagecodecs__licenses__LICENSE-lzokay.txt": "eec9513d196a16e6a2bb0826099c5ad5cf1aa097230eccc46ad87af197ea49d3",
+        "imagecodecs-imagecodecs__licenses__LICENSE-meshoptimizer.txt": "e4a26033e3551fb2722888949fbb41e77aee628e8e8f04dcffeee301aa7e5634",
+        "imagecodecs-imagecodecs__licenses__LICENSE-mozjpeg.txt": "0b7a24c3906d26dfbe24e96e9415549b387c3227140dc6b7ab2fb924254e37a1",
+        "imagecodecs-imagecodecs__licenses__LICENSE-netcdf-c.txt": "58b3a925e82191209929dbf47891f9d661e09d8f8ee753ca90bd3f6a1262ecb7",
+        "imagecodecs-imagecodecs__licenses__LICENSE-openexr.txt": "84853c91d4c2e0310741d4773469d98bb93e61029608e0ba0882a3fffdf330bd",
+        "imagecodecs-imagecodecs__licenses__LICENSE-openjpeg.txt": "7a81d5bbd4008c63cc4bf64496b1e75b9f5fbf009ec3b06c79d8b05974f6b8b6",
+        "imagecodecs-imagecodecs__licenses__LICENSE-openjph.txt": "5ddf5177863dfc9ab65fa129d587db651241f00e21ed2427b218bea997591f98",
+        "imagecodecs-imagecodecs__licenses__LICENSE-openzl.txt": "371ed262b7969ba0a52f009588c0215df0e455c86b88356e8753748fad8296a5",
+        "imagecodecs-imagecodecs__licenses__LICENSE-pcodec.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "imagecodecs-imagecodecs__licenses__LICENSE-postgresql.txt": "31ccadc0a70e8e0e8a35c5833567b64388dfe34987d962e1911554e271294105",
+        "imagecodecs-imagecodecs__licenses__LICENSE-qoi.txt": "0caf25d92ae0e7e12107e144a86782ccaad37ddaa3ee51e86e193c7db9ed1487",
+        "imagecodecs-imagecodecs__licenses__LICENSE-rav1e.txt": "f3956d63bf209939d2a3ee052636c27fde1e75f5a4a8d7fcddb15fb56ff60779",
+        "imagecodecs-imagecodecs__licenses__LICENSE-snappy.txt": "55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6",
+        "imagecodecs-imagecodecs__licenses__LICENSE-sperr.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "imagecodecs-imagecodecs__licenses__LICENSE-svt-av1.txt": "0acc2fcb27472bdc9aaf8b71f37055bbdac4f54671b7d922f241bd7fcd0dd3e6",
+        "imagecodecs-imagecodecs__licenses__LICENSE-sz3.txt": "62867f8f9393b4c857b07b4fb3aa3649d1dc693d00c84686d72f8e584bb77415",
+        "imagecodecs-imagecodecs__licenses__LICENSE-wavpack.txt": "1703dd391c9b422910287add8483a27d9bead0b0b5ccd6d5017e995a7192b3e2",
+        "imagecodecs-imagecodecs__licenses__LICENSE-zfp.txt": "efaf78b45a95b2c4e28bf65090f868d3ebee485926642d5b9a334c9d3995b90e",
+        "imagecodecs-imagecodecs__licenses__LICENSE-zlib-ng.txt": "d3c80be055d94d798eaa786116e84fa0b010bc11420b5d2060d978ea77845436",
+        "imagecodecs-imagecodecs__licenses__LICENSE-zlib.txt": "fefeb20bf292c34f1e8d5114731308aac188d65aa3dc5f85bb2e9b0d007b7ab8",
+        "imagecodecs-imagecodecs__licenses__LICENSE-zopfli.txt": "018b1cb87efdf7a04c2fcc13d57ed63f62149113fb207b27ea13430d64f13513",
+        "imagecodecs-imagecodecs__licenses__LICENSE-zstd.txt": "2c1a7fa704df8f3a606f6fc010b8b5aaebf403f3aeec339a12048f1ba7331a0b",
+        "imagecodecs-imagecodecs__licenses__PATENTS-rav1e.txt": "c10bb0330073d2a497dc36c3d4ce989987dfad6297287e078b46a34e7c82fa64",
+        "libXau-COPYING.txt": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+        "libaom-3.14.1-LICENSE.txt": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+        "libaom-3.15.3-LICENSE.txt": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+        "libaom-3.15.3-PATENTS.txt": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+        "libavif-1.4.2-LICENSE.txt": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9",
+        "libxcb-COPYING.txt": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+        "libyuv-PATENTS.txt": "4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495",
+        "llvmlite-llvmlite-0.50.0.dist-info__licenses__LICENSE.thirdparty.txt": "dc527293cfc2e4b4d59042e0b204667162845d8548651932f5a9d2f4adfc928b",
+        "llvmlite-llvmlite-0.50.0.dist-info__licenses__LICENSE.txt": "5d0772f4dc4cb16e6bee2419bfa57c0a129808400e341b87fd9f87cbe6a5963d",
+        "mediapipe-mediapipe-1.4.0.dist-info__licenses__LICENSE.txt": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+        "mediapipe-mediapipe-1.4.0.dist-info__licenses__NOTICE.txt": "803e878dd2eab56c75529ef422590b09aa35fac381017ee6f9c0766a0995adc6",
+        "ml_dtypes-ml_dtypes-0.7.0.dist-info__licenses__LICENSE.eigen.txt": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+        "ml_dtypes-ml_dtypes-0.7.0.dist-info__licenses__LICENSE.txt": "de744f9027b165db1f266656266b030191a8fb135ffb8615c60021bb37030351",
+        "mlx-mlx-0.33.0.dist-info__licenses__LICENSE.txt": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01",
+        "mlx_metal-mlx__include__metal_cpp__LICENSE.txt": "f4e92c7fe2aa066e294c0da9d08683dc9fb741ee6e6debbfad99a0c96e07c1f2",
+        "mlx_metal-mlx_metal-0.33.0.dist-info__licenses__LICENSE.txt": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01",
+        "numba-numba-0.68.1.dist-info__licenses__LICENSE.txt": "3a70e0a21cad03147246f6363d07bf76fae216c72779707f4ae5db06bcacf067",
+        "numba-numba-0.68.1.dist-info__licenses__LICENSES.third-party.txt": "fdc60ca21d827beb3835ffc6b7a99bda14a5cfcb379d0c82c05e3c1ff4a482f2",
+        "numpy-numpy-2.5.5.dist-info__licenses__LICENSE.txt": "853f260937a63b0db91c5c9ea99a5c3bbe82e88834ada124a7415502403d1600",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy___core__include__numpy__libdivide__LICENSE.txt": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy___core__src__common__pythoncapi-compat__COPYING.txt": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy___core__src__highway__LICENSE.txt": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy___core__src__multiarray__dragon4_LICENSE.txt": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy___core__src__npysort__x86-simd-sort__LICENSE.md.txt": "211e7d737d6179a08f791ebb0a99897ce7cd2457410c542876d125576edfe910",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy___core__src__umath__svml__LICENSE.txt": "c17011467b4fe6e20fbfbeda4df09e58c2bca5480a063e55735a4000a379aad9",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__fft__pocketfft__LICENSE.md.txt": "a85ca13fdf90160b64a0698215868c13b74d835ad0a4e2ba44713b8c5058a056",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__linalg__lapack_lite__LICENSE.txt": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__ma__LICENSE.txt": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__LICENSE.md.txt": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__src__distributions__LICENSE.md.txt": "469778be8f33d54e1bcaab28c281cc472916d2d273f835e55bc487d30503face",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__src__mt19937__LICENSE.md.txt": "0e111337b25494a773106695f0e799f642b8567aaacca4f116a74a8177179156",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__src__pcg64__LICENSE.md.txt": "e7d4f4fb20358f314210a892ae17351e04993813646f697ec387385ca2a36918",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__src__philox__LICENSE.md.txt": "6f5828a57223d4cc7f8ea505a2623e7b978b242752c1515e355f46ba2cec1800",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__src__sfc64__LICENSE.md.txt": "9d4098846018319cd68e228ee6220361787f73bccbf00237a85e4fc9621b998f",
+        "numpy-numpy-2.5.5.dist-info__licenses__numpy__random__src__splitmix64__LICENSE.md.txt": "268b0ca06759d31ea3ca68dd35f20e877916e927b1c2a835e4592a3c4354b1f9",
+        "numpy-numpy___core__include__numpy__random__LICENSE.txt": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+        "numpy-numpy__ma__LICENSE.txt": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6",
+        "numpy-numpy__random__LICENSE.md.txt": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f",
+        "onnx-onnx-1.23.2.dist-info__licenses__LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "onnx-onnx-1.23.2.dist-info__licenses__NOTICE.txt": "a4a6f2d7c4df16d4478df326169800219a6b4f51ce6f9a86074cc467e8adab28",
+        "onnxruntime-onnxruntime__LICENSE.txt": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+        "onnxruntime-onnxruntime__ThirdPartyNotices.txt": "d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270",
+        "packaging-packaging-26.4.dist-info__licenses__LICENSE.APACHE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "packaging-packaging-26.4.dist-info__licenses__LICENSE.BSD.txt": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "packaging-packaging-26.4.dist-info__licenses__LICENSE.txt": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "pillow-pillow-13.0.0.dist-info__licenses__LICENSE.txt": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce",
+        "protobuf-protobuf-7.37.0.dist-info__LICENSE.txt": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+        "psutil-psutil-7.2.2.dist-info__LICENSE.txt": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10",
+        "pygments-pygments-2.21.0.dist-info__licenses__AUTHORS.txt": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+        "pygments-pygments-2.21.0.dist-info__licenses__LICENSE.txt": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+        "pyinstaller-pyinstaller-6.22.3.dist-info__licenses__COPYING.txt": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+        "pymatting-pymatting-1.1.16.dist-info__licenses__LICENSE.md.txt": "7be1f2cc0777ebabe655ba85c59ba1026ace94d7d906c791c5ada0e7b4b68323",
+        "pyside-GPL-3.0-only.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "pyside-LGPL-3.0-only.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+        "pyyaml-pyyaml-6.0.5.dist-info__licenses__LICENSE.txt": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4",
+        "qtbase-GPL-3.0-only.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "qtbase-LGPL-3.0-only.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+        "qtimageformats-GPL-3.0-only.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "qtimageformats-LGPL-3.0-only.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+        "qtsvg-GPL-3.0-only.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "qtsvg-LGPL-3.0-only.txt": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+        "qttranslations-BSD-3-Clause.txt": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+        "qttranslations-GPL-3.0-only.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "qttranslations-Qt-GPL-exception-1.0.txt": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2",
+        "scipy-scipy-1.18.1.dist-info__LICENSE.txt": "09a1b9e19573045b0784a181cc4bef677039d4f2111631c747bf72b7f19017d4",
+        "scipy-scipy___lib___uarray__LICENSE.txt": "c80c39b5fce06ba4897e14e0b0a88b54458334d951eb1361402ffad2cfb863b4",
+        "scipy-scipy__fft___duccfft__LICENSE.md.txt": "c254b2b5fd30ae3c89d36ba061730563b9760fca04f1b746a1b2c3157da2c789",
+        "scipy-scipy__integrate__LICENSE_DOP.txt": "ed9bf58c6d74d3fad9d92d1d67d9bff8141d8ab60de784516b0711364fd43357",
+        "scipy-scipy__spatial__qhull_src__COPYING_QHULL.txt": "106d55c931fd6a84822e5345d900273d059f1c27310d02567ccb313c5d18c55d",
+        "setuptools-setuptools-84.2.1.dist-info__licenses__LICENSE.txt": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools-setuptools___vendor__autocommand-2.2.2.dist-info__LICENSE.txt": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d",
+        "setuptools-setuptools___vendor__backports.tarfile-1.2.0.dist-info__LICENSE.txt": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools-setuptools___vendor__importlib_metadata-8.7.1.dist-info__licenses__LICENSE.txt": "458502e12d97bbf64438606a20044aa85eb05fb0a8a807bb35dbec253fd1fc04",
+        "setuptools-setuptools___vendor__jaraco.text-4.0.0.dist-info__LICENSE.txt": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "setuptools-setuptools___vendor__jaraco_context-6.1.0.dist-info__licenses__LICENSE.txt": "9755a18519666e5f0f4cae3daad3d7012bcae48a600b31237d75e9fe134e6683",
+        "setuptools-setuptools___vendor__jaraco_functools-4.4.0.dist-info__licenses__LICENSE.txt": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+        "setuptools-setuptools___vendor__more_itertools-10.8.0.dist-info__licenses__LICENSE.txt": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46",
+        "setuptools-setuptools___vendor__packaging-26.3.dist-info__licenses__LICENSE.APACHE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "setuptools-setuptools___vendor__packaging-26.3.dist-info__licenses__LICENSE.BSD.txt": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "setuptools-setuptools___vendor__packaging-26.3.dist-info__licenses__LICENSE.txt": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "setuptools-setuptools___vendor__platformdirs-4.4.0.dist-info__licenses__LICENSE.txt": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "setuptools-setuptools___vendor__tomli-2.4.0.dist-info__licenses__LICENSE.txt": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "setuptools-setuptools___vendor__wheel-0.46.3.dist-info__licenses__LICENSE.txt": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+        "setuptools-setuptools___vendor__zipp-3.23.0.dist-info__licenses__LICENSE.txt": "5a57cb4db85e2a2dd88c290628908add57e3451449e0a9a71fdfb38776fd759d",
+        "setuptools-setuptools__config__NOTICE.txt": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8",
+        "setuptools-setuptools__config___validate_pyproject__NOTICE.txt": "09c9bcea95ca086f8bc5bed174e40bc835b297d40fb5f86bbbb570fe0a5581a7",
+        "tifffile-tifffile-2026.12.12.dist-info__licenses__LICENSE.txt": "3cf196b1625812d2d119518294043e71017fe858355a58eb48e1e35b61213ce9",
+        "typing_extensions-typing_extensions-4.16.0.dist-info__licenses__LICENSE.txt": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      },
+      "python": "python-3.12.16-astral-20261215-macos-arm64.tar.gz",
+      "vision": [
+        "absl_py-2.5.1-py3-none-any.whl",
+        "altgraph-0.17.5-py2.py3-none-any.whl",
+        "certifi-2026.11.20-py3-none-any.whl",
+        "cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl",
+        "contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl",
+        "cycler-0.12.1-py3-none-any.whl",
+        "flatbuffers-25.12.19-py2.py3-none-any.whl",
+        "fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl",
+        "kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl",
+        "macholib-1.16.4-py2.py3-none-any.whl",
+        "matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl",
+        "mediapipe-1.4.0-py3-none-macosx_11_0_arm64.whl",
+        "numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
+        "opencv_contrib_python-5.1.0.95+lightwork.3-cp312-cp312-macosx_15_0_arm64.whl",
+        "packaging-26.4-py3-none-any.whl",
+        "pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+        "pip-26.3-py3-none-any.whl",
+        "pycparser-3.12-py3-none-any.whl",
+        "pyinstaller-6.22.3-py3-none-macosx_10_13_universal2.whl",
+        "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+        "pyparsing-3.3.4-py3-none-any.whl",
+        "python_dateutil-4.0.0-py3-none-any.whl",
+        "setuptools-84.2.1-py3-none-any.whl",
+        "sounddevice-0.5.6-py3-none-macosx_10_6_x86_64.macosx_10_6_universal2.whl",
+        "tzdata-2026.6-py2.py3-none-any.whl"
+      ]
+    }
+  },
   "core": {
     "filename": "u2net.onnx",
-    "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx",
-    "version": "rembg v0.0.0",
     "provenance": "rembg ONNX export of U²-Net",
-    "upstream_terms": "Checkpoint terms and training data rights require review.",
-    "size": 175997641,
-    "sha256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491",
     "redistribution": {
-      "cleared": false,
-      "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
-    }
+      "cleared": true,
+      "evidence": "Apache-2.0. Qin explicitly includes released models (U-2-Net issue 208). All 1055 operations and 238 parameters match the published architecture and checkpoint after standard conversion. Author credits, conversion details and DUTS citation in U2-Net.txt. No dataset included."
+    },
+    "sha256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491",
+    "size": 175997641,
+    "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx",
+    "upstream_terms": "Apache-2.0",
+    "version": "rembg v0.0.0"
   },
   "dependencies": [
     {
+      "hashes": {
+        "macos-arm64": {
+          "pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl": "57145211a3d42fef0e03053e2e95558e9f46e719a7144533b04d50820666c66c"
+        }
+      },
       "name": "PySide6-Essentials",
-      "version": "6.12.1",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "LGPL-3.0-only. Linked as replaceable libraries. Provide Qt Base, SVG, Image Formats and PySide 6.12.1 sources including Shiboken, GPL/LGPL texts, attributions and Runtime/Replacement.md."
+      },
       "source": "https://pypi.org/project/PySide6-Essentials/6.12.1/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "6.12.1"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "imagecodecs-2026.11.11-cp312-abi3-macosx_12_0_arm64.whl": "6646dc52c1ebd8ae857c49fb112e0058c4a93e38af3eb22e8948fa9f76e521cb"
+        }
+      },
       "name": "imagecodecs",
-      "version": "2026.11.11",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "BSD-3-Clause and included codec notices. Also supply libavif and libaom licenses and AOMedia patent terms. Excludes HEIF."
+      },
       "source": "https://pypi.org/project/imagecodecs/2026.11.11/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "2026.11.11"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl": "a3856a97e48ed8371c680fb04120b99fbcc29f2076ebe6dc3deb34f77947c5ca"
+        }
+      },
       "name": "numpy",
-      "version": "2.5.5",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "BSD-3-Clause and vendored permissive licenses per NumPy license set, including libdivide, Highway and random distributions."
+      },
       "source": "https://pypi.org/project/numpy/2.5.5/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "2.5.5"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "onnx-1.23.2-cp312-abi3-macosx_13_0_universal2.whl": "1b8680ce1e6a9a4736374a9dce4de14ea8ee05e0dccf0784a78a6e5646bdc1f6"
+        }
+      },
       "name": "onnx",
-      "version": "1.23.2",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "Apache-2.0. Include wheel LICENSE and NOTICE."
+      },
       "source": "https://pypi.org/project/onnx/1.23.2/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "1.23.2"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "onnxruntime-1.32.0-cp312-cp312-macosx_14_0_arm64.whl": "d52510bbbcc880c13b826f7d75cdf33ac5cf0bb864d960000fc29ce73f0cb83e"
+        }
+      },
       "name": "onnxruntime",
-      "version": "1.32.0",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "MIT. Include wheel LICENSE and ThirdPartyNotices."
+      },
       "source": "https://pypi.org/project/onnxruntime/1.32.0/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "1.32.0"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "opencv_contrib_python_headless-5.1.0.95+lightwork.3-cp312-cp312-macosx_15_0_arm64.whl": "9115959a0449491ec835f8f4e9befbf17bfd04c0069be4e6a633f426386b33f4"
+        }
+      },
       "name": "opencv-contrib-python-headless",
-      "version": "5.1.0.95+lightwork.3",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "Apache-2.0 and permissive bundled terms. Modified still image build, both wheel variants use the same extension. See OpenCV-build.txt, OpenCV credits, source archive and still_opencv.sh."
+      },
       "source": "https://pypi.org/project/opencv-contrib-python-headless/5.1.0.95/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "5.1.0.95+lightwork.3"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+        }
+      },
       "name": "Pillow",
-      "version": "13.0.0",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "MIT-CMU. Retain PIL and Pillow credits, bundled library notices, libavif, libaom and AOMedia patent terms."
+      },
       "source": "https://pypi.org/project/Pillow/13.0.0/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "13.0.0"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+        }
+      },
       "name": "psutil",
-      "version": "7.2.2",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "BSD-3-Clause per included wheel license."
+      },
       "source": "https://pypi.org/project/psutil/7.2.2/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "7.2.2"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "pymatting-1.1.16-py3-none-any.whl": "6ad3f787f90d7720b60e9734c33588cb30f98a66abf7bd772fa499d3a32b466a"
+        }
+      },
       "name": "PyMatting",
-      "version": "1.1.16",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "MIT per included wheel license."
+      },
       "source": "https://pypi.org/project/PyMatting/1.1.16/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "1.1.16"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl": "33484b3c959ab405a3b120f664b0d8eb6aeae302b4e3fe3eab0e558d9eac7b5c"
+        }
+      },
       "name": "PyYAML",
-      "version": "6.0.5",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "MIT per included wheel license."
+      },
       "source": "https://pypi.org/project/PyYAML/6.0.5/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "6.0.5"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl": "7bbf207c4453ce1ad2e00b17313852b33310b83090c2311bdaf97f93c0380d12"
+        }
+      },
       "name": "scipy",
-      "version": "1.18.1",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "BSD-3-Clause and embedded terms, including GCC runtime exception and bundled numerical libraries per SciPy wheel licenses."
+      },
       "source": "https://pypi.org/project/scipy/1.18.1/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "1.18.1"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "tifffile-2026.12.12-py3-none-any.whl": "3330e1fcafb4ac7f00f0519195fde10943bd2f35615b6ef3985a79e6ddbb5fb2"
+        }
+      },
       "name": "tifffile",
-      "version": "2026.12.12",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "BSD-3-Clause per included wheel license."
+      },
       "source": "https://pypi.org/project/tifffile/2026.12.12/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
+      "version": "2026.12.12"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "python-3.12.16-astral-20261215-macos-arm64.tar.gz": "e39084fa888b620aa728e78eadfdd1dd77b84079fd85d2dc731fdd3dc358d720"
+        }
+      },
       "name": "Python",
-      "version": "3.12.16",
-      "source": "https://www.python.org/downloads/",
-      "hashes": {},
       "redistribution": {
-        "cleared": false,
-        "evidence": "Bundled artifact and redistribution review pending."
-      }
+        "cleared": true,
+        "evidence": "PSF and historical terms. CPython-3.12.16-LICENSE.txt and separate notices for bundled dependencies including OpenSSL 3.5.10. Astral install_only repack changes archive root only."
+      },
+      "source": "https://github.com/astral-sh/python-build-standalone/releases/tag/20261215",
+      "version": "3.12.16"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "engine-0.1.0.json": "740983b70906e25da9b3ffb14a09b0c88af71d1d9879fd833fb04029ddf267c8"
+        }
+      },
       "name": "studio-backdrop",
-      "version": "1.0.0",
+      "redistribution": {
+        "cleared": true,
+        "evidence": "Apache-2.0. Engine LICENSE in bundle. Reviewed source in Code-Only-Method/studio-backdrop."
+      },
       "source": "Code-Only-Method/studio-backdrop/pyproject.toml",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Bundled artifact and redistribution review pending."
-      }
+      "version": "1.0.0"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "mlx-0.33.0-cp312-cp312-macosx_27_0_arm64.whl": "a5bfc218a80489e212fbb80759775671f40faf520176df9369ee72070ef03b6f"
+        }
+      },
       "name": "mlx",
-      "version": "0.33.0",
-      "source": "https://pypi.org/project/mlx/0.33.0/",
-      "hashes": {},
       "redistribution": {
-        "cleared": false,
-        "evidence": "Apple silicon development runtime. Artifact review pending."
-      }
+        "cleared": true,
+        "evidence": "MIT per MLX wheel LICENSE. Apple system frameworks supplied by macOS."
+      },
+      "source": "https://pypi.org/project/mlx/0.33.0/",
+      "version": "0.33.0"
     },
     {
+      "hashes": {
+        "macos-arm64": {
+          "mlx_metal-0.33.0-py3-none-macosx_27_0_arm64.whl": "badd3decd5bbd9ddd905a6f35e5ac6111a72a43294acd0679b5414ab9dafc6e0"
+        }
+      },
       "name": "mlx-metal",
-      "version": "0.33.0",
-      "source": "https://pypi.org/project/mlx-metal/0.33.0/",
-      "hashes": {},
       "redistribution": {
-        "cleared": false,
-        "evidence": "Apple silicon development runtime. Artifact review pending."
-      }
+        "cleared": true,
+        "evidence": "MIT for MLX and Apache-2.0 for metal-cpp. Retain both licenses."
+      },
+      "source": "https://pypi.org/project/mlx-metal/0.33.0/",
+      "version": "0.33.0"
     }
   ],
-  "validated_acceleration": [],
-  "packs": {
-    "pose": {
-      "default": "a7b7ac1",
-      "releases": {
-        "a7b7ac1": [
-          {
-            "filename": "yolo11n-pose.onnx",
-            "source": "https://huggingface.co/unileon-robotics/YOLO11-ONNX/resolve/a7b7ac1/yolo11n-pose.onnx",
-            "version": "a7b7ac1",
-            "provenance": "unileon-robotics YOLO11-ONNX",
-            "upstream_terms": "Upstream identifies AGPL-3.0.",
-            "size": 11786115,
-            "sha256": "84159992482a6011cea95f352180cdef6088808c11872a823e2f2a868a31d0b9",
-            "redistribution": {
-              "cleared": false,
-              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
-            }
-          }
-        ]
-      }
+  "encoders": {
+    "AVIF": [
+      "imagecodecs",
+      "Pillow"
+    ],
+    "HEIC": [
+      "macOS ImageIO"
+    ],
+    "JPEG": [
+      "Pillow"
+    ],
+    "JPEG XL": [],
+    "PNG": [
+      "opencv-contrib-python-headless"
+    ],
+    "TIFF": [
+      "tifffile",
+      "imagecodecs"
+    ]
+  },
+  "lama": {
+    "filename": "lama_fp32.onnx",
+    "redistribution": {
+      "cleared": true,
+      "evidence": "Apache-2.0 per Carve/LaMa-ONNX c3c0c9e and upstream license guidance (advimman/lama issue 230). Unmodified export. Retain Big-LaMa.txt, both upstream licenses and Apache-2.0.txt. No training images included."
     },
+    "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "size": 208044816,
+    "source": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx",
+    "upstream_terms": "Apache-2.0 per Carve/LaMa-ONNX c3c0c9e and upstream license guidance (advimman/lama issue 230)"
+  },
+  "packs": {
     "portrait": {
       "default": "dd7167f6a8b54ff7efc29a4c988938d79866464f",
       "releases": {
         "dd7167f6a8b54ff7efc29a4c988938d79866464f": [
           {
             "filename": "birefnet-portrait.onnx",
-            "source": "https://huggingface.co/onnx-community/BiRefNet-portrait-ONNX/resolve/dd7167f6a8b54ff7efc29a4c988938d79866464f/onnx/model.onnx",
-            "version": "dd7167f6a8b54ff7efc29a4c988938d79866464f",
             "provenance": "onnx-community BiRefNet Portrait FP32 export",
-            "upstream_terms": "Model cards list MIT.",
-            "size": 972666916,
-            "sha256": "1ba1c8ff5a7bbfadc8d8d13fb11d7be793f91f23d9d466549e37a854f6668f99",
             "redistribution": {
-              "cleared": false,
-              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
-            }
+              "cleared": true,
+              "evidence": "MIT per ZhengPeng7/BiRefNet weight guidance and onnx-community dd7167f. Renamed unmodified export. See BiRefNet-MIT.txt and Model-notices.txt."
+            },
+            "sha256": "1ba1c8ff5a7bbfadc8d8d13fb11d7be793f91f23d9d466549e37a854f6668f99",
+            "size": 972666916,
+            "source": "https://huggingface.co/onnx-community/BiRefNet-portrait-ONNX/resolve/dd7167f6a8b54ff7efc29a4c988938d79866464f/onnx/model.onnx",
+            "upstream_terms": "MIT per ZhengPeng7/BiRefNet weight guidance and onnx-community dd7167f",
+            "version": "dd7167f6a8b54ff7efc29a4c988938d79866464f"
+          }
+        ]
+      }
+    },
+    "pose": {
+      "default": "a7b7ac1",
+      "releases": {
+        "a7b7ac1": [
+          {
+            "filename": "yolo11n-pose.onnx",
+            "provenance": "unileon-robotics YOLO11-ONNX",
+            "redistribution": {
+              "cleared": true,
+              "evidence": "AGPL-3.0. Ultralytics and unileon-robotics a7b7ac1. Distribute only with complete public application source, Model-notices.txt, AGPL and the YOLO source companion with preferred editable checkpoint, architecture, export sources and reconstruction instructions."
+            },
+            "sha256": "84159992482a6011cea95f352180cdef6088808c11872a823e2f2a868a31d0b9",
+            "size": 11786115,
+            "source": "https://huggingface.co/unileon-robotics/YOLO11-ONNX/resolve/a7b7ac1/yolo11n-pose.onnx",
+            "upstream_terms": "AGPL-3.0",
+            "version": "a7b7ac1"
           }
         ]
       }
     },
     "vision": {
       "default": "1",
+      "helper": {
+        "execution": "Separate local Python and MediaPipe environment, CPU",
+        "hashes": {
+          "macos-arm64": {
+            "mediapipe-1.4.0-py3-none-macosx_11_0_arm64.whl": "375da7a3b4e4d5ffbcdbef53b849bc51e029c0d8a306da961df43a2964710b31"
+          }
+        },
+        "name": "mediapipe",
+        "redistribution": {
+          "cleared": true,
+          "evidence": "Apache-2.0. Retain MediaPipe-LICENSE.txt, full NOTICE including privacy terms, and MediaPipe-changes.txt. Packaged helper launched with network restriction."
+        },
+        "source": "https://pypi.org/project/mediapipe/1.4.0/",
+        "version": "1.4.0"
+      },
       "releases": {
         "1": [
           {
             "filename": "hand_landmarker.task",
-            "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-            "version": "float16/1",
             "provenance": "Google MediaPipe hand landmarks",
-            "upstream_terms": "Model terms require review.",
-            "size": 7819105,
-            "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
             "redistribution": {
-              "cleared": false,
-              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
-            }
+              "cleared": true,
+              "evidence": "Apache-2.0 per litert-community/MediaPipe-HandLandmarker-Full 74806d5. Original Google float16 v1. See Model-notices.txt and Apache-2.0.txt."
+            },
+            "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+            "size": 7819105,
+            "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+            "upstream_terms": "Apache-2.0 per litert-community/MediaPipe-HandLandmarker-Full 74806d5",
+            "version": "float16/1"
           },
           {
             "filename": "hair_segmenter.tflite",
-            "source": "https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/1/hair_segmenter.tflite",
-            "version": "float32/1",
             "provenance": "Google MediaPipe hair segmenter",
-            "upstream_terms": "Model terms require review.",
-            "size": 781618,
-            "sha256": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
             "redistribution": {
-              "cleared": false,
-              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
-            }
+              "cleared": true,
+              "evidence": "Apache-2.0 per litert-community/MediaPipe-ImageSegmenter-Hair 636ae70. Original Google float32 v1. See Model-notices.txt and Apache-2.0.txt."
+            },
+            "sha256": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+            "size": 781618,
+            "source": "https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/1/hair_segmenter.tflite",
+            "upstream_terms": "Apache-2.0 per litert-community/MediaPipe-ImageSegmenter-Hair 636ae70",
+            "version": "float32/1"
           }
         ]
-      },
-      "helper": {
-        "name": "mediapipe",
-        "version": "1.4.0",
-        "source": "https://pypi.org/project/mediapipe/1.4.0/",
-        "execution": "Separate local Python and MediaPipe environment, CPU",
-        "redistribution": {
-          "cleared": false,
-          "evidence": "Private helper. Platform artifact hashes and release review pending."
-        },
-        "hashes": {}
       }
     }
   },
-  "encoders": {
-    "TIFF": [
-      "tifffile",
-      "imagecodecs"
-    ],
-    "PNG": [
-      "opencv-contrib-python-headless"
-    ],
-    "JPEG": [
-      "Pillow"
-    ],
-    "HEIC": ["macOS ImageIO"],
-    "AVIF": [
-      "imagecodecs",
-      "Pillow"
-    ],
-    "JPEG XL": []
-  },
-  "artifact_hash_format": {
-    "platforms": [
-      "macos-arm64",
-      "windows-x64"
-    ],
-    "entry_shape": {
-      "platform": {
-        "artifact filename": "SHA-256"
-      }
-    },
-    "status": "No verified release artifacts have been staged for either platform."
-  },
+  "schema": 1,
   "studio_select": {
-    "version": "0.2",
-    "study": "v011",
     "backend": "MLX/Metal",
-    "platform": "macos-arm64",
+    "helper": "LightworkVision/LightworkVision",
     "packs": [
       "portrait",
       "pose",
       "vision"
     ],
-    "helper": "LightworkVision/LightworkVision",
+    "platform": "macos-arm64",
     "redistribution": {
-      "cleared": false,
-      "evidence": "Private evaluation only. Confirm YOLO pose, BiRefNet, MediaPipe, MLX and all model terms before distribution."
-    }
-  }
+      "cleared": true,
+      "evidence": "macOS arm64 only. Source and scripts under AGPL-3.0-only with the Apache-2.0 engine, MIT MLX, Apache-2.0 MediaPipe with changes disclosed and the four separately identified model decisions. Requires the source companions."
+    },
+    "study": "v011",
+    "version": "0.2"
+  },
+  "validated_acceleration": []
 }
