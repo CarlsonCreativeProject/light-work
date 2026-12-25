@@ -1,6 +1,6 @@
 # Build Light Work 0.1.0
 
-Use a fresh checkout on Apple silicon with native arm64 CPython 3.12.16. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
+Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The current MLX libraries target macOS 27.0. The rehearsal ran on 27.2.1. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
 
 **Scope.** You can run source tests, use the standalone engine or build an internal rehearsal. The public build is blocked pending reviewed artifacts, notices and redistribution decisions. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
 

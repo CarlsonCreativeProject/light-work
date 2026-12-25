@@ -1,6 +1,6 @@
 # Light Work
 
-Light Work is a studio background editor for Lightroom Classic on Apple Silicon Macs. Review a batch in Grid, refine a subject or backdrop in Retouch, then return approved edits to your catalog as separate files.
+Light Work is a studio background editor for Lightroom Classic on Apple Silicon Macs. The current build requires macOS 27.0 or later. Review a batch in Grid, refine a subject or backdrop in Retouch, then return approved edits to your catalog as separate files.
 
 **0.1.0 is in beta preparation.** This checkout is for developers. A verified public installer is still pending. The app runs locally with separately provisioned models.
 

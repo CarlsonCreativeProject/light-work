@@ -6,7 +6,7 @@ Light Work helps studio photographers clean up backgrounds while keeping control
 
 ## Before you start
 
-- You need an Apple Silicon Mac and Adobe Lightroom Classic. This beta does not support Intel Macs or Windows.
+- You need an Apple Silicon Mac running macOS 27.0 or later and Adobe Lightroom Classic. The current MLX libraries target macOS 27.0. The app rehearsal ran on macOS 27.2.1. The two-photo Lightroom test used Lightroom Classic 16.0.1 on the previous build. This beta does not support Intel Macs or Windows.
 - Use a test catalog and copies of your photos. Start with a small batch. Full-resolution TIFFs, masks and revision history can use substantial disk space.
 - This beta has local signatures and no Apple notarization. macOS may block it and managed Macs may prevent installation. Read [Apple’s guidance](https://support.apple.com/en-us/102445). If you cannot verify the source or see a malware or damage warning, stop. Leave system protections enabled.
 
