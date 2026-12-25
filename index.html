@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light Work for Mac | Studio retouching for Lightroom Classic</title>
+  <meta name="description" content="Light Work is a free, open-source studio retouching app for Mac. Clean up backdrops, remove distractions and expand portraits without a trip to Photoshop.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="examples.js"></script>
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro-pending");</script>
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="processing.css">
+  <script defer src="processing.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="intro.js"></script>
+</head>
+<body id="top">
+  <main>
+  <div class="sky">
+    <header class="container">
+      <a class="brand" href="#top"><img src="assets/mark.png" width="34" height="34" alt="">Light Work</a>
+      <nav aria-label="Main">
+        <a href="#tools">Tools</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#speed-title">Speed</a>
+        <a href="#faq">FAQ</a>
+        <a class="pill dark" href="https://github.com/CarlsonCreativeProject/light-work/releases" target="_blank" rel="noopener noreferrer" aria-label="Download Light Work on GitHub (opens in a new tab)">GitHub
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.72-.49.06-.48.06-.48.8.06 1.22.82 1.22.82.71 1.22 1.86.87 2.31.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4.02 0c1.52-1.03 2.19-.82 2.19-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.18c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/>
+          </svg>
+        </a>
+        <button hidden type="button" class="theme" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+          </svg>
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+      <section class="hero container">
+        <div>
+          <h1>Edit your seamless <br>backgrounds <br><span>faster</span></h1>
+          <p class="lead">Streamline your studio photography workflow with a tool that immediately feels familiar</p>
+          <a href="#tools" class="pill">Explore tools
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+          </a>
+        </div>
+        <div class="compare portrait" role="group" aria-label="Studio backdrop comparison" style="--split:0%">
+          <img src="assets/portrait-clean.jpg" alt="Dancer in a split leap against a smooth gray sweep" fetchpriority="high">
+          <img class="before" src="assets/portrait-original.jpg" alt="Original leap with the backdrop stand and ceiling visible" fetchpriority="high">
+          <span class="label">Before</span>
+          <span class="label right">After</span>
+          <span class="divider" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="0" aria-label="Original portrait visible" aria-valuetext="0% before, 100% after">
+          <svg class="subject-trace" viewBox="0 0 2755 4000" aria-hidden="true" hidden>
+            <path pathLength="1" vector-effect="non-scaling-stroke" d="M1376 410 1318 427 1288 447 1270 446 1252 459 1208 479 1181 496 1161 519 1152 549 1141 628 1128 691 1125 749 1116 809 1114 861 1123 886 1168 1078 1221 1204 1257 1262 1265 1332 1283 1383 1297 1404 1299 1493 1279 1525 1251 1536 1227 1557 1193 1573 1170 1589 1071 1578 962 1558 900 1555 876 1559 798 1533 752 1500 711 1479 656 1462 592 1448 501 1419 441 1405 383 1378 364 1373 314 1325 285 1290 251 1269 200 1267 189 1275 174 1276 165 1290 162 1304 167 1323 192 1359 308 1441 359 1461 382 1461 442 1481 506 1519 608 1592 643 1608 708 1628 746 1661 775 1678 988 1765 1090 1814 1169 1844 1227 1885 1268 1932 1319 1973 1410 2023 1513 2089 1545 2104 1624 2130 1649 2142 1676 2165 1729 2223 1804 2274 1839 2288 1913 2293 2050 2323 2088 2335 2122 2353 2134 2369 2146 2406 2160 2414 2196 2413 2237 2401 2248 2392 2262 2391 2267 2395 2273 2394 2320 2408 2386 2446 2401 2447 2414 2434 2409 2405 2382 2357 2334 2328 2298 2298 2252 2274 2215 2260 2110 2237 2060 2220 1848 2115 1807 2084 1753 2035 1722 2017 1704 2000 1666 1956 1635 1902 1599 1862 1564 1837 1537 1824 1526 1812 1510 1805 1508 1801 1510 1794 1527 1781 1544 1747 1543 1737 1594 1675 1637 1594 1664 1528 1680 1449 1696 1403 1710 1378 1737 1361 1837 1371 1882 1370 1927 1377 1976 1378 2039 1392 2142 1386 2300 1369 2332 1369 2367 1388 2425 1399 2457 1416 2464 1414 2466 1409 2451 1393 2455 1376 2448 1363 2458 1345 2475 1355 2504 1382 2513 1383 2517 1380 2515 1368 2493 1341 2461 1311 2441 1300 2415 1294 2391 1277 2378 1281 2353 1298 2227 1299 2182 1290 2082 1278 1967 1283 1908 1274 1851 1273 1803 1247 1769 1234 1756 1233 1759 1238 1756 1239 1745 1233 1724 1229 1708 1230 1689 1222 1665 1225 1648 1216 1615 1210 1594 1198 1574 1194 1559 1181 1548 1158 1543 1068 1539 1057 1543 1043 1541 1031 1564 1026 1574 1010 1574 1001 1565 977 1569 964 1566 918 1553 885 1547 882 1541 872 1535 873 1536 868 1509 841 1489 809 1430 808 1421 813 1417 806 1411 809 1404 807 1394 826 1386 828 1374 838 1366 838 1363 853 1349 860 1343 879 1336 889 1331 904 1339 919 1336 954 1339 970 1347 981 1352 1037 1363 1049 1373 1048 1377 1051 1390 1092 1405 1110 1410 1138 1406 1156 1393 1156 1376 1136 1357 1126 1331 1095 1290 1062 1271 984 1259 949 1240 915 1219 892 1210 872 1206 851 1210 804 1210 736 1201 602 1206 565 1211 553 1221 546 1245 544 1280 528 1319 520 1330 513 1334 499 1384 516 1395 512 1393 504 1368 492 1373 488 1392 486 1395 482 1393 474 1357 471 1314 460 1329 445 1375 424 1379 418Z"/>
+          </svg>
+          <button class="intro-control" type="button" aria-label="Replay backdrop cleanup" hidden>Replay</button>
+        </div>
+      </section>
+  </div>
+  <section class="container section" id="tools">
+    <h2>Retouching tools in action</h2>
+    <p class="instructions">Choose a tool to watch the edit, then drag the divider to compare.</p>
+    <div class="tour">
+      <select hidden aria-label="Choose a retouching tool"></select>
+      <div class="tool-list" role="group" aria-label="Retouch tools" hidden></div>
+      <div class="demo">
+        <div class="compare detail" style="--split:37%">
+          <img src="assets/process/pose-after.webp" alt="A red mask covers the dancer">
+          <img class="before" src="assets/process/pose-before.webp" alt="Dancer leaping in front of the studio paper">
+          <span class="label">Original</span>
+          <span class="label right">Mask</span>
+          <span class="divider" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="37" aria-label="Original detail visible" aria-valuetext="37% original, 63% mask">
+        </div>
+        <div class="scenes" role="group" aria-label="Examples" hidden></div>
+        <p class="tip" aria-live="polite">The red mask shows which parts of the portrait Studio Select protects during cleanup.</p>
+      </div>
+    </div>
+    <section class="processing" aria-labelledby="processing-title">
+      <h2 id="processing-title">What happens during import?</h2>
+      <div class="process-walk">
+        <div class="process-view" id="process-view">
+          <img src="assets/process/outline.webp" loading="lazy" alt="A yellow outline traces the dancer’s silhouette against the studio backdrop.">
+          <svg class="hand-marks" viewBox="0 0 1239 1800" aria-hidden="true" hidden>
+            <path d="M520 261 552 229 587 207 617 186 M587 207 624 217 M587 207 625 230 M1036 602 1071 593 1131 621 M1071 593 1099 636"/>
+            <g>
+              <circle cx="520" cy="261" r="7"/><circle cx="552" cy="229" r="7"/><circle cx="587" cy="207" r="7"/>
+              <circle cx="617" cy="186" r="7"/><circle cx="624" cy="217" r="7"/><circle cx="625" cy="230" r="7"/>
+              <circle cx="1036" cy="602" r="7"/><circle cx="1071" cy="593" r="7"/><circle cx="1131" cy="621" r="7"/><circle cx="1099" cy="636" r="7"/>
+            </g>
+          </svg>
+          <svg class="floor-guide" viewBox="0 0 1239 1800" aria-hidden="true" hidden>
+            <!-- Quadratic through the saved left, center and right sweep estimates. -->
+            <path d="M0 1492 Q619.5 1453 1239 1402" stroke-dasharray="20 16"/>
+            <circle cx="620" cy="1450" r="10"/>
+          </svg>
+        </div>
+        <div class="process-guide">
+          <div class="process-controls" role="group" aria-label="Import processing steps">
+            <button type="button" aria-pressed="true" aria-controls="process-view" data-image="assets/process/outline.webp" data-alt="A yellow outline traces the dancer’s silhouette against the studio backdrop.">
+              <span>1</span> <strong>Find the subject</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="process-view" data-image="assets/portrait-original.jpg" data-alt="Yellow landmarks follow the dancer’s hands and fingers.">
+              <span>2</span> <strong>Identify the hands</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="process-view" data-image="assets/process/refined.webp" data-alt="A red overlay covers the dancer from fingertips to toes.">
+              <span>3</span> <strong>Refine the subject mask</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="process-view" data-image="assets/process/sweep.webp" data-alt="Yellow stripes mark areas to fill. A dashed line follows the estimated bend where the paper meets the floor.">
+              <span>4</span> <strong>Map the backdrop</strong>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="process-view" data-image="assets/portrait-clean.jpg" data-alt="A continuous gray backdrop surrounds the dancer. A soft shadow remains on the floor.">
+              <span>5</span> <strong>Smooth and extend the paper</strong>
+            </button>
+          </div>
+          <div class="process-copy" aria-live="polite" aria-atomic="true">
+            <p data-title="Find the subject">Studio Select estimates the dancer’s silhouette. The yellow outline shows where the subject meets the background.</p>
+            <p data-title="Identify the hands" hidden>Both hands cross the edge of the paper. Studio Select looks for landmarks on each hand to help it follow individual fingers. The markers here illustrate that step.</p>
+            <p data-title="Refine the subject mask" hidden>Studio Select refines the mask along the hairline and between fingers. Red shows the protected subject. Softer red marks partial coverage along fine edges.</p>
+            <p data-title="Map the backdrop" hidden>The dashed line shows where Light Work estimates the paper curves onto the floor. Yellow stripes mark the areas beyond the paper that need filling.</p>
+            <p data-title="Smooth and extend the paper" hidden>Background Cleanup smooths the paper and fills the gaps with matching light and texture. The soft shadow under the dancer stays visible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section id="workflow" class="workflow">
+    <div class="container section">
+      <h2>Fits right into your Lightroom Classic Workflow</h2>
+      <div class="steps">
+        <div>
+          <h3>Start with a shoot</h3>
+          <p>Select a batch in Lightroom Classic. Light Work finds each subject and cleans up the backdrop as the photos arrive.</p>
+        </div>
+        <div>
+          <h3>Make tweaks</h3>
+          <p>Smooth the paper, remove blemishes, clean up the floor and adjust the framing.</p>
+        </div>
+        <div>
+          <h3>Review and return</h3>
+          <p>Approve the finished portraits and send them back to your catalog alongside the originals.</p>
+        </div>
+      </div>
+      <div id="app">
+        <div class="workspace-heading">
+          <h2>Inside Light Work</h2>
+          <div class="views" role="group" aria-label="Workspace" hidden>
+            <button type="button" aria-pressed="true">Grid</button>
+            <button type="button" aria-pressed="false">Retouch</button>
+          </div>
+        </div>
+        <div class="workspace-previews">
+          <img class="screenshot" width="2304" height="1320" src="assets/grid.png" alt="Grid view with a shoot arranged for review">
+          <img class="screenshot" width="2304" height="1320" src="assets/retouch.png" fetchpriority="low" alt="Retouch view with a portrait and editing tools">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="container section performance" aria-labelledby="speed-title">
+    <h2 id="speed-title">Processing and export times</h2>
+    <p class="lead">Medians for three portraits (11 to 12 MP) on Apple M4 Max.</p>
+    <dl class="times">
+      <div><dt>Studio Select</dt><dd class="time">1.67 <span>s</span></dd><dd class="scope">Included in processing</dd></div>
+      <div><dt>Launch to finished TIFF</dt><dd class="time">8.49 <span>s</span></dd><dd class="scope">Selection and backdrop cleanup</dd></div>
+      <div><dt>JPEG export</dt><dd class="time">0.21 <span>s</span></dd><dd class="scope">Full resolution at quality 90</dd></div>
+    </dl>
+    <details class="method">
+      <summary>How we measured</summary>
+      <p>Each 16-bit TIFF started a fresh Light Work 0.1.1 session on macOS 27.2.1. JPEG export includes encoding, verification and saving. Timings exclude Lightroom and manual review.</p>
+    </details>
+  </section>
+  <section class="local">
+    <div class="container section local-grid">
+      <div>
+        <h2>Free and open source</h2>
+        <p>Your photos stay on your Mac. Six local models, no subscription or credits.</p>
+        <p class="privacy">Optional GitHub update checks send no photos or catalog data.</p>
+      </div>
+      <dl class="models">
+        <div><dt>Subject selection</dt><dd>BiRefNet Portrait and YOLO11n Pose</dd></div>
+        <div><dt>Fine detail</dt><dd>MediaPipe Hand Landmarker and Hair Segmenter</dd></div>
+        <div><dt>Object removal</dt><dd>Big-LaMa</dd></div>
+        <div><dt>Foreground masks</dt><dd>U²-Net</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="container section faq" id="faq">
+    <h2>Questions</h2>
+    <div>
+      <details>
+        <summary>What do I need?</summary>
+        <p>Apple silicon, macOS 27 or later and Lightroom Classic, sold separately.</p>
+      </details>
+      <details>
+        <summary>What happens to my originals?</summary>
+        <p>Light Work returns separate copies.</p>
+      </details>
+      <details>
+        <summary>Can I correct the subject selection?</summary>
+        <p>Yes, with brushes or lassos.</p>
+      </details>
+      <details>
+        <summary>Can I finish a shoot later?</summary>
+        <p>Choose Keep for Later and recover the session from the same catalog.</p>
+      </details>
+    </div>
+  </section>
+  </main>
+  <footer class="container">
+    <a class="brand" href="#top"><img src="assets/mark.png" width="34" height="34" alt="">Light Work</a>
+    <a href="#top">Back to top</a>
+  </footer>
+  <dialog aria-label="Enlarged preview"><button type="button" aria-label="Close preview">×</button><img src="assets/icon.png" alt=""></dialog>
+</body>
+</html>
