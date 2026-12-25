@@ -79,7 +79,7 @@ STUDIO_BUILD_MODE=rehearsal bash StudioBackdrop/packaging/macos.sh "$rehearsal"
 "$rehearsal/install/Light Work.app/Contents/MacOS/Lightwork" --preflight
 ```
 
-Keep the application, Lightroom plug-in, `LightworkVision` and `models` together. The app contains the project license, engine license and source notice under `Contents/Resources/Licenses`. The script verifies their contents and writes `fingerprint.json` outside it. Optional local image verification uses `hdiutil` to create, mount read-only, extract and eject an internal disk image. Run only after the rehearsal succeeds.
+Keep the application, Lightroom plug-in, `LightworkVision` and `models` together. The app contains the project license, engine license and source notice under `Contents/Resources/Licenses`. The script verifies their contents and writes `fingerprint.json` outside it. Optional local image verification uses `hdiutil` to create, mount read-only, extract and eject an internal disk image. Run only after the rehearsal succeeds. The image builder puts the app’s `Lightwork.icns` on the draggable folder using a hidden Finder resource fork. It checks the icon on the mounted volume and the extracted copy, then compares the rest of the contents with the original installation. The signed app stays unchanged.
 
 ```sh
 "$desktop" -B -m StudioBackdrop.packaging.rehearsal_dmg

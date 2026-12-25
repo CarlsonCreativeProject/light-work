@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
+import subprocess
 from types import SimpleNamespace
 
 import pytest
@@ -65,14 +65,15 @@ def test_cli_with_simulated_image_tools(paths, monkeypatch, case, capsys):
     def verify(root, *, release):
         assert release
         verified.append(root)
-        result = release_dmg.verify_install.fingerprint(root)
+        result = release_dmg.verify_install.fingerprint(root, folder_icon=len(verified) == 2)
         if case == "changed-extraction" and len(verified) == 2:
             result["sample"]["mode"] = 0
         return result
 
     def fake_run(tool, *args):
         if tool == "/usr/bin/ditto":
-            shutil.copytree(*args, symlinks=True)
+            # Preserve resource forks and Finder flags when simulating the disk image.
+            subprocess.run([tool, *args], check=True)
             return
         assert tool == "/usr/bin/hdiutil"
         action = args[0]
@@ -83,7 +84,7 @@ def test_cli_with_simulated_image_tools(paths, monkeypatch, case, capsys):
         if action == "attach":
             assert "-readonly" in args
             mount = args[args.index("-mountpoint") + 1]
-            shutil.copytree(output / "verification/image", mount, dirs_exist_ok=True, symlinks=True)
+            subprocess.run(["/usr/bin/ditto", output / "verification/image", mount], check=True)
 
     monkeypatch.setattr(release_dmg.verify_install, "verify", verify)
     monkeypatch.setattr(rehearsal_dmg, "run", fake_run)

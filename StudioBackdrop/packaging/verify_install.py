@@ -24,11 +24,17 @@ def check_names(directory, names):
         raise ValueError(f"Unexpected contents in {directory}")
 
 
-def fingerprint(root):
+def fingerprint(root, *, folder_icon=False):
     """Record files and relative links, including executable permissions."""
     entries = {}
+    if folder_icon:
+        from StudioBackdrop.packaging.rehearsal_dmg import verify_folder_icon
+
+        verify_folder_icon(root)
     for path in sorted(root.rglob("*")):
         name = path.relative_to(root).as_posix()
+        if folder_icon and name == "Icon\r":
+            continue
         if path.name in {".DS_Store", "private-developer-build", "private-model-directory.txt"}:
             raise ValueError(f"Forbidden file: {name}")
         if path.is_symlink():
@@ -91,8 +97,13 @@ def verify(root, *, release=False):
         notices = models.load_components()["build"][TARGET]["notices"]
         check_names(root / "Notices", notices)
         verify_notices({"notices": notices}, root / "Notices")
+    # Only the extracted drag target has the Finder custom icon. The original
+    # release fingerprint remains strict and includes every input file.
+    folder_icon = (root / "Icon\r").exists()
+    if folder_icon:
+        required_directories.append("Icon\r")
     check_names(root, required_directories)
-    entries = fingerprint(root)
+    entries = fingerprint(root, folder_icon=folder_icon)
     verify_license_payload(root / APP)
     plugin = root / PLUGIN
     check_names(plugin, [f"{name}.lua" for name in preflight._PLUGIN_FILES])

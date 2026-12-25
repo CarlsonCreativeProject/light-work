@@ -13,7 +13,7 @@ Light Work helps studio photographers clean up backgrounds while keeping control
 ## Install
 
 1. Download `Light-Work-0.1.0.dmg` from the project’s GitHub Releases page and compare its SHA-256 checksum with the one in the release. In Terminal, type `shasum -a 256`, add a space, drag the downloaded file into Terminal and press Return. If the values differ, stop.
-2. Open the disk image. Drag the **Light Work folder** to Applications and eject the disk image. Keep the whole folder together. If you already have a copy, finish any retained sessions and preserve your old folder before installing.
+2. Open the disk image. Drag **Light Work** (the folder with the app icon) to **Applications**. Wait for copying to finish, then eject the disk image. Keep the app, plug-in, helper and models together in that folder. If you already have a copy, finish any retained sessions and preserve your old folder before installing.
 3. In Lightroom Classic, open **File → Plug-in Manager → Add**. Choose **Applications → Light Work → Lightwork.lrplugin**. Enable only one Light Work entry.
 4. In Library, select a test copy and choose **Library → Plug-in Extras → Open in Light Work**. Check **Light Work → About Light Work** for the version.
 5. Inspect the selection and cleanup. Approve a photo, choose **Save Approved to Lightroom** and start with 16-bit TIFF. Verify the returned file before closing the session.

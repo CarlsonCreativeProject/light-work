@@ -21,8 +21,10 @@ VOLUME = "Light Work INTERNAL"
 TITLE = "INTERNAL • NOT FOR DISTRIBUTION"
 FOLDER = "Light Work"
 POSITIONS = {FOLDER: (196, 198), "Applications": (464, 198)}
-WIDTH, HEIGHT = 660, 400
+WIDTH, HEIGHT = 660, 428
 ICON_SIZE = 112
+FOLDER_ICON = "Icon\r"
+FINDER_INFO = "com.apple.FinderInfo"
 
 
 class ImageDesign(NamedTuple):
@@ -80,13 +82,54 @@ def write_artwork(root, design=INTERNAL):
     shutil.copyfile(PACKAGING / "Lightwork.icns", root / ".VolumeIcon.icns")
     preview = pages[0].copy()
     for name, (x, y) in POSITIONS.items():
-        asset = "GenericFolderIcon" if name == FOLDER else "ApplicationsFolderIcon"
-        icon = Image.open(f"/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/{asset}.icns")
+        asset = (PACKAGING / "Lightwork.icns" if name == FOLDER else
+                 Path("/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ApplicationsFolderIcon.icns"))
+        icon = Image.open(asset)
         icon = icon.convert("RGBA").resize((ICON_SIZE, ICON_SIZE), Image.Resampling.LANCZOS)
         preview.paste(icon, (x - ICON_SIZE // 2, y - ICON_SIZE // 2), icon)
         ImageDraw.Draw(preview).text((x, 268), name, anchor="mm", fill="black",
                                      font=ImageFont.truetype("/System/Library/Fonts/HelveticaNeue.ttc", 15))
     preview.save(root.parent / "layout-preview.png")
+
+
+def icon_resource():
+    """Encode the complete ICNS as the custom-icon resource in a classic resource fork."""
+    data = (PACKAGING / "Lightwork.icns").read_bytes()
+    payload = struct.pack(">I", len(data)) + data
+    # One icns type, one unnamed resource (-16455), no attributes or name list.
+    types = struct.pack(">H4sHHhHII", 0, b"icns", 0, 10, -16455, 0xffff, 0, 0)
+    index = bytes(8) + struct.pack(">HH", 28, 28 + len(types)) + types
+    header = struct.pack(">IIII", 256, 256 + len(payload), len(payload), 16 + len(index))
+    return header + bytes(240) + payload + header + index
+
+
+def set_folder_icon(folder):
+    """Decorate only the staged drag target, outside the signed app bundle."""
+    icon = folder / FOLDER_ICON
+    icon.touch(exist_ok=False)
+    (icon / "..namedfork/rsrc").write_bytes(icon_resource())
+    for path, metadata in (
+        (icon, b"iconMACS" + b"\x40\x00" + bytes(22)),
+        (folder, bytes(8) + b"\x04\x00" + bytes(22)),
+    ):
+        subprocess.run(["/usr/bin/xattr", "-wx", FINDER_INFO, metadata.hex(), path], check=True)
+
+
+def verify_folder_icon(folder):
+    """Require the hidden zero-byte icon, both Finder flags and the exact resource."""
+    icon = folder / FOLDER_ICON
+    if (icon.is_symlink() or not icon.is_file() or icon.stat().st_size
+            or icon.stat().st_nlink != 1):
+        raise ValueError("Invalid custom folder icon file.")
+    for path, flag in ((icon, 0x4000), (folder, 0x0400)):
+        value = subprocess.run(
+            ["/usr/bin/xattr", "-px", FINDER_INFO, path], capture_output=True, text=True,
+        )
+        metadata = bytes.fromhex(value.stdout)
+        if value.returncode or len(metadata) != 32 or not int.from_bytes(metadata[8:10], "big") & flag:
+            raise ValueError("Invalid custom folder icon Finder flags.")
+    if (icon / "..namedfork/rsrc").read_bytes() != icon_resource():
+        raise ValueError("Invalid custom folder icon resource.")
 
 
 def background_alias(design=INTERNAL):
@@ -128,7 +171,7 @@ def finder_layout(design=INTERNAL):
 
     window = dict(ShowStatusBar=False, ShowToolbar=False, ShowTabView=False,
                   ContainerShowSidebar=False, ShowSidebar=False,
-                  WindowBounds="{{200, 300}, {660, 432}}")
+                  WindowBounds=f"{{{{200, 300}}, {{{WIDTH}, {HEIGHT + 32}}}}}")
     view = dict(viewOptionsVersion=1, backgroundType=2, backgroundImageAlias=background_alias(design),
                 backgroundColorRed=1.0, backgroundColorGreen=1.0, backgroundColorBlue=1.0,
                 gridOffsetX=0.0, gridOffsetY=0.0, gridSpacing=100.0, arrangeBy="none",
@@ -147,7 +190,7 @@ def finder_layout(design=INTERNAL):
     struct.pack_into(">I4sIII", data, 0, 1, b"Bud1", 2048, 2048, 2048)
     struct.pack_into(">IIIII", data, 36, 2, 0, len(records), 1, 4096)
     struct.pack_into(">IIIII", data, 2052, 3, 0, 2048 | 11, 32 | 5, 8192 | 13)
-    offset = 2052 + 4 + 256 * 4
+    offset = 2052 + 8 + 256 * 4
     struct.pack_into(">IB4sI", data, offset, 1, 4, b"DSDB", 1)
     offset += 13
     for power in range(32):
@@ -173,11 +216,15 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def inventory(root):
+def inventory(root, *, folder_icon=False):
     """Reject escaping links and compare all file content and executable flags."""
     result = {}
+    if folder_icon:
+        verify_folder_icon(root)
     for path in root.rglob("*"):
         relative = str(path.relative_to(root))
+        if folder_icon and relative == FOLDER_ICON:
+            continue
         if path.is_symlink():
             target = os.readlink(path)
             if os.path.isabs(target) or not path.resolve(strict=True).is_relative_to(root):
@@ -197,6 +244,8 @@ def make_image(install, output, design=INTERNAL):
     (stage / ".DS_Store").write_bytes(finder_layout(design))
     (stage / "Applications").symlink_to("/Applications")
     run("/usr/bin/ditto", install, stage / FOLDER)
+    set_folder_icon(stage / FOLDER)
+    verify_folder_icon(stage / FOLDER)
     image = output / design.filename
     # DiscRecording hybrid images inject FinderInfo into signed libraries.
     run("/usr/bin/hdiutil", "create", "-srcfolder", stage, "-fs", "APFS",
@@ -216,11 +265,12 @@ def make_image(install, output, design=INTERNAL):
         for name in (".DS_Store", ".background/background.tiff", ".VolumeIcon.icns"):
             if digest(mount / name) != digest(stage / name):
                 raise ValueError(f"Invalid mounted artwork: {name}")
+        verify_folder_icon(mount / FOLDER)
         copy = output / "Extracted Light Work"
         run("/usr/bin/ditto", mount / FOLDER, copy)
     finally:
         run("/usr/bin/hdiutil", "detach", mount)
-    if inventory(copy) != inventory(install):
+    if inventory(copy, folder_icon=True) != inventory(install):
         raise ValueError("Extracted install differs from source")
     return image, copy
 
