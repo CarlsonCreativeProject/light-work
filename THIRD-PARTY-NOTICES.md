@@ -14,14 +14,14 @@ The source archive excludes model weights and third-party runtime binaries. The 
 
 ## Binary releases
 
-For the 0.1.1 build 40 beta, obtain the three [matching source archives](README.md#matching-source-and-downloads) alongside the disk image at no additional charge. The `Notices` folder beside the installed app contains the pinned credits, licenses and change records. The app’s `Contents/Resources/Licenses` directory contains both project licenses and this notice.
+For the 0.1.2 build 41 beta, obtain the three [matching source archives](README.md#matching-source-and-downloads) alongside the disk image at no additional charge. The `Notices` folder beside the installed app contains the pinned credits, licenses and change records. The app’s `Contents/Resources/Licenses` directory contains both project licenses and this notice.
 
-- `Light-Work-0.1.1-source.tar.gz` supplies the desktop app, Lightroom plug-in, engine and scripts used to build and install the app.
-- `Light-Work-0.1.1-YOLO11n-pose-source.zip` contains the original checkpoint, Ultralytics source archives, architecture and settings, credits, license and conversion instructions. See `YOLO-source/Architecture.md` and `YOLO-source/Export.md` in the extracted archive.
-- `Light-Work-0.1.1-runtime-sources.tar.gz` contains `Runtime/Sources` and `Runtime/Notices` for Qt, PySide6, Shiboken6 and image libraries. `ExtraSources` includes OpenCV, certifi, ml_dtypes, setuptools and PyInstaller. `Artifacts` contains the pinned notices, engine source inventory and two still-image OpenCV wheels. See [building from release archives](BUILDING.md#build-from-release-archives) for restoring the remaining inputs.
+- `Light-Work-0.1.2-source.tar.gz` supplies the desktop app, Lightroom plug-in, engine and scripts used to build and install the app.
+- `Light-Work-0.1.2-YOLO11n-pose-source.zip` contains the original checkpoint, Ultralytics source archives, architecture and settings, credits, license and conversion instructions. See `YOLO-source/Architecture.md` and `YOLO-source/Export.md` in the extracted archive.
+- `Light-Work-0.1.2-runtime-sources.tar.gz` contains `Runtime/Sources` and `Runtime/Notices` for Qt, PySide6, Shiboken6 and image libraries. `ExtraSources` includes OpenCV, certifi, ml_dtypes, setuptools and PyInstaller. `Artifacts` contains the pinned notices, engine source inventory and two still-image OpenCV wheels. See [building from release archives](BUILDING.md#build-from-release-archives) for restoring the remaining inputs.
 
 ## Qt and library replacement
 
-Light Work uses Qt Base, Qt SVG, Qt Image Formats, PySide6 Essentials and Shiboken6 version 6.12.1 under the GNU Lesser General Public License version 3. See `Runtime/Notices/qtbase-LGPL-3.0-only.txt` and `Runtime/Notices/qtbase-GPL-3.0-only.txt` in the runtime source archive for the full terms. You may modify the libraries, use compatible replacements and reverse engineer the combined work to debug your modifications.
+Light Work uses Qt Base, Qt SVG, Qt Image Formats, PySide6 Essentials and Shiboken6 version 6.11.3 under the GNU Lesser General Public License version 3. See `Runtime/Notices/qtbase-LGPL-3.0-only.txt` and `Runtime/Notices/qtbase-GPL-3.0-only.txt` in the runtime source archive for the full terms. You may modify the libraries, use compatible replacements and reverse engineer the combined work to debug your modifications.
 
 Extract the runtime source archive and read `Runtime/Replacement.md` for the Qt SVG example, including the library path, linking changes, local signing and checks. Work on a separate copy of the complete installation. The example was tested with the upstream binary in a build 36 rehearsal. Independent compilation and the production signing configuration require separate verification.

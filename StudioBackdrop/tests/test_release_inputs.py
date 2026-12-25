@@ -283,23 +283,59 @@ def test_wheels_are_provisioned_offline_with_hashes(tmp_path, monkeypatch):
         calls.append(command)
         if "venv" in command:
             Path(command[-1]).mkdir()
+        if "--find-links" in command:
+            links = command[command.index("--find-links") + 1]
+            assert links != tmp_path
+            assert {path.name for path in links.iterdir()} == set(wheels)
+            assert command[5] == links / pip.name
+            for path in links.iterdir():
+                assert not path.is_symlink()
+                assert path.read_bytes() == (tmp_path / path.name).read_bytes()
 
     monkeypatch.setattr(subprocess, "run", record)
     destination = tmp_path / "venv"
     pip = tmp_path / "pip-1-py3-none-any.whl"
     pip.write_bytes(b"fixture")
     digest = hashlib.sha256(pip.read_bytes()).hexdigest()
-    wheels = {pip.name: digest, "opencv_contrib_python-1+local.3-py3-none-any.whl": "b" * 64}
+    locked = tmp_path / "opencv_contrib_python-1+local.3-cp312-cp312-macosx_15_0_arm64.whl"
+    locked.write_bytes(b"locked")
+    sibling = tmp_path / locked.name.replace("macosx_15", "macosx_27")
+    sibling.write_bytes(b"unpinned")
+    locked_digest = hashlib.sha256(locked.read_bytes()).hexdigest()
+    wheels = {pip.name: digest, locked.name: locked_digest}
     release_inputs.install_wheels("python", tmp_path, wheels, destination, {})
     assert "--without-pip" in calls[0]
     assert {"--no-index", "--no-deps", "--only-binary=:all:", "--require-hashes"} <= set(calls[1])
-    assert calls[1][calls[1].index("--find-links") + 1] == tmp_path
+    assert not calls[1][calls[1].index("--find-links") + 1].exists()
     assert calls[2][-1] == "check"
     assert (destination / "requirements.lock").read_text().splitlines() == [
         f"pip==1 --hash=sha256:{digest}",
-        f"opencv_contrib_python==1+local.3 --hash=sha256:{'b' * 64}",
+        f"opencv_contrib_python==1+local.3 --hash=sha256:{locked_digest}",
     ]
+    assert sibling.read_bytes() == b"unpinned"
     pip.write_bytes(b"changed")
     with pytest.raises(ValueError, match="bootstrap pip wheel SHA-256"):
         release_inputs.install_wheels("python", tmp_path, wheels, tmp_path / "second", {})
     assert len(calls) == 4
+
+
+@pytest.mark.parametrize("unsafe", ["symlink", "traversal"])
+def test_wheel_staging_rejects_escapes(tmp_path, monkeypatch, unsafe):
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    outside = tmp_path / "pip-1-py3-none-any.whl"
+    outside.write_bytes(b"fixture")
+    name = outside.name
+    if unsafe == "symlink":
+        (artifacts / name).symlink_to(outside)
+    else:
+        name = "../" + name
+    destination = tmp_path / "venv"
+    monkeypatch.setattr(subprocess, "run", lambda *args, **kwargs: destination.mkdir())
+    with pytest.raises(ValueError, match="filename|regular wheel"):
+        release_inputs.install_wheels(
+            "python", artifacts, {name: hashlib.sha256(outside.read_bytes()).hexdigest()},
+            destination, {},
+        )
+    if destination.exists():
+        assert list(destination.iterdir()) == [destination / "requirements.lock"]

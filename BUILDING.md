@@ -1,8 +1,8 @@
-# Build Light Work 0.1.1
+# Build Light Work 0.1.2
 
-Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The current MLX libraries target macOS 27.0. The rehearsal ran on 27.2.1. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
+Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The build host runs 27.2.1. The arm64 application targets macOS 15.0. Use the exact MLX and Metal wheels in the release manifest. A newer host can select variants that require a newer OS even at the same MLX version. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
 
-**Scope.** The first five sections cover development and internal rehearsals. For the build 40 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
+**Scope.** The first five sections cover development and internal rehearsals. For the build 41 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
 
 ## 1. Prepare local dependencies
 
@@ -65,6 +65,7 @@ Run the packaging checks before adding models. Use a temporary directory **outsi
 ```sh
 QT_QPA_PLATFORM=offscreen "$desktop" -m pytest -q \
   StudioBackdrop/tests/test_license_payload.py \
+  StudioBackdrop/tests/test_macos_target.py \
   StudioBackdrop/tests/test_release_inputs.py \
   StudioBackdrop/tests/test_release_dmg.py \
   StudioBackdrop/tests/test_rehearsal_dmg.py
@@ -112,7 +113,7 @@ The image and its verification files are for internal testing only. The launcher
 
 ## Build from release archives
 
-These instructions describe the 0.1.1 build 40 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
+These instructions describe the 0.1.2 build 41 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
 
 ### Verify and unpack
 
@@ -120,16 +121,16 @@ Start in a directory containing the three source archives and `SHA256SUMS.txt`. 
 
 ~~~sh
 set -e
-for archive in Light-Work-0.1.1-{source.tar.gz,runtime-sources.tar.gz,YOLO11n-pose-source.zip}; do
+for archive in Light-Work-0.1.2-{source.tar.gz,runtime-sources.tar.gz,YOLO11n-pose-source.zip}; do
   grep -F "  $archive" SHA256SUMS.txt | shasum -a 256 -c
 done
 python3.12 -I -B -c 'import platform, sys; assert platform.machine() == "arm64" and sys.version_info[:3] == (3, 12, 16)'
 work="$(mktemp -d)"
 work="$(cd "$work" && pwd -P)"
 mkdir "$work/source" "$work/runtime" "$work/pose"
-tar -xzf Light-Work-0.1.1-source.tar.gz -C "$work/source"
-tar -xzf Light-Work-0.1.1-runtime-sources.tar.gz -C "$work/runtime"
-unzip -q Light-Work-0.1.1-YOLO11n-pose-source.zip -d "$work/pose"
+tar -xzf Light-Work-0.1.2-source.tar.gz -C "$work/source"
+tar -xzf Light-Work-0.1.2-runtime-sources.tar.gz -C "$work/runtime"
+unzip -q Light-Work-0.1.2-YOLO11n-pose-source.zip -d "$work/pose"
 (cd "$work/pose/YOLO-source" && shasum -a 256 -c SHA256SUMS.txt)
 (cd "$work/runtime/Runtime" && shasum -a 256 -c SHA256SUMS.txt)
 manifest="$(find "$work/source" -path '*/StudioBackdrop/packaging/components.json' -type f)"
@@ -165,10 +166,26 @@ STUDIO_RELEASE_BOOTSTRAP="$bootstrap" STUDIO_RELEASE_ARTIFACTS="$artifacts" \
 PYTHONPATH="$source_root/Code-Only-Method/studio-backdrop/src" \
   "$work/build/desktop/bin/python" -B -m StudioBackdrop.packaging.release_dmg \
   --build "$work/build" --artifacts "$artifacts" --output "$work/image"
-(cd "$work/image" && shasum -a 256 -c Light-Work-0.1.1.dmg.sha256)
+(cd "$work/image" && shasum -a 256 -c Light-Work-0.1.2.dmg.sha256)
 ~~~
 
-The local image is `$work/image/Light-Work-0.1.1.dmg`. Its checksum verifies this build. Signing and image metadata can vary. For a downloaded image use the release’s `SHA256SUMS.txt`. Check the actual installer on a clean Mac, including offline startup, Lightroom delivery and session recovery. See [third-party notices](THIRD-PARTY-NOTICES.md#qt-and-library-replacement) for library replacements.
+The local image is `$work/image/Light-Work-0.1.2.dmg`. Its checksum verifies this build. Signing and image metadata can vary. For a downloaded image use the release’s `SHA256SUMS.txt`. Check the actual installer on a clean Mac, including offline startup, Lightroom delivery and session recovery. See [third-party notices](THIRD-PARTY-NOTICES.md#qt-and-library-replacement) for library replacements.
+
+### Checking macOS 15 compatibility
+
+The 0.1.2 release build uses the macOS 15 variants of MLX and MLX Metal 0.33.0 with PySide6 Essentials and Shiboken 6.11.3. The installer verifies the application minimum, each native arm64 load command and the MLX Metal shader targets on both the original installation and its extracted copy. Pip sees only the exact wheels listed for the current environment. A wheel filename alone cannot establish compatibility.
+
+On Apple Silicon running Sequoia 15, Tahoe 26 and macOS 27, copy the complete folder from the image. From that folder, run these checks without changing system protections.
+
+~~~sh
+sw_vers -productVersion
+uname -m
+codesign --verify --deep --strict "Light Work.app"
+codesign --verify --deep --strict LightworkVision/LightworkVision
+"Light Work.app/Contents/MacOS/Lightwork" --preflight --check-heic
+~~~
+
+Use the corresponding Lightroom plug-in with a disposable catalog and photo copies. Confirm a 16-bit TIFF return and a native HEIC return, inspect the subject edges and backdrop and verify Metal acceleration. Compare identical Lightroom renditions, masks, embedded profiles and processing times on the same Mac. Treat successful binary checks as a prerequisite for this test.
 
 ## Signed incremental releases
 

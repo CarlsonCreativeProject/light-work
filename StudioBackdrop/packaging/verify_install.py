@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
 import subprocess
 
@@ -58,12 +59,64 @@ def fingerprint(root, *, folder_icon=False, release=False):
     return entries
 
 
-def verify_native(path):
+def verify_macos_target(path, commands):
+    """Check the arm64 deployment target, independently of the SDK version."""
+    targets = [
+        block for block in re.split(r"^Load command \d+$", commands, flags=re.M)
+        if re.search(r"^\s*cmd (?:LC_BUILD_VERSION|LC_VERSION_MIN_\w+)\s*$", block, re.M)
+    ]
+    if len(targets) != 1:
+        raise ValueError(f"Missing, ambiguous or non-macOS deployment target in {path}")
+
+    target = targets[0]
+    modern = "cmd LC_BUILD_VERSION" in target
+    if modern:
+        platforms = re.findall(r"^\s*platform (\S+)\s*$", target, re.M)
+        if platforms not in (["1"], ["MACOS"], ["macos"]):
+            raise ValueError(f"Expected macOS platform in {path}")
+    elif "cmd LC_VERSION_MIN_MACOSX" not in target:
+        raise ValueError(f"Expected macOS platform in {path}")
+    field = "minos" if modern else "version"
+    versions = re.findall(rf"^\s*{field} (\d+\.\d+(?:\.\d+)?)\s*$", target, re.M)
+    if len(versions) != 1:
+        raise ValueError(f"Invalid macOS minimum version in {path}")
+    minimum = tuple(map(int, versions[0].split(".")))
+    if minimum > (15, 0, 0) or minimum[0] == 0:
+        raise ValueError(f"Unsupported macOS minimum {versions[0]} in {path}")
+
+
+def verify_release_minimum(app):
+    with (app / "Contents/Info.plist").open("rb") as stream:
+        info = plistlib.load(stream)
+    if info.get("LSMinimumSystemVersion") != "15.0":
+        raise ValueError("Release LSMinimumSystemVersion must be 15.0")
+
+
+def verify_mlx_metal(app):
+    library = app / "Contents/Resources/mlx/lib/mlx.metallib"
+    if not library.is_file():
+        raise ValueError(f"Missing MLX Metal library: {library}")
+    data = library.read_bytes()
+    if not data.startswith(b"MTLB"):
+        raise ValueError(f"Invalid MLX Metal library: {library}")
+    # Check every embedded AIR triple. The AIR architecture revision (v27)
+    # is independent of the macOS deployment version following the platform.
+    targets = re.findall(rb"air64(?:_v\d+)?-apple-macosx(\d+\.\d+\.\d+)", data)
+    if not targets or len(targets) != data.count(b"air64"):
+        raise ValueError(f"Missing or unsupported AIR target in {library}")
+    for target in set(targets):
+        if tuple(map(int, target.split(b"."))) > (15, 0, 0):
+            raise ValueError(f"Unsupported AIR macOS minimum {target.decode()} in {library}")
+
+
+def verify_native(path, *, release=False):
     subprocess.run(["/usr/bin/lipo", "-verify_arch", "arm64", str(path)], check=True)
     subprocess.run(["/usr/bin/codesign", "--verify", "--strict", str(path)], check=True)
     commands = subprocess.check_output(
         ["/usr/bin/otool", "-arch", "arm64", "-l", str(path)], text=True,
     )
+    if release:
+        verify_macos_target(path, commands)
     for reference in re.findall(r"^\s*(?:path|name) (.+?) \(offset \d+\)", commands, re.M):
         check_codec_name(reference)
         if reference in {"@loader_path", "@executable_path"}:
@@ -98,6 +151,8 @@ def verify(root, *, release=False):
     if release:
         from StudioBackdrop.packaging.release_inputs import TARGET, verify_notices
 
+        verify_release_minimum(root / APP)
+        verify_mlx_metal(root / APP)
         required_directories.append("Notices")
         notices = models.load_components()["build"][TARGET]["notices"]
         check_names(root / "Notices", notices)
@@ -133,7 +188,7 @@ def verify(root, *, release=False):
                        check=True)
     for name, metadata in entries.items():
         if metadata.get("mach_o"):
-            verify_native(root / name)
+            verify_native(root / name, release=release)
     launcher = root / APP / "Contents/MacOS/Lightwork"
     subprocess.run([str(launcher), "--preflight"], cwd=root.parent,
                    env={"HOME": os.environ["HOME"], "PATH": "/usr/bin:/bin"}, check=True)

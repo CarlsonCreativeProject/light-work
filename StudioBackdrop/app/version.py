@@ -3,8 +3,8 @@
 import re
 from pathlib import Path
 
-VERSION = "0.1.1"
-BUILD = 40
+VERSION = "0.1.2"
+BUILD = 41
 VERSION_PARTS = tuple(int(part) for part in VERSION.split("."))
 DESKTOP_IDENTIFIER = "com.carlsoncreative.lightwork.desktop"
 PLUGIN_IDENTIFIER = "com.carlsoncreative.lightwork"

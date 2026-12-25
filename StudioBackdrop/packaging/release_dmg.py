@@ -1,4 +1,4 @@
-"""Package a verified Light Work 0.1.1 build locally. Run as a module."""
+"""Package a verified Light Work 0.1.2 build locally. Run as a module."""
 
 import argparse
 import json
@@ -9,13 +9,13 @@ from StudioBackdrop.app import models, version
 from StudioBackdrop.packaging import rehearsal_dmg, release_inputs, verify_install
 
 BETA = rehearsal_dmg.ImageDesign(
-    "Light Work 0.1.1", "APPLE SILICON  ·  BETA 0.1.1", "#364b65", "Light-Work-0.1.1.dmg",
+    "Light Work 0.1.2", "APPLE SILICON  ·  BETA 0.1.2", "#364b65", "Light-Work-0.1.2.dmg",
 )
 
 
 def prepare(build, artifacts, output):
-    if version.VERSION != "0.1.1":
-        raise ValueError("This beta layout is specific to Light Work 0.1.1.")
+    if version.VERSION != "0.1.2":
+        raise ValueError("This beta layout is specific to Light Work 0.1.2.")
     if any(path.is_symlink() for path in (build, artifacts, output)):
         raise ValueError("Use physical directories, not symbolic links.")
     build = build.resolve(strict=True)

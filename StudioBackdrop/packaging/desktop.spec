@@ -138,6 +138,7 @@ if sys.platform == "darwin":
             "CFBundleDisplayName": "Light Work",
             "CFBundleShortVersionString": VERSION,
             "CFBundleVersion": str(BUILD),
+            "LSMinimumSystemVersion": "15.0",
         },
     )
 else:

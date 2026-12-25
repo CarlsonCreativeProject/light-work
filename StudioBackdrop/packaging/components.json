@@ -185,16 +185,16 @@
         {
           "hashes": {
             "macos-arm64": {
-              "shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl": "65674daaf4722d392c7d01859bf26a38e878a7a7d9d49ae2a8eba49ff70df084"
+              "shiboken6-6.11.3-cp310-abi3-macosx_13_0_universal2.whl": "9287279112201e18a7820d29ce9dc4ceca4148c681f4189aff6f4cea652d43af"
             }
           },
           "name": "shiboken6",
           "redistribution": {
             "cleared": true,
-            "evidence": "LGPL-3.0-only. Linked as replaceable libraries. Provide Qt Base, SVG, Image Formats and PySide 6.12.1 sources including Shiboken, GPL/LGPL texts, attributions and Runtime/Replacement.md."
+            "evidence": "LGPL-3.0-only. Linked as replaceable libraries. Provide Qt Base, SVG, Image Formats and PySide 6.11.3 sources including Shiboken, GPL/LGPL texts, attributions and Runtime/Replacement.md."
           },
-          "source": "https://pypi.org/project/shiboken6/6.12.1/",
-          "version": "6.12.1"
+          "source": "https://pypi.org/project/shiboken6/6.11.3/",
+          "version": "6.11.3"
         },
         {
           "hashes": {
@@ -442,8 +442,8 @@
         "llvmlite-0.50.0-cp312-cp312-macosx_12_0_arm64.whl",
         "macholib-1.16.4-py2.py3-none-any.whl",
         "ml_dtypes-0.7.0-cp312-cp312-macosx_10_13_universal2.whl",
-        "mlx-0.33.0-cp312-cp312-macosx_27_0_arm64.whl",
-        "mlx_metal-0.33.0-py3-none-macosx_27_0_arm64.whl",
+        "mlx-0.33.0-cp312-cp312-macosx_15_0_arm64.whl",
+        "mlx_metal-0.33.0-py3-none-macosx_15_0_arm64.whl",
         "numba-0.68.1-cp312-cp312-macosx_12_0_arm64.whl",
         "numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
         "onnx-1.23.2-cp312-abi3-macosx_13_0_universal2.whl",
@@ -458,11 +458,11 @@
         "pyinstaller-6.22.3-py3-none-macosx_10_13_universal2.whl",
         "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
         "pymatting-1.1.16-py3-none-any.whl",
-        "pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl",
+        "pyside6_essentials-6.11.3-cp310-abi3-macosx_13_0_universal2.whl",
         "pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl",
         "scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl",
         "setuptools-84.2.1-py3-none-any.whl",
-        "shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl",
+        "shiboken6-6.11.3-cp310-abi3-macosx_13_0_universal2.whl",
         "tifffile-2026.12.12-py3-none-any.whl",
         "typing_extensions-4.16.0-py3-none-any.whl"
       ],
@@ -508,24 +508,24 @@
         "Qt-forkfd-LICENSE.txt": "d0d683ae18e78fbef90eb41168fb781920da2d12bf80704490f0882915c18ae0",
         "Qt-forkfd-attribution.txt": "842f32e00d1e7eb2b9634a95dd40ab3d2b690cf68f23571c44e63f76e3ca031b",
         "Qt-freetype-LICENSE.txt": "bf543cdda11864477b8d2ca2aa9afc2aaa8f9133461b4d962ed6ec73646256a1",
-        "Qt-freetype-attribution.txt": "fd705e137927b6030ee68ba695a42fa75a37d2867b4f97bc95090955111c43c7",
+        "Qt-freetype-attribution.txt": "1e9f439636862febe00457563deed316a848ff9152f38fa7bcf20706f30ba216",
         "Qt-freetype-bdf-LICENSE.txt": "e4e792f29e66750f2e410fd7b50a567652c180f6ee15e1a4dfa0bb5cde524537",
-        "Qt-freetype-bdf-attribution.txt": "5604e00ab451643ce73be5940d39211e21dc2cc91c91373a0007209e47918099",
+        "Qt-freetype-bdf-attribution.txt": "1e4b28c774a0ba25da0c966da41d065f3dca49059bb95297b6669a3aa70b7edf",
         "Qt-freetype-pcf-LICENSE.txt": "6938597bfdeca0db191a8f9ede52eaf2482c2c71a0094c084747a1235f9958fe",
-        "Qt-freetype-pcf-attribution.txt": "b84f66f3906b68c77cf005187449e895fc389c7cbb5b7a1a570a60e18a07d8fb",
+        "Qt-freetype-pcf-attribution.txt": "aced908923a08b7eb5f2a01d3740485c5a7117e571e680b3f2e2a67d2a87dff9",
         "Qt-freetype-zlib-LICENSE.txt": "2b1f5d615382a151af3eb71462ad17d89e2efee8fa7664058d35d3d9237ebb19",
         "Qt-freetype-zlib-attribution.txt": "8d5a24d21e61b32645e1a9a29c674c0b72859753c1176105925bfb61ef012542",
         "Qt-grayraster-LICENSE.txt": "bf543cdda11864477b8d2ca2aa9afc2aaa8f9133461b4d962ed6ec73646256a1",
         "Qt-grayraster-attribution.txt": "ad088007767ae725c37e5ca427f7eeea62a3f810d3bb60c15de5948fd89670ba",
         "Qt-harfbuzz-ng-LICENSE.txt": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
-        "Qt-harfbuzz-ng-attribution.txt": "124da3ddacf6cc585c8104777a249218710a580eca585d8d78ecd255fbb11ba5",
+        "Qt-harfbuzz-ng-attribution.txt": "2d967a3efcc046e0e30be527c23399be93868127e26473ed7476066dc380018f",
         "Qt-icc-srgb-color-profile-LICENSE.txt": "9e34ff47b3a44814e183342e7e198d127a6740e29d20e8381fba7688dafc79dd",
         "Qt-icc-srgb-color-profile-attribution.txt": "4f7bd52bf77e4ff9060e844675a096df8da9a86edf4454d9034d0a7be3c737f3",
         "Qt-libdbus-1-headers-LICENSE.txt": "ad90aa08bb1a9b7056aa51e2e215b36630855457cde5dffd36aa0faa7b169f24",
-        "Qt-libdbus-1-headers-attribution.txt": "1ebd17db23f9cd2693a2a26ca59c00a81112c552ce882d7996b67759ca6c55a3",
-        "Qt-libjpeg-attribution.txt": "a6867dc65fd5515ce6e0ece22a2ef554b8d74d82e6f8ba9bf93954e3efeb66c5",
+        "Qt-libdbus-1-headers-attribution.txt": "144d9ec49562a025d9d4dc3aaf0fe434e67ca77d63790ad855c7378e171a898c",
+        "Qt-libjpeg-attribution.txt": "8022821c4cc0135b50b56e1fc16d14adbce808862061f2c4ed91f3132183344b",
         "Qt-libpng-LICENSE.txt": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
-        "Qt-libpng-attribution.txt": "1d9400db0b38c934f644c7516b7675d52b990f77e35f9cf4c60530f139f15450",
+        "Qt-libpng-attribution.txt": "4baac255427f473488145bb55d3f94e1033150e9769b6fe39739938d9fdeb37c",
         "Qt-libpsl-LICENSE.txt": "1d7f52747a9169751cdf2641a8299c0098e9ecdf9429296ffd55bdb14c9ed5b3",
         "Qt-libpsl-attribution.txt": "63d695ce59b258e50274cf7715f6b82f71154e11f11db583bf20f5ccbf4fbf06",
         "Qt-libtiff-LICENSE.txt": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7",
@@ -541,7 +541,7 @@
         "Qt-opengl-headers-LICENSE.txt": "2e484f3c26ff5008c704a3ca9dd809d43f24a004a1abb6c202660fbff0d19715",
         "Qt-opengl-headers-attribution.txt": "cb650989a1b471a48829d44c9b9115d4216acd056d991162c814f2004b7aa2a2",
         "Qt-pcre2-LICENSE.txt": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
-        "Qt-pcre2-attribution.txt": "5de6cf41b7f00572fcd534d0f82702e6ebf87bcb8386a3b93881398578aef6e4",
+        "Qt-pcre2-attribution.txt": "b953f4cb796e716ee83d1cb70f8c97d404e19af354304a613e958c965a444212",
         "Qt-pcre2-sljit-LICENSE.txt": "5f216505c0f6ea3273caec89e766eef93cdeb7bbb0c429f9360116d7c938feeb",
         "Qt-pcre2-sljit-attribution.txt": "921d5c87d448dcbf39dc86e17071a4d7d6669e34d74cd259b2563bfccfb547ca",
         "Qt-pixman-LICENSE.txt": "942c4f2a80394d3f53599b8382e9f27349b95c45d92b69b84f26d404f4dd74a5",
@@ -552,25 +552,25 @@
         "Qt-qeventdispatcher_cf-attribution.txt": "c011011af9f0f5bdcf43b721aafa6347340c9c50cccc417c45c6763c36db10de",
         "Qt-rfc6234-LICENSE.txt": "7ccebd514aaabc86192f957d773cebf06577c12fe9f25ecd419c6cac5da7a14c",
         "Qt-rfc6234-attribution.txt": "46bd3dcd8ac5f92157fa774ccee898e45a1688b26edf01e39cccdc4a9ad0b593",
-        "Qt-sha1-attribution.txt": "f49ac9192b71a9a7ac78ab289d4579c04338a97f8f9deb973d93d2acca6314da",
+        "Qt-sha1-attribution.txt": "886b22164ee26c89dff3d9891c86640c9822be1809e9b50d6530f5441c84a486",
         "Qt-sha3_endian-LICENSE.txt": "2fed6f252ca4a7e813811de3cd3cd08183edd4138bdee909410ef6eee394e82c",
         "Qt-sha3_endian-attribution.txt": "252f2c92b7cf487daa8cabd1d02ae48ca022a5f88b895e19daf66599de942b82",
         "Qt-sha3_keccak-LICENSE.txt": "1f2786e2c5befeb4dcba6638db6528bf96ef5d2cf24bc85ab5a81ef00abef59d",
         "Qt-sha3_keccak-attribution.txt": "125823df870cae2dfed1e6999659f667051c0696d37c2a8d392dda14f0960661",
-        "Qt-siphash-attribution.txt": "19fa4479df337a20e223c611e0f2d7474d8738dd2634abfce313af2f4bcb97e5",
+        "Qt-siphash-attribution.txt": "c5daff4477609bc92f84d8200b52a0a35f988d3eee755852a99feda19deb1a71",
         "Qt-smooth-scaling-algorithm-LICENSE.txt": "46b3cbfa2f2946b93291506351e9be1dd0a28d2a53260f5aa488abd36fbeca9d",
-        "Qt-smooth-scaling-algorithm-attribution.txt": "a95a8208e119f9caaf45427494d2f18d587639c3bd2c11448bfef1e632881de5",
-        "Qt-sqlite-attribution.txt": "d841a0138cb0175c33011cd48f7594204c80b9610152d69f105b26362286ae46",
+        "Qt-smooth-scaling-algorithm-attribution.txt": "d2b698f46dc058b9236029d3ff6091b24a60ca095d8e957fda0f3f4a669b782d",
+        "Qt-sqlite-attribution.txt": "61f899f5969cf100809747157e96268414a39e3351d90b5b627273bd58f42c9f",
         "Qt-tika-mimetypes-attribution.txt": "57b81de2773a40274e74400ab0ade5c633009212b39038996c868c5b8d08ea55",
         "Qt-tinycbor-LICENSE.txt": "3c6ba0b5bfa7830505301ffb336a17b0748e0d61c4d34216e9dc98f10e40395e",
-        "Qt-tinycbor-attribution.txt": "b92e4ae240715b77ecc9b0474dc1d0cd3079c49535504dc9606b2ce01a340fe6",
+        "Qt-tinycbor-attribution.txt": "2db169f388d54adf75fbae366384d7f97dd04be8fe87e51be1fd89d3fc4ca4d7",
         "Qt-tlexpected-attribution.txt": "d5d090feb74788bda72970f55d087f50e0be3c5b7d09b7cc15d5454c4a37c86d",
         "Qt-unicode-character-database-attribution.txt": "f9465e1c64c63019ac36094dbb721dc2c21c25fd914212972f86f9c8b64c8327",
         "Qt-unicode-cldr-attribution.txt": "fcbfc820dbc89378a3eadadcb0718ef9829630974aa324921889b08b85799ebd",
         "Qt-xsvg-LICENSE.txt": "3a946598a9f674d44df764279ca0b85b5d6faba08f3bc75d8e0fcf6cd729a9bd",
-        "Qt-xsvg-attribution.txt": "0106109869a04c6f61b57c9aa0116c4ae4777a2e7b711464af058fc6f4fe7e1c",
+        "Qt-xsvg-attribution.txt": "572c82deecbd9df3494244d059335b37d5bf98e0d7edb8727e7404cd89a10b95",
         "Qt-zlib-LICENSE.txt": "d7e3139972874dc8abdbbfce27ec1e6f942b28279dd7d27453630a8b4610e080",
-        "Qt-zlib-attribution.txt": "1cc6251b01eaa1f803d7394b631bfbece27c3b2f9530182dab098cd5cb55fa3d",
+        "Qt-zlib-attribution.txt": "d4d5a5b9f5f2058140796feac70f3df07bda104a4a447d92819360bf3afeab00",
         "Runtime-credits.txt": "c331df95b78ca025ce6c5e2f4fb2cda1a59a7e1c10d7d1f131cec02a05adc676",
         "Shiboken6-PSF-3.7.0.txt": "e5bdc4b568f0016df16652c4769bafde76641b61409149100ee53b708c8f1219",
         "Shiboken6-buffer-attribution.txt": "1b643e281a9ccb592cfb5df7fc457b9b466f35de6e91ccce76589e85e047573c",
@@ -782,16 +782,16 @@
     {
       "hashes": {
         "macos-arm64": {
-          "pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl": "57145211a3d42fef0e03053e2e95558e9f46e719a7144533b04d50820666c66c"
+          "pyside6_essentials-6.11.3-cp310-abi3-macosx_13_0_universal2.whl": "e153290e03ef5bae4b29c584db0193e14d291a21c32030f6953fe98879b3202c"
         }
       },
       "name": "PySide6-Essentials",
       "redistribution": {
         "cleared": true,
-        "evidence": "LGPL-3.0-only. Linked as replaceable libraries. Provide Qt Base, SVG, Image Formats and PySide 6.12.1 sources including Shiboken, GPL/LGPL texts, attributions and Runtime/Replacement.md."
+        "evidence": "LGPL-3.0-only. Linked as replaceable libraries. Provide Qt Base, SVG, Image Formats and PySide 6.11.3 sources including Shiboken, GPL/LGPL texts, attributions and Runtime/Replacement.md."
       },
-      "source": "https://pypi.org/project/PySide6-Essentials/6.12.1/",
-      "version": "6.12.1"
+      "source": "https://pypi.org/project/PySide6-Essentials/6.11.3/",
+      "version": "6.11.3"
     },
     {
       "hashes": {
@@ -978,7 +978,7 @@
     {
       "hashes": {
         "macos-arm64": {
-          "mlx-0.33.0-cp312-cp312-macosx_27_0_arm64.whl": "a5bfc218a80489e212fbb80759775671f40faf520176df9369ee72070ef03b6f"
+          "mlx-0.33.0-cp312-cp312-macosx_15_0_arm64.whl": "974ab0b9e187299e15bae3d12faf7978d6980e062e4df0bceb66fdb7981144ce"
         }
       },
       "name": "mlx",
@@ -992,7 +992,7 @@
     {
       "hashes": {
         "macos-arm64": {
-          "mlx_metal-0.33.0-py3-none-macosx_27_0_arm64.whl": "badd3decd5bbd9ddd905a6f35e5ac6111a72a43294acd0679b5414ab9dafc6e0"
+          "mlx_metal-0.33.0-py3-none-macosx_15_0_arm64.whl": "fa23fed91f314ab5582aafc3aef731d16b4f0ac311322363fa604817cdbaa193"
         }
       },
       "name": "mlx-metal",

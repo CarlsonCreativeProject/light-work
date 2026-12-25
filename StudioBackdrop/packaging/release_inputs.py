@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 
 TARGET = "macos-arm64"
 STUDIO = Path(__file__).resolve().parents[1]
@@ -217,14 +218,12 @@ def verify_freezer_sources(output, role, name):
 
 
 def install_wheels(python, artifacts, wheels, destination, environment):
+    for name in wheels:
+        models._filename(name)
     subprocess.run([python, "-I", "-B", "-m", "venv", "--without-pip", destination],
                    env=environment, check=True)
     interpreter = destination / "bin/python"
     pip = next(path for path in wheels if path.lower().startswith("pip-"))
-    # Pip executes from this wheel before it can check the requirements hashes.
-    with (artifacts / pip).open("rb") as wheel:
-        if hashlib.file_digest(wheel, "sha256").hexdigest() != wheels[pip]:
-            raise ValueError("Invalid bootstrap pip wheel SHA-256.")
     requirements = destination / "requirements.lock"
     # Direct URL requirements embed the local artifact path in dist-info.
     # Use the verified wheel names and versions with an offline wheel directory.
@@ -239,12 +238,29 @@ def install_wheels(python, artifacts, wheels, destination, environment):
         "sys.path.insert(0,sys.argv.pop(1))\n"
         "runpy.run_module('pip',run_name='__main__')"
     )
-    subprocess.run([
-        interpreter, "-I", "-B", "-c", bootstrap, artifacts / pip,
-        "--isolated", "--disable-pip-version-check", "install",
-        "--no-index", "--find-links", artifacts, "--no-cache-dir", "--only-binary=:all:", "--require-hashes",
-        "--no-deps", "-r", requirements,
-    ], env=environment, check=True)
+    # Pip ranks compatible tags before checking hashes. Limit discovery to the
+    # exact files locked for this role, even when other builds share the cache.
+    with tempfile.TemporaryDirectory(dir=destination) as temporary:
+        links = Path(temporary)
+        for name, digest in wheels.items():
+            source = artifacts / name
+            if source.is_symlink() or not source.is_file():
+                raise ValueError(f"Expected a regular wheel file: {name}")
+            staged = links / name
+            with os.fdopen(os.open(source, os.O_RDONLY | os.O_NOFOLLOW), "rb") as wheel:
+                with staged.open("xb") as copy:
+                    shutil.copyfileobj(wheel, copy)
+            # Pip executes from the staged bootstrap wheel before checking hashes.
+            with staged.open("rb") as wheel:
+                if hashlib.file_digest(wheel, "sha256").hexdigest() != digest:
+                    label = "bootstrap pip wheel" if name == pip else name
+                    raise ValueError(f"Invalid {label} SHA-256.")
+        subprocess.run([
+            interpreter, "-I", "-B", "-c", bootstrap, links / pip,
+            "--isolated", "--disable-pip-version-check", "install",
+            "--no-index", "--find-links", links, "--no-cache-dir", "--only-binary=:all:",
+            "--require-hashes", "--no-deps", "-r", requirements,
+        ], env=environment, check=True)
     subprocess.run([interpreter, "-I", "-B", "-m", "pip", "--disable-pip-version-check", "check"],
                    env=environment, check=True)
 
