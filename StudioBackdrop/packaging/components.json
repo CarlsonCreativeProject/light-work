@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "core": {
+    "filename": "u2net.onnx",
+    "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx",
+    "version": "rembg v0.0.0",
+    "provenance": "rembg ONNX export of U²-Net",
+    "upstream_terms": "Checkpoint terms and training data rights require review.",
+    "size": 175997641,
+    "sha256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491",
+    "redistribution": {
+      "cleared": false,
+      "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
+    }
+  },
+  "dependencies": [
+    {
+      "name": "PySide6-Essentials",
+      "version": "6.12.1",
+      "source": "https://pypi.org/project/PySide6-Essentials/6.12.1/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "imagecodecs",
+      "version": "2026.11.11",
+      "source": "https://pypi.org/project/imagecodecs/2026.11.11/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "source": "https://pypi.org/project/numpy/2.5.5/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "onnx",
+      "version": "1.23.2",
+      "source": "https://pypi.org/project/onnx/1.23.2/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "source": "https://pypi.org/project/onnxruntime/1.32.0/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "opencv-contrib-python-headless",
+      "version": "5.1.0.95",
+      "source": "https://pypi.org/project/opencv-contrib-python-headless/5.1.0.95/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "Pillow",
+      "version": "13.0.0",
+      "source": "https://pypi.org/project/Pillow/13.0.0/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "pillow-heif",
+      "version": "1.9.0",
+      "source": "https://pypi.org/project/pillow-heif/1.9.0/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "source": "https://pypi.org/project/psutil/7.2.2/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "PyMatting",
+      "version": "1.1.16",
+      "source": "https://pypi.org/project/PyMatting/1.1.16/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "source": "https://pypi.org/project/PyYAML/6.0.5/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "source": "https://pypi.org/project/scipy/1.18.1/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "tifffile",
+      "version": "2026.12.12",
+      "source": "https://pypi.org/project/tifffile/2026.12.12/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
+      }
+    },
+    {
+      "name": "Python",
+      "version": "3.12.16",
+      "source": "https://www.python.org/downloads/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Bundled artifact and redistribution review pending."
+      }
+    },
+    {
+      "name": "studio-backdrop",
+      "version": "1.0.0",
+      "source": "Code-Only-Method/studio-backdrop/pyproject.toml",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Bundled artifact and redistribution review pending."
+      }
+    },
+    {
+      "name": "mlx",
+      "version": "0.33.0",
+      "source": "https://pypi.org/project/mlx/0.33.0/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Apple silicon development runtime. Artifact review pending."
+      }
+    },
+    {
+      "name": "mlx-metal",
+      "version": "0.33.0",
+      "source": "https://pypi.org/project/mlx-metal/0.33.0/",
+      "hashes": {},
+      "redistribution": {
+        "cleared": false,
+        "evidence": "Apple silicon development runtime. Artifact review pending."
+      }
+    }
+  ],
+  "validated_acceleration": [],
+  "packs": {
+    "pose": {
+      "default": "a7b7ac1",
+      "releases": {
+        "a7b7ac1": [
+          {
+            "filename": "yolo11n-pose.onnx",
+            "source": "https://huggingface.co/unileon-robotics/YOLO11-ONNX/resolve/a7b7ac1/yolo11n-pose.onnx",
+            "version": "a7b7ac1",
+            "provenance": "unileon-robotics YOLO11-ONNX",
+            "upstream_terms": "Upstream identifies AGPL-3.0.",
+            "size": 11786115,
+            "sha256": "84159992482a6011cea95f352180cdef6088808c11872a823e2f2a868a31d0b9",
+            "redistribution": {
+              "cleared": false,
+              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
+            }
+          }
+        ]
+      }
+    },
+    "portrait": {
+      "default": "dd7167f6a8b54ff7efc29a4c988938d79866464f",
+      "releases": {
+        "dd7167f6a8b54ff7efc29a4c988938d79866464f": [
+          {
+            "filename": "birefnet-portrait.onnx",
+            "source": "https://huggingface.co/onnx-community/BiRefNet-portrait-ONNX/resolve/dd7167f6a8b54ff7efc29a4c988938d79866464f/onnx/model.onnx",
+            "version": "dd7167f6a8b54ff7efc29a4c988938d79866464f",
+            "provenance": "onnx-community BiRefNet Portrait FP32 export",
+            "upstream_terms": "Model cards list MIT.",
+            "size": 972666916,
+            "sha256": "1ba1c8ff5a7bbfadc8d8d13fb11d7be793f91f23d9d466549e37a854f6668f99",
+            "redistribution": {
+              "cleared": false,
+              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
+            }
+          }
+        ]
+      }
+    },
+    "vision": {
+      "default": "1",
+      "releases": {
+        "1": [
+          {
+            "filename": "hand_landmarker.task",
+            "source": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+            "version": "float16/1",
+            "provenance": "Google MediaPipe hand landmarks",
+            "upstream_terms": "Model terms require review.",
+            "size": 7819105,
+            "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+            "redistribution": {
+              "cleared": false,
+              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
+            }
+          },
+          {
+            "filename": "hair_segmenter.tflite",
+            "source": "https://storage.googleapis.com/mediapipe-models/image_segmenter/hair_segmenter/float32/1/hair_segmenter.tflite",
+            "version": "float32/1",
+            "provenance": "Google MediaPipe hair segmenter",
+            "upstream_terms": "Model terms require review.",
+            "size": 781618,
+            "sha256": "2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84",
+            "redistribution": {
+              "cleared": false,
+              "evidence": "Private evaluation inventory in engine models/README.md. Weight redistribution clearance is pending."
+            }
+          }
+        ]
+      },
+      "helper": {
+        "name": "mediapipe",
+        "version": "1.4.0",
+        "source": "https://pypi.org/project/mediapipe/1.4.0/",
+        "execution": "Separate local Python and MediaPipe environment, CPU",
+        "redistribution": {
+          "cleared": false,
+          "evidence": "Private helper. Platform artifact hashes and release review pending."
+        },
+        "hashes": {}
+      }
+    }
+  },
+  "encoders": {
+    "TIFF": [
+      "tifffile",
+      "imagecodecs"
+    ],
+    "PNG": [
+      "opencv-contrib-python-headless"
+    ],
+    "JPEG": [
+      "Pillow"
+    ],
+    "HEIC": [
+      "pillow-heif"
+    ],
+    "AVIF": [
+      "imagecodecs",
+      "Pillow"
+    ],
+    "JPEG XL": []
+  },
+  "artifact_hash_format": {
+    "platforms": [
+      "macos-arm64",
+      "windows-x64"
+    ],
+    "entry_shape": {
+      "platform": {
+        "artifact filename": "SHA-256"
+      }
+    },
+    "status": "No verified release artifacts have been staged for either platform."
+  },
+  "studio_select": {
+    "version": "0.2",
+    "study": "v011",
+    "backend": "MLX/Metal",
+    "platform": "macos-arm64",
+    "packs": [
+      "portrait",
+      "pose",
+      "vision"
+    ],
+    "helper": "LightworkVision/LightworkVision",
+    "redistribution": {
+      "cleared": false,
+      "evidence": "Private evaluation only. Confirm YOLO pose, BiRefNet, MediaPipe, MLX and all model terms before distribution."
+    }
+  }
+}

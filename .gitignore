@@ -1,0 +1,43 @@
+# Environments and generated output
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+build/
+dist/
+*.app/
+*.dmg
+*.pkg
+*.whl
+*.log
+*.lrcat*
+*.lrdata/
+*.xmp
+.env
+.env.*
+# Models, benchmark inputs and local verification
+*.onnx
+*.tflite
+*.task
+*.pt
+*.ckpt
+*.safetensors
+*.npz
+*.ARW
+*.CR3
+*.NEF
+*.DNG
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+/Code-Only-Method/studio-backdrop/models/
+/StudioBackdrop/checks/
+/USER_TEST_IMAGES/
+/Comparison/
+/Rehearsal/
+/Release Reports/
+.superpowers/

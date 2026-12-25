@@ -1,0 +1,24 @@
+# Python 3.12. Install from the Photo Editing project root.
+-e ./Code-Only-Method/studio-backdrop
+
+# Runtime and engine dependencies.
+PySide6-Essentials==6.12.1
+imagecodecs==2026.11.11
+mlx==0.33.0; sys_platform == "darwin" and platform_machine == "arm64"
+mlx-metal==0.33.0; sys_platform == "darwin" and platform_machine == "arm64"
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
+opencv-contrib-python-headless==5.1.0.95
+Pillow==13.0.0
+pillow-heif==1.9.0
+psutil==7.2.2
+PyMatting==1.1.16
+PyYAML==6.0.5
+scipy==1.18.1
+tifffile==2026.12.12
+
+# Test-only dependencies.
+lupa==2.8
+pytest==9.2.0
+pytest-qt==4.5.0

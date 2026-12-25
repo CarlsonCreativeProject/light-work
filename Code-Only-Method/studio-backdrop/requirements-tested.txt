@@ -1,0 +1,12 @@
+# Linux x86-64, CPython 3.12.14. Tested direct dependencies.
+numpy==2.3.5
+scipy==1.17.0
+opencv-contrib-python-headless==5.1.0.95
+onnxruntime==1.32.0
+tifffile==2026.12.12
+imagecodecs==2026.11.11
+Pillow==13.0.0
+PyYAML==6.0.3
+pymatting==1.1.16
+pytest==9.2.0
+ruff==0.17.7

@@ -1,0 +1,29 @@
+# Install Light Work for Lightroom Classic
+
+These instructions apply to a published beta disk image. During development, see [Building Light Work](BUILDING.md).
+
+Light Work helps studio photographers clean up backgrounds while keeping control of the subject, edges and shadows. Start with Lightroom’s rendering, review the batch in Grid and fine-tune individual photos in Retouch. Return approved versions to the catalog beside your originals.
+
+## Before you start
+
+- You need an Apple Silicon Mac and Adobe Lightroom Classic. This beta does not support Intel Macs or Windows.
+- Use a test catalog and copies of your photos. Start with a small batch. Full-resolution TIFFs, masks and revision history can use substantial disk space.
+- This beta has local signatures and no Apple notarization. macOS may block it and managed Macs may prevent installation. Read [Apple’s guidance](https://support.apple.com/en-us/102445). If you cannot verify the source or see a malware or damage warning, stop. Leave system protections enabled.
+
+## Install
+
+1. Download `Light-Work-0.1.0.dmg` from the project’s GitHub Releases page and compare its SHA-256 checksum with the one in the release. In Terminal, type `shasum -a 256`, add a space, drag the downloaded file into Terminal and press Return. If the values differ, stop.
+2. Open the disk image. Drag the **Light Work folder** to Applications and eject the disk image. Keep the whole folder together. If you already have a copy, finish any retained sessions and preserve your old folder before installing.
+3. In Lightroom Classic, open **File → Plug-in Manager → Add**. Choose **Applications → Light Work → Lightwork.lrplugin**. Enable only one Light Work entry.
+4. In Library, select a test copy and choose **Library → Plug-in Extras → Open in Light Work**. Check **Light Work → About Light Work** for the version.
+5. Inspect the selection and cleanup. Approve a photo, choose **Save Approved to Lightroom** and start with 16-bit TIFF. Verify the returned file before closing the session.
+
+## Recovery and removal
+
+To resume a retained session, return to the same catalog and choose **Library → Plug-in Extras → Recover Light Work Session**. If Lightroom did not confirm a saved photo, use **File → Retry Delivery** in Light Work.
+
+Finish your sessions before switching builds. Close Light Work, remove its entry in Plug-in Manager and move just the installed Light Work folder to the Trash. To roll back, add the previous folder’s plug-in again. This does not clear preferences or caches. Keep your catalogs and photos.
+
+## Feedback
+
+Include the app build, macOS version, Mac model, Lightroom Classic version and steps to reproduce the problem. Public reports are visible to everyone. Omit private photos, catalog files, full file paths and identifying details.

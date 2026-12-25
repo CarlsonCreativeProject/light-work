@@ -1,0 +1,94 @@
+# Build Light Work 0.1.0
+
+Use a fresh checkout on Apple silicon with native arm64 CPython 3.12.16. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
+
+**Scope.** You can run source tests, use the standalone engine or build an internal rehearsal. The public build is blocked pending reviewed artifacts, notices and redistribution decisions. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
+
+## 1. Prepare local dependencies
+
+Use a separate wheel directory outside the checkout. The desktop and detector require different OpenCV distributions. Keep their environments separate. The commands below use a local wheel directory, including dependencies of the listed packages. For a connected setup, the following **optional download step** obtains Python wheels from your configured package index. Review your index and package sources first. No models are downloaded.
+
+```sh
+engine="$PWD/Code-Only-Method/studio-backdrop"
+wheels="$(mktemp -d)"
+python3.12 -c 'import platform, sys; assert platform.machine() == "arm64" and sys.version_info[:3] == (3, 12, 16)'
+sed '/^-e /d' StudioBackdrop/requirements-desktop.txt > "$wheels/desktop.txt"
+python3.12 -m pip download --only-binary=:all: -d "$wheels" \
+  -r "$wheels/desktop.txt" 'setuptools==84.2.1' wheel \
+  'pyinstaller==6.22.3' 'pyinstaller-hooks-contrib==2026.11'
+python3.12 -m pip download --only-binary=:all: -d "$wheels" \
+  -r "$engine/requirements-vision.txt" 'numpy==2.5.5' 'opencv-contrib-python==5.1.0.95'
+```
+
+Alternatively, set `engine` as above and point `wheels` at a trusted, populated local directory. The development wheel collection is not a reviewed release lock. If a pinned version is unavailable for this platform, stop and resolve the dependency before continuing.
+
+## 2. Install offline
+
+Use fresh environments. The desktop requirements install the engine in editable mode. Installing it from the checkout keeps its default model paths valid. The detector environment contains MediaPipe and non-headless OpenCV. The desktop uses headless OpenCV, Qt and MLX.
+
+```sh
+python3.12 -m venv StudioBackdrop/.venv
+python3.12 -m venv "$engine/.venv-vision"
+desktop="$PWD/StudioBackdrop/.venv/bin/python"
+vision="$engine/.venv-vision/bin/python"
+"$desktop" -m pip install --no-index --find-links "$wheels" 'setuptools==84.2.1' wheel \
+  'pyinstaller==6.22.3' 'pyinstaller-hooks-contrib==2026.11'
+"$desktop" -m pip install --no-index --find-links "$wheels" --no-build-isolation \
+  -r StudioBackdrop/requirements-desktop.txt
+"$vision" -m pip install --no-index --find-links "$wheels" \
+  -r "$engine/requirements-vision.txt" 'numpy==2.5.5' 'opencv-contrib-python==5.1.0.95'
+"$desktop" -m pip check
+"$vision" -m pip check
+```
+
+The [desktop requirements](StudioBackdrop/requirements-desktop.txt) list runtime and test pins. The [engine requirements](Code-Only-Method/studio-backdrop/requirements.txt) add its dependency ranges. The [detector requirements](Code-Only-Method/studio-backdrop/requirements-vision.txt) pin MediaPipe 1.4.0. The internal freezer runs from the desktop environment and stages the detector package from the separate environment. Its [helper script](StudioBackdrop/packaging/vision.sh) defers a plotting import in the staged copy.
+
+## 3. Run tests and the CLI
+
+Run the packaging checks before adding models. Use a temporary directory **outside** the checkout because the release gate rejects outputs inside the project. The simulated disk-image tests use mock tools. They do not create or mount an installer.
+
+```sh
+QT_QPA_PLATFORM=offscreen "$desktop" -m pytest -q \
+  StudioBackdrop/tests/test_license_payload.py \
+  StudioBackdrop/tests/test_release_inputs.py \
+  StudioBackdrop/tests/test_release_dmg.py \
+  StudioBackdrop/tests/test_rehearsal_dmg.py
+(cd "$engine" && "$desktop" -m pytest -q -m 'not model' tests)
+StudioBackdrop/.venv/bin/studio-backdrop --help
+```
+
+For a standalone edit with your own foreground mask, see the [engine guide](Code-Only-Method/studio-backdrop/README.md). For the desktop, follow [model provisioning](MODEL-FILES.md). Only local model files are used by ordinary processing.
+
+Some desktop tests call the selector’s identity check even when they provide a synthetic matte. Run the full desktop suite only after installing all six model files and the detector environment. A missing model error in an analysis test signals a local setup problem.
+
+```sh
+QT_QPA_PLATFORM=offscreen "$desktop" -m pytest -q StudioBackdrop/tests
+```
+
+## 4. Run with Lightroom Classic
+
+Use a disposable catalog and copied photos. Check that no other enabled Light Work entry or saved launcher override points at an older installation. In **File → Plug-in Manager → Add**, select the checkout’s `StudioBackdrop/Lightwork.lrplugin`. The plug-in can launch the sibling `app/desktop.py` with `.venv/bin/python` from a fresh checkout. Select a copy and choose **Library → Plug-in Extras → Open in Light Work**. Review the result and confirm that approval and delivery create a separate output in the intended catalog.
+
+## 5. Build an internal rehearsal
+
+Provision all six [model files](MODEL-FILES.md). The build needs macOS developer tools including `codesign`, `otool` and `lipo`. Use a fresh absolute path with room for the build, models and verification files. The following route requires a new sibling directory named `Rehearsal` for the optional internal image command.
+
+```sh
+rehearsal="$(dirname "$PWD")/Rehearsal"
+STUDIO_BUILD_MODE=rehearsal bash StudioBackdrop/packaging/macos.sh "$rehearsal"
+"$rehearsal/install/Light Work.app/Contents/MacOS/Lightwork" --preflight
+```
+
+Keep the application, Lightroom plug-in, `LightworkVision` and `models` together. The app contains the project license, engine license and source notice under `Contents/Resources/Licenses`. The script verifies their contents and writes `fingerprint.json` outside it. Optional local image verification uses `hdiutil` to create, mount read-only, extract and eject an internal disk image. Run only after the rehearsal succeeds.
+
+```sh
+"$desktop" -B -m StudioBackdrop.packaging.rehearsal_dmg
+```
+
+The image and its verification files are for internal testing only. The launcher and helper are locally signed. This developer route does not establish distribution rights, notarization, clean-machine compatibility or live Lightroom delivery.
+
+## Release gate
+
+The default [macOS build](StudioBackdrop/packaging/macos.sh) requires a trusted standalone Python bootstrap, a new output directory and reviewed local artifacts. The [input verifier](StudioBackdrop/packaging/release_inputs.py) requires an arm64 Python archive, engine source hashes, pinned desktop and detector wheel sets including transitive dependencies, model clearances and reviewed notices. The [manifest](StudioBackdrop/packaging/components.json) intentionally leaves these unresolved. The [release image script](StudioBackdrop/packaging/release_dmg.py) rejects rehearsal output and repeats verification against the release fingerprint. Neither route publishes anything.
+
+Before distribution, verify the actual extracted installer on a clean system, including offline startup, Lightroom delivery and recovery, batch quality, native-library obligations and the corresponding source for the shipped version.
