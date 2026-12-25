@@ -7,7 +7,7 @@ import pytest
 import tifffile
 from PIL import Image, ImageCms
 
-from StudioBackdrop.app import apple_imageio, formats
+from StudioBackdrop.app import apple_imageio, formats, preflight
 
 
 @pytest.fixture
@@ -168,6 +168,49 @@ def test_heic_unavailable_blocks_preview_and_encoding(master, tmp_path, monkeypa
     with pytest.raises(ValueError, match="ImageIO unavailable"):
         formats.encode(master[0], settings, tmp_path / "encoded")
     assert not (tmp_path / "encoded").exists()
+
+
+def test_profile_matches_only_known_heic_srgb_substitution(monkeypatch, tmp_path):
+    srgb = formats._srgb()
+    p3 = imagecodecs.cms_profile("displayp3")
+    assert formats.profile_matches("heic", p3, p3)
+    assert not formats.profile_matches("heic", srgb, None)
+    assert not formats.profile_matches("heic", srgb, b"invalid")
+    assert not formats.profile_matches("heic", srgb, p3)
+    # Even a system file with the expected name must pass the color check.
+    system = tmp_path / "sRGB Profile.icc"
+    monkeypatch.setattr(formats, "_SYSTEM_SRGB", system)
+    system.write_bytes(p3)
+    assert not formats.profile_matches("heic", srgb, p3)
+    system.unlink()
+    assert not formats.profile_matches("heic", srgb, p3)
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Requires ColorSync's system sRGB profile")
+def test_heic_preflight_accepts_only_system_srgb(monkeypatch):
+    system = formats._SYSTEM_SRGB.read_bytes()
+    srgb = formats._srgb()
+    assert formats.profile_matches("heic", srgb, system)
+    assert not formats.profile_matches("tiff", srgb, system)
+    assert not formats.profile_matches("heic", formats._adobe_rgb(), system)
+    assert not formats.profile_matches("heic", imagecodecs.cms_profile("displayp3"), system)
+    modified = bytearray(system)
+    modified[24:26] = (2000).to_bytes(2, "big")
+    assert not formats.profile_matches("heic", srgb, bytes(modified))
+
+    def decode(data):
+        output = io.BytesIO()
+        with Image.open(io.BytesIO(data)) as image:
+            image.save(output, "TIFF", icc_profile=system, exif=image.getexif())
+        return output.getvalue()
+
+    monkeypatch.setattr(apple_imageio, "reason", lambda: None)
+    monkeypatch.setattr(apple_imageio, "encode", lambda data: data)
+    monkeypatch.setattr(apple_imageio, "decode", decode)
+    report = {"ok": True, "errors": []}
+    preflight.check_heic(report)
+    assert report["errors"] == []
+    assert report["heic"]["ok"] and report["heic"]["max_rgb_error"] == 0
 
 
 def test_heic_uses_sanitized_tiff_for_preview_and_export(master, tmp_path, monkeypatch):

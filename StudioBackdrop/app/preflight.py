@@ -128,7 +128,7 @@ def check_heic(report: dict) -> None:
             actual, icc, orientation, tags = formats.inspect(output, "heic")
             if not size or actual.shape != pixels.shape or actual.dtype != np.uint8:
                 raise ValueError("Invalid size or RGB dimensions.")
-            if icc != profile or orientation != 1 or tags.get(271) != "Light Work":
+            if not formats.profile_matches("heic", profile, icc) or orientation != 1 or tags.get(271) != "Light Work":
                 raise ValueError("ICC profile or capture metadata changed.")
             max_error = int(np.abs(actual.astype(np.int16) - color.astype(np.int16)).max())
             if max_error > 8:

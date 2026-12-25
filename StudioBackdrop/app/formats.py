@@ -144,6 +144,39 @@ def _srgb():
     return imagecodecs.cms_profile("srgb")
 
 
+_SYSTEM_SRGB = Path("/System/Library/ColorSync/Profiles/sRGB Profile.icc")
+
+
+@lru_cache(maxsize=1)
+def _equivalent_system_srgb(profile):
+    """Check the system profile in both directions at HEIC's 8-bit precision."""
+    imagecodecs.cms_profile_validate(profile)
+    info = imagecodecs.cms_info(profile)
+    if info["colorspace"] != "rgb" or not info["ismatrixshaper"]:
+        return False
+    levels = np.linspace(0, 65535, 17, dtype=np.uint16)
+    samples = np.stack(np.meshgrid(levels, levels, levels), axis=-1).reshape(1, -1, 3)
+    for source, target in ((_srgb(), profile), (profile, _srgb())):
+        converted = imagecodecs.cms_transform(
+            samples, source, target, colorspace="rgb", intent=1, outdtype=np.uint16,
+        )
+        if np.abs(converted.astype(np.int32) - samples).max() > 128:
+            return False
+    return True
+
+
+def profile_matches(codec, expected, observed):
+    if observed == expected:
+        return True
+    # ImageIO on macOS 15 can substitute ColorSync's sRGB for Little CMS sRGB.
+    if codec != "heic" or expected != _srgb() or not observed:
+        return False
+    try:
+        return observed == _SYSTEM_SRGB.read_bytes() and _equivalent_system_srgb(observed)
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
 @lru_cache(maxsize=1)
 def _adobe_rgb():
     return imagecodecs.cms_profile("adobergb")
@@ -450,7 +483,8 @@ def _encode(master, settings, temp):
         _write(path, pixels, target_icc, tags, settings)
         actual, profile, orientation, reopened_tags = inspect(path, codec)
         if (
-            actual.shape != pixels.shape or actual.dtype != pixels.dtype or profile != target_icc
+            actual.shape != pixels.shape or actual.dtype != pixels.dtype
+            or not profile_matches(codec, target_icc, profile)
             or orientation != 1 or 700 in reopened_tags or "xmp" in reopened_tags
             or (codec == "tiff" and any(reopened_tags.get(key) != tags[key]
                                         for key in EXIF_CAPTURE_TYPES if key in tags))

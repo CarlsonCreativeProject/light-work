@@ -1,12 +1,12 @@
 # Install Light Work for Lightroom Classic
 
-These instructions cover the 0.1.2 beta, build 42. For a local build, see [Building Light Work](BUILDING.md).
+These instructions cover the 0.1.2 beta, build 43. For a local build, see [Building Light Work](BUILDING.md).
 
 Light Work helps studio photographers clean up backgrounds while keeping control of the subject, edges and shadows. Start with Lightroom’s rendering, review the batch in Grid and fine-tune individual photos in Retouch. Return approved versions to the catalog beside your originals.
 
 ## Before you start
 
-- You need an Apple Silicon Mac and Adobe Lightroom Classic. This candidate targets macOS 15.0 and later. Testing on macOS 15 and 26 is pending. This beta does not support Intel Macs or Windows.
+- You need an Apple Silicon Mac and Adobe Lightroom Classic. This beta targets macOS 15.0 and later. Lightroom Classic integration on macOS 15 and 26 has not been tested live. This beta does not support Intel Macs or Windows.
 - Use a test catalog and copies of your photos. Start with a small batch. Full-resolution TIFFs, masks and revision history can use substantial disk space.
 - This beta has local signatures and no Apple notarization. macOS may block it and managed Macs may prevent installation. Read [Apple’s guidance](https://support.apple.com/en-us/102445). If you cannot verify the source or see a malware or damage warning, stop. Leave system protections enabled.
 

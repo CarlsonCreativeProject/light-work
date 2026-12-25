@@ -335,7 +335,13 @@ def test_scratch_order_and_enabled_volumes_persist(tmp_path, qtbot):
     assert not dialog.disk_up.isEnabled()
     disk = dialog.disks.visualItemRect(dialog.disks.item(1, 0))
     qtbot.mouseClick(dialog.disks.viewport(), Qt.MouseButton.LeftButton, pos=QPoint(disk.left() + 16, disk.center().y()))
-    assert preferences.load().scratch_volumes == (portable, ScratchVolume(SESSION_DISK, False))
+    saved = preferences.load().scratch_volumes
+    assert saved[:2] == (portable, ScratchVolume(SESSION_DISK, False))
+    # Newly discovered disks follow the configured volumes and default to disabled.
+    assert saved[2:] == tuple(
+        ScratchVolume(dialog.disks.item(row, 1).toolTip(), False)
+        for row in range(2, dialog.disks.rowCount())
+    )
 
 
 def test_shortcut_collisions_preserve_current_binding(qtbot):

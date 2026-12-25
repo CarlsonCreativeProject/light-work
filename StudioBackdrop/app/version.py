@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 VERSION = "0.1.2"
-BUILD = 42
+BUILD = 43
 VERSION_PARTS = tuple(int(part) for part in VERSION.split("."))
 DESKTOP_IDENTIFIER = "com.carlsoncreative.lightwork.desktop"
 PLUGIN_IDENTIFIER = "com.carlsoncreative.lightwork"
