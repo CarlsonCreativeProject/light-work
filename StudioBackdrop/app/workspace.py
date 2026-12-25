@@ -131,6 +131,26 @@ class _OptionsPopup(QFrame):
         self.dismissed.emit()
 
 
+class _ToolbarNumber:
+    def event(self, event):
+        handled = super().event(event)
+        if event.type() in (QEvent.Type.Resize, QEvent.Type.Show, QEvent.Type.StyleChange):
+            # Qt 6.11 can leave the editor one pixel wide on a styled spin box
+            # without buttons. Match the toolbar's border and horizontal padding.
+            editor = self.lineEdit()
+            if editor.width() <= 1 and self.width() > 14:
+                editor.setGeometry(7, editor.y(), self.width() - 14, editor.height())
+        return handled
+
+
+class _ToolbarInteger(_ToolbarNumber, QSpinBox):
+    pass
+
+
+class _ToolbarDecimal(_ToolbarNumber, QDoubleSpinBox):
+    pass
+
+
 class RetouchControls(QWidget):
     tool_leaving = Signal()
     tool_changed = Signal(str, str)
@@ -548,7 +568,7 @@ class RetouchControls(QWidget):
             QStyle.ComplexControl.CC_SpinBox, option, QStyle.SubControl.SC_SpinBoxEditField, field
         )
         metrics = field.lineEdit().fontMetrics()
-        padding = 4 + field.width() - editor.width()
+        padding = 4 + (field.width() - editor.width() if editor.width() > 1 else 14)
         full = max(metrics.horizontalAdvance(field.textFromValue(value) + field.suffix())
                    for value in (field.minimum(), field.maximum())) + padding
         minimum = full if field.hasFocus() else metrics.horizontalAdvance(field.text()) + padding
@@ -573,7 +593,7 @@ class RetouchControls(QWidget):
             self.options_changed.emit()
 
         def number(label, key, low, high, suffix, *, decimal=False, secondary=False, complement=None):
-            control = QDoubleSpinBox() if decimal else QSpinBox()
+            control = _ToolbarDecimal() if decimal else _ToolbarInteger()
             if decimal:
                 control.setDecimals(2)
             arrow_step = 0.5 if decimal else 10 if key == "size" else 1

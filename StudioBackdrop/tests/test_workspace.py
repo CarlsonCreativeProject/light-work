@@ -351,6 +351,23 @@ def test_first_toolbar_paint_uses_the_incoming_tool_layout(qtbot):
                 assert canvas.geometry() == viewport
 
 
+def test_refine_toolbar_recovers_after_repeated_resizing(tmp_path, qtbot, monkeypatch):
+    view = open_review(tmp_path, qtbot, monkeypatch)
+    view.views["Retouch"].trigger()
+    controls = view.retouch
+    controls.set_tool("refine_mask")
+    field = controls._value_controls["refine_mask"]["size"]
+    for width in (1120, 581, 800, 581, 1120):
+        view.resize(width, 800)
+        QApplication.processEvents()
+        editor = field.lineEdit()
+        assert editor.width() >= editor.fontMetrics().horizontalAdvance(field.text()) + 2
+        assert field.width() <= view.width()
+        if width == 1120:
+            assert controls.selection_display.isVisible()
+        assert controls.selection_display.isVisible() != controls.display_button.isVisible()
+
+
 def test_refine_studio_size_stays_visible_in_compact_toolbar(tmp_path, qtbot, monkeypatch):
     view = open_review(tmp_path, qtbot, monkeypatch)
     view.resize(650, 460)

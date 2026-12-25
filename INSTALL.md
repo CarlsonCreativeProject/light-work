@@ -1,6 +1,6 @@
 # Install Light Work for Lightroom Classic
 
-These instructions cover the 0.1.2 beta, build 41. For a local build, see [Building Light Work](BUILDING.md).
+These instructions cover the 0.1.2 beta, build 42. For a local build, see [Building Light Work](BUILDING.md).
 
 Light Work helps studio photographers clean up backgrounds while keeping control of the subject, edges and shadows. Start with Lightroom’s rendering, review the batch in Grid and fine-tune individual photos in Retouch. Return approved versions to the catalog beside your originals.
 

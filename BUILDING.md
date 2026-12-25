@@ -2,7 +2,7 @@
 
 Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The build host runs 27.2.1. The arm64 application targets macOS 15.0. Use the exact MLX and Metal wheels in the release manifest. A newer host can select variants that require a newer OS even at the same MLX version. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
 
-**Scope.** The first five sections cover development and internal rehearsals. For the build 41 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
+**Scope.** The first five sections cover development and internal rehearsals. For the build 42 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
 
 ## 1. Prepare local dependencies
 
@@ -113,7 +113,7 @@ The image and its verification files are for internal testing only. The launcher
 
 ## Build from release archives
 
-These instructions describe the 0.1.2 build 41 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
+These instructions describe the 0.1.2 build 42 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
 
 ### Verify and unpack
 
