@@ -1,8 +1,8 @@
-# Build Light Work 0.1.0
+# Build Light Work 0.1.1
 
 Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The current MLX libraries target macOS 27.0. The rehearsal ran on 27.2.1. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
 
-**Scope.** The first five sections cover development and internal rehearsals. For the build 38 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
+**Scope.** The first five sections cover development and internal rehearsals. For the build 40 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
 
 ## 1. Prepare local dependencies
 
@@ -112,7 +112,7 @@ The image and its verification files are for internal testing only. The launcher
 
 ## Build from release archives
 
-These instructions describe the 0.1.0 build 38 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
+These instructions describe the 0.1.1 build 40 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
 
 ### Verify and unpack
 
@@ -120,16 +120,16 @@ Start in a directory containing the three source archives and `SHA256SUMS.txt`. 
 
 ~~~sh
 set -e
-for archive in Light-Work-0.1.0-{source.tar.gz,runtime-sources.tar.gz,YOLO11n-pose-source.zip}; do
+for archive in Light-Work-0.1.1-{source.tar.gz,runtime-sources.tar.gz,YOLO11n-pose-source.zip}; do
   grep -F "  $archive" SHA256SUMS.txt | shasum -a 256 -c
 done
 python3.12 -I -B -c 'import platform, sys; assert platform.machine() == "arm64" and sys.version_info[:3] == (3, 12, 16)'
 work="$(mktemp -d)"
 work="$(cd "$work" && pwd -P)"
 mkdir "$work/source" "$work/runtime" "$work/pose"
-tar -xzf Light-Work-0.1.0-source.tar.gz -C "$work/source"
-tar -xzf Light-Work-0.1.0-runtime-sources.tar.gz -C "$work/runtime"
-unzip -q Light-Work-0.1.0-YOLO11n-pose-source.zip -d "$work/pose"
+tar -xzf Light-Work-0.1.1-source.tar.gz -C "$work/source"
+tar -xzf Light-Work-0.1.1-runtime-sources.tar.gz -C "$work/runtime"
+unzip -q Light-Work-0.1.1-YOLO11n-pose-source.zip -d "$work/pose"
 (cd "$work/pose/YOLO-source" && shasum -a 256 -c SHA256SUMS.txt)
 (cd "$work/runtime/Runtime" && shasum -a 256 -c SHA256SUMS.txt)
 manifest="$(find "$work/source" -path '*/StudioBackdrop/packaging/components.json' -type f)"
@@ -165,7 +165,21 @@ STUDIO_RELEASE_BOOTSTRAP="$bootstrap" STUDIO_RELEASE_ARTIFACTS="$artifacts" \
 PYTHONPATH="$source_root/Code-Only-Method/studio-backdrop/src" \
   "$work/build/desktop/bin/python" -B -m StudioBackdrop.packaging.release_dmg \
   --build "$work/build" --artifacts "$artifacts" --output "$work/image"
-(cd "$work/image" && shasum -a 256 -c Light-Work-0.1.0.dmg.sha256)
+(cd "$work/image" && shasum -a 256 -c Light-Work-0.1.1.dmg.sha256)
 ~~~
 
-The local image is `$work/image/Light-Work-0.1.0.dmg`. Its checksum verifies this build. Signing and image metadata can vary. For a downloaded image use the release’s `SHA256SUMS.txt`. Check the actual installer on a clean Mac, including offline startup, Lightroom delivery and session recovery. See [third-party notices](THIRD-PARTY-NOTICES.md#qt-and-library-replacement) for library replacements.
+The local image is `$work/image/Light-Work-0.1.1.dmg`. Its checksum verifies this build. Signing and image metadata can vary. For a downloaded image use the release’s `SHA256SUMS.txt`. Check the actual installer on a clean Mac, including offline startup, Lightroom delivery and session recovery. See [third-party notices](THIRD-PARTY-NOTICES.md#qt-and-library-replacement) for library replacements.
+
+## Signed incremental releases
+
+0.1.1 is the first version with an installer helper. Publish its full DMG and source companions. For each subsequent version, keep a verified extraction of each supported earlier installer. Build the new version and verify its DMG first. The version tag must be vX.Y.Z with an uploaded Light-Work-X.Y.Z.dmg, including for GitHub prereleases.
+
+Run from the target source root with the target build environment, verified inputs and provisioned models. Use only trusted release folders. The previous and current arguments are extracted Light Work folders. The private signing key stays on the release Mac, outside source control, distribution folders and hosted CI. Protect a separate offline backup. The public key in StudioBackdrop/app/update_key.py must correspond to the installed updater. A lost key requires a manual installer transition.
+
+~~~sh
+PYTHONPATH="$source_root/Code-Only-Method/studio-backdrop/src" \
+  "$work/build/desktop/bin/python" -B -m StudioBackdrop.packaging.release_update \
+  "$previous" "$current" "$private_key" "$new_output"
+~~~
+
+This verifies the two installations, creates and signs a file-level ZIP, reconstructs a disposable copy and checks it against the target. Include the generated ZIP and its .sig file together on the target GitHub release, with the DMG, matching source archives and checksums for all files. Repeat for each supported older version. Do not publish a rehearsal package or a patch from a modified installation. If no compatible patch exists, users can download the full image. Test the released update on a separate Mac before recommending automatic installation broadly.

@@ -65,6 +65,7 @@ from .strokes import DraftKey, EDIT_KINDS, PendingStrokes
 from .smooth_preview import SmoothPreview
 from .theme import DARK, ThemeCheckBox, apply_theme, segmented_control, theme_for
 from .tool_icons import set_tool_icon
+from .updates import Updates
 from .version import BUILD, VERSION
 from .views import (
     CARD, PHOTO_ID, THUMBNAIL_DEFAULT_COLUMNS, THUMBNAIL_MAX_COLUMNS, THUMBNAIL_PREVIEW_EDGES,
@@ -525,10 +526,27 @@ class ReviewWindow(QMainWindow):
         self._footer_status.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._footer_status.hide()
         self._footer.addWidget(self._footer_status, 0, 1)
+        self._update_notice = ""
+        self._update_notice_timer = QTimer(self, singleShot=True)
+        self._update_notice_timer.timeout.connect(self._clear_update_notice)
         self.statusBar().messageChanged.connect(self._status_message_changed)
         shell_layout.addWidget(footer)
 
+    def _announce_update(self, version):
+        self._update_notice = version
+        self._status_message_changed(self.statusBar().currentMessage())
+
+    def _clear_update_notice(self):
+        self._update_notice = ""
+        self._status_message_changed(self.statusBar().currentMessage())
+
     def _status_message_changed(self, message):
+        # Keep the notice separate from Lightroom's transient status messages.
+        if not message and self._update_notice:
+            message = f"Light Work {self._update_notice} available · Help → Check for Updates"
+            if not self._update_notice_timer.isActive():
+                self._update_notice_timer.start(15000)
+                self.updates.mark_notified(self._update_notice)
         status = self.statusBar()
         status.setToolTip(message)
         status.setAccessibleDescription(message)
@@ -550,7 +568,7 @@ class ReviewWindow(QMainWindow):
 
     def _update_photo_metadata_visibility(self):
         self.photo_metadata.setVisible(
-            self.current_view != "Grid" and not self.statusBar().currentMessage()
+            self.current_view != "Grid" and self._footer_status.isHidden()
         )
 
     def _navigation_button(self, icon, description):
@@ -724,6 +742,8 @@ class ReviewWindow(QMainWindow):
                 menu.aboutToShow.connect(trim_native_menus)
             QTimer.singleShot(0, self, trim_native_menus)
         self._action("Keyboard Shortcuts…", self._show_shortcuts, help_menu)
+        self.updates = Updates(self, help_menu, self.preferences.settings)
+        self.updates.available.connect(self._announce_update)
         about = self._action("About Light Work", self._show_about, help_menu)
         about.setMenuRole(QAction.MenuRole.AboutRole)
         self._menu_shortcut_actions = {
@@ -816,6 +836,7 @@ class ReviewWindow(QMainWindow):
 
     def showEvent(self, event):
         super().showEvent(event)
+        self.updates.check_on_open()
         if QApplication.platformName() == "cocoa":
             from .mac_menu import configure_window_header
 
@@ -3676,6 +3697,8 @@ class ReviewWindow(QMainWindow):
                     dialog.finished.connect(lambda result: self._resolve_close(result, dialog.clickedButton() is keep))
                     dialog.open()
                 return
+        self.updates.close()
+        self._update_notice_timer.stop()
         QApplication.instance().removeEventFilter(self)
         self._save_preferences()
         self._refine_worker.shutdown(wait=True, cancel_futures=True)

@@ -7,5 +7,5 @@ return {
         { title = "Open in Light Work", file = "Start.lua" },
         { title = "Recover Light Work Session", file = "Resume.lua" },
     },
-    VERSION = { major = 0, minor = 1, revision = 0, build = 38, display = "0.1.0" },
+    VERSION = { major = 0, minor = 1, revision = 1, build = 40, display = "0.1.1" },
 }

@@ -94,7 +94,7 @@ def test_cli_with_simulated_image_tools(paths, monkeypatch, case, capsys):
     monkeypatch.setattr("sys.argv", [
         "release_dmg", "--build", str(build), "--artifacts", str(artifacts), "--output", str(output),
     ])
-    image = output / "Light-Work-0.1.0.dmg"
+    image = output / "Light-Work-0.1.1.dmg"
     checksum = image.with_suffix(".dmg.sha256")
     if case == "success":
         release_dmg.main()
@@ -114,6 +114,6 @@ def test_cli_with_simulated_image_tools(paths, monkeypatch, case, capsys):
 def test_layout_keeps_internal_default_and_uses_beta_branding():
     assert b"Light Work INTERNAL" in rehearsal_dmg.background_alias()
     public = rehearsal_dmg.background_alias(release_dmg.BETA)
-    assert b"/Volumes/Light Work 0.1.0" in public
+    assert b"/Volumes/Light Work 0.1.1" in public
     assert b"INTERNAL" not in public
     assert rehearsal_dmg.background(1).tobytes() != rehearsal_dmg.background(1, release_dmg.BETA).tobytes()

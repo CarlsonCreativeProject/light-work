@@ -1,6 +1,6 @@
 # Install Light Work for Lightroom Classic
 
-These instructions cover the 0.1.0 beta, build 38. For a local build, see [Building Light Work](BUILDING.md).
+These instructions cover the 0.1.1 beta, build 40. For a local build, see [Building Light Work](BUILDING.md).
 
 Light Work helps studio photographers clean up backgrounds while keeping control of the subject, edges and shadows. Start with Lightroom’s rendering, review the batch in Grid and fine-tune individual photos in Retouch. Return approved versions to the catalog beside your originals.
 
@@ -16,11 +16,22 @@ Light Work analyzes photos locally. The [MediaPipe Tasks notice](https://pypi.or
 
 ## Install
 
-1. Download `Light-Work-0.1.0.dmg` and `SHA256SUMS.txt` from the same GitHub release. In Terminal, type `shasum -a 256`, add a space, drag the disk image into Terminal and press Return. Compare the result with the line for `Light-Work-0.1.0.dmg` in `SHA256SUMS.txt`. Stop if they differ.
+1. Download `Light-Work-0.1.1.dmg` and `SHA256SUMS.txt` from the same GitHub release. In Terminal, type `shasum -a 256`, add a space, drag the disk image into Terminal and press Return. Compare the result with the line for `Light-Work-0.1.0.dmg` in `SHA256SUMS.txt`. Stop if they differ.
 2. Open the disk image. Drag **Light Work** (the folder with the app icon) to **Applications**. Wait for copying to finish, then eject the disk image. Keep the app, plug-in, helper and models together in that folder. If you already have a copy, finish any retained sessions and preserve your old folder before installing.
 3. In Lightroom Classic, open **File → Plug-in Manager → Add**. Choose **Applications → Light Work → Lightwork.lrplugin**. Enable only one Light Work entry.
 4. In Library, select a test copy and choose **Library → Plug-in Extras → Open in Light Work**. Check **Light Work → About Light Work** for the version.
 5. Inspect the selection and cleanup. Approve a photo, choose **Save Approved to Lightroom** and start with 16-bit TIFF. Verify the returned file before closing the session.
+
+## Checking for updates
+
+Install 0.1.1 manually from the full DMG if you have 0.1.0. Keep your previous folder separately. Open **Help → Check for Updates…** in Light Work to check GitHub for public releases, including betas.
+
+- **Check automatically when Light Work opens** checks at most once every 24 hours. **Install signed updates automatically** also queues eligible updates during those background checks. Both options start off. Leave installation off if you keep sessions across launches.
+- **Install on Quit** queues a compatible update manually. Finish retained sessions and quit both Light Work and Lightroom Classic within 24 hours. Give the helper time to verify and replace the complete folder before reopening Lightroom. No applications are forced to quit. Changing settings affects future checks.
+- **Restore Previous Version** queues rollback after a successful incremental update and disables automatic installation. The previous installation is kept beside the app folder in a hidden rollback directory. Rollback restores software only. Keep backups of photos and catalogs.
+- Allow space for a second installation and the patch. If a patch is missing, files have changed, or the folder is not writable, use **View on GitHub** for the full installer. The helper checks the installation before and after replacement and attempts to restore the old folder immediately if its final verification fails. Check Help for the result. A crash later during editing requires manual rollback.
+
+GitHub receives the network address and a generic Light Work client name. Download requests identify the source and target versions. The updater sends no photographs, catalog contents or account credentials. Patch signatures are separate from Apple notarization.
 
 ## Source and library replacements
 

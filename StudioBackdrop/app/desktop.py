@@ -30,6 +30,9 @@ def _desktop_application():
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "--update-install":
+        from StudioBackdrop.app import update_install
+        return update_install.main(argv[1:])
     if argv and argv[0] == "--models":
         return models.main(argv[1:])
     if argv and argv[0] == "--preflight":

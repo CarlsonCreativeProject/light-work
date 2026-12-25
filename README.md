@@ -2,11 +2,13 @@
 
 Light Work is a studio background editor for Lightroom Classic on Apple Silicon Macs. The current build requires macOS 27.0 or later. Review a batch in Grid, refine a subject or backdrop in Retouch, then return approved edits to your catalog as separate files.
 
-**Light Work 0.1.0 public beta · build 38** includes all six models in one download. Developers who build from source supply the model files separately.
+**Light Work 0.1.1 public beta · build 40** includes all six models in one download. Developers who build from source supply the model files separately.
 
 ## For photographers
 
-Get the [beta disk image](https://github.com/CarlsonCreativeProject/light-work/releases/tag/v0.1.0) and follow the [Mac installation and recovery guide](INSTALL.md). Begin with a disposable catalog and copies of your photos. Pay particular attention to hair, hands, cast shadows and faint marks in seamless paper. Compare at full resolution before approving.
+Get the [beta disk image](https://github.com/CarlsonCreativeProject/light-work/releases/tag/v0.1.1) and follow the [Mac installation and recovery guide](INSTALL.md). Begin with a disposable catalog and copies of your photos. Pay particular attention to hair, hands, cast shadows and faint marks in seamless paper. Compare at full resolution before approving.
+
+Open **Help → Check for Updates…** to [check for new betas and manage signed updates](INSTALL.md#checking-for-updates). Install 0.1.1 manually if you have 0.1.0.
 
 Light Work returns TIFF, JPEG, PNG and HEIC to Lightroom. On a supported Mac, choose **HEIC** in Export Settings for a compressed 8-bit photo. Light Work uses Apple ImageIO to write and reopen the file. Choose 16-bit TIFF for a lossless master. AVIF encoding remains separate from Lightroom delivery.
 
@@ -14,14 +16,14 @@ See [photo processing and privacy](INSTALL.md#photo-processing-and-privacy) befo
 
 ## Matching source and downloads
 
-The [0.1.0 release](https://github.com/CarlsonCreativeProject/light-work/releases/tag/v0.1.0) groups these downloads together. Use `SHA256SUMS.txt` from the same release to check each download. To rebuild the app, use all three source archives listed below.
+The [0.1.1 release](https://github.com/CarlsonCreativeProject/light-work/releases/tag/v0.1.1) groups these downloads together. Use `SHA256SUMS.txt` from the same release to check each download. To rebuild the app, use all three source archives listed below.
 
 | File | Contents |
 | --- | --- |
-| `Light-Work-0.1.0.dmg` | Mac app, Lightroom plug-in, detector, six models and notices |
-| `Light-Work-0.1.0-source.tar.gz` | Full matching application, plug-in and engine source, tests, build scripts and input manifest |
-| `Light-Work-0.1.0-YOLO11n-pose-source.zip` | Pose checkpoint, Ultralytics source, training configuration and reconstructed export procedure |
-| `Light-Work-0.1.0-runtime-sources.tar.gz` | Runtime sources, notices, library replacement instructions, build inputs and the input restoration script |
+| `Light-Work-0.1.1.dmg` | Mac app, Lightroom plug-in, detector, six models and notices |
+| `Light-Work-0.1.1-source.tar.gz` | Full matching application, plug-in and engine source, tests, build scripts and input manifest |
+| `Light-Work-0.1.1-YOLO11n-pose-source.zip` | Pose checkpoint, Ultralytics source, training configuration and reconstructed export procedure |
+| `Light-Work-0.1.1-runtime-sources.tar.gz` | Runtime sources, notices, library replacement instructions, build inputs and the input restoration script |
 | `SHA256SUMS.txt` | SHA-256 checksums for the disk image and three source archives |
 
 See [building from the release archives](BUILDING.md#build-from-release-archives) and [third-party notices](THIRD-PARTY-NOTICES.md) for details.
