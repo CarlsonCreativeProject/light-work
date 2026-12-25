@@ -77,7 +77,7 @@ local function perform(request, sessionId, jobs, photos)
     local base = LrPathUtils.removeExtension(LrPathUtils.leafName(job.source)) .. "-Edit"
     local suffix = leaf:sub(#base + 1)
     local extension = suffix:match("(%.[a-z]+)$")
-    local allowed = extension == ".tif" or extension == ".jpg" or extension == ".png"
+    local allowed = extension == ".tif" or extension == ".jpg" or extension == ".png" or extension == ".heic"
     local sequence = extension and suffix:sub(1, #suffix - #extension) or ""
     assert(path == LrPathUtils.child(parent, leaf) and leaf:sub(1, #base) == base
         and allowed and (sequence == "" or (sequence:match("^%-[1-9]%d*$") and sequence ~= "-1")),

@@ -66,7 +66,7 @@
     },
     {
       "name": "opencv-contrib-python-headless",
-      "version": "5.1.0.95",
+      "version": "5.1.0.95+lightwork.3",
       "source": "https://pypi.org/project/opencv-contrib-python-headless/5.1.0.95/",
       "hashes": {},
       "redistribution": {
@@ -78,16 +78,6 @@
       "name": "Pillow",
       "version": "13.0.0",
       "source": "https://pypi.org/project/Pillow/13.0.0/",
-      "hashes": {},
-      "redistribution": {
-        "cleared": false,
-        "evidence": "Pinned development requirement. Platform artifact hashes and release review pending."
-      }
-    },
-    {
-      "name": "pillow-heif",
-      "version": "1.9.0",
-      "source": "https://pypi.org/project/pillow-heif/1.9.0/",
       "hashes": {},
       "redistribution": {
         "cleared": false,
@@ -283,9 +273,7 @@
     "JPEG": [
       "Pillow"
     ],
-    "HEIC": [
-      "pillow-heif"
-    ],
+    "HEIC": ["macOS ImageIO"],
     "AVIF": [
       "imagecodecs",
       "Pillow"

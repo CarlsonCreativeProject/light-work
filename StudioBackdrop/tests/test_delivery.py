@@ -2,6 +2,7 @@ import errno
 import hashlib
 import json
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import uuid4
@@ -104,6 +105,77 @@ def _host(root, jobs, *, plugin=None):
         function poll() importer.poll(root, session, jobList, photoList, importToken) end
     """)
     return g
+
+
+@pytest.mark.parametrize("relative, accepted", [
+    ("Photo-Edit.heic", True),
+    ("Photo-Edit-2.heic", True),
+    ("Photo-Edit.heif", False),
+    ("Photo-Edit.HEIC", False),
+    ("Photo-Edit-1.heic", False),
+    ("Photo-Edit-02.heic", False),
+    ("Other-Edit.heic", False),
+    ("other/Photo-Edit.heic", False),
+])
+def test_import_heic_path_guards(tmp_path, relative, accepted):
+    root = tmp_path / str(uuid4())
+    (root / "import_requests").mkdir(parents=True)
+    (root / "import_receipts").mkdir()
+    job = _job(root, tmp_path / "Photo.CR3", 0)
+    path = tmp_path / relative
+    path.parent.mkdir(exist_ok=True)
+    path.touch()
+    # Exercise the plug-in's own checks even for requests Python would refuse to queue.
+    request = {
+        "request_id": uuid4().hex,
+        **{key: job[key] for key in ("session_id", "catalog_id", "photo_id", "index", "revision")},
+        "final_path": str(path),
+    }
+    (root / "import_requests" / f"{request['request_id']}.request").write_bytes(
+        delivery._request_payload(request)
+    )
+    host = _host(root, [job])
+    host.poll()
+    receipt = delivery.read_receipt(root, request)
+    assert receipt["ok"] is accepted
+    if accepted:
+        assert host.counts[str(path)] == 1
+        assert host.stacked[str(path)] == int(job["photo_id"])
+    else:
+        assert "Invalid delivery path" in receipt["error"]
+        assert host.counts[str(path)] is None
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Requires Apple ImageIO")
+def test_heic_delivery_and_overwrite(tmp_path):
+    from studio_backdrop.color import srgb
+
+    root = tmp_path / str(uuid4())
+    (root / "input").mkdir(parents=True)
+    source = tmp_path / "Photo.CR3"
+    source.write_bytes(b"original")
+    job = _job(root, source, 0)
+    job["export_settings"] = {"codec": "heic"}
+    master = Path(job["master"])
+    host = _host(root, [job])
+    previous = None
+    for revision, value in enumerate((10000, 50000), start=1):
+        tifffile.imwrite(master, np.full((64, 96, 3), value, dtype=np.uint16),
+                         photometric="rgb", iccprofile=srgb())
+        job["revision"] = revision
+        job["approved_master_sha256"] = delivery._digest(master)
+        final = delivery.publish(job, master)
+        assert final == tmp_path / "Photo-Edit.heic"
+        assert final.read_bytes() != previous
+        previous = final.read_bytes()
+        request = delivery.request_import(root, job, final)
+        host.poll()
+        receipt = delivery.read_receipt(root, request)
+        assert delivery.confirmed_import(root, job, receipt)
+        job["overwrite_receipt"] = receipt
+    assert host.counts[str(final)] == 1
+    assert source.read_bytes() == b"original"
+    assert not (tmp_path / "Photo-Edit-2.heic").exists()
 
 
 @pytest.fixture

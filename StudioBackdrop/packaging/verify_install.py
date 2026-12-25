@@ -11,6 +11,7 @@ import subprocess
 from StudioBackdrop.app import models, preflight
 from StudioBackdrop.app.general_remove import LAMA
 from StudioBackdrop.app.studio_select import assets
+from StudioBackdrop.packaging.check_codecs import check_codec_name, check_payload
 
 STUDIO = Path(__file__).resolve().parents[1]
 APP = "Light Work.app"
@@ -62,6 +63,7 @@ def verify_native(path):
         ["/usr/bin/otool", "-arch", "arm64", "-l", str(path)], text=True,
     )
     for reference in re.findall(r"^\s*(?:path|name) (.+?) \(offset \d+\)", commands, re.M):
+        check_codec_name(reference)
         if reference in {"@loader_path", "@executable_path"}:
             continue
         if not reference.startswith((
@@ -89,6 +91,7 @@ def verify_license_payload(app):
 
 def verify(root, *, release=False):
     root = root.resolve(strict=True)
+    check_payload(root)
     required_directories = [APP, PLUGIN, HELPER, "models"]
     if release:
         from StudioBackdrop.packaging.release_inputs import TARGET, verify_notices

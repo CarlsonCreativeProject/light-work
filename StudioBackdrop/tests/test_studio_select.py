@@ -1,10 +1,63 @@
 """Regression checks for the single automatic provider and cache boundary."""
+from io import BytesIO
+from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from StudioBackdrop.app import analysis, studio_select
+from StudioBackdrop.app import analysis, preflight, studio_select
+
+
+@pytest.mark.parametrize("failure", [None, "missing", "refused"])
+def test_frozen_mac_detector_requires_network_denial(tmp_path, monkeypatch, failure):
+    monkeypatch.setattr(studio_select.sys, "platform", "darwin")
+    monkeypatch.setattr(studio_select.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(preflight, "frozen_installation", lambda: tmp_path)
+    root, command = studio_select.resources()
+    helper = tmp_path / "LightworkVision/LightworkVision"
+    assert command == (helper,)
+    calls = []
+
+    def launch(args, **kwargs):
+        calls.append(args)
+        if failure == "missing":
+            raise FileNotFoundError("sandbox-exec")
+        return SimpleNamespace(
+            stdout=BytesIO(b"" if failure else b'"1.4.0"\n'),
+            poll=lambda: 71 if failure else 0,
+        )
+
+    monkeypatch.setattr(studio_select.subprocess, "Popen", launch)
+    if failure:
+        with pytest.raises(RuntimeError, match="network access blocked"):
+            studio_select.Detector(root, command, tmp_path)
+    else:
+        detector = studio_select.Detector(root, command, tmp_path)
+        assert detector.version == "1.4.0"
+        detector.close()
+    assert calls == [[
+        "/usr/bin/sandbox-exec", "-p",
+        '(version 1)\n(allow default)\n(deny network*)\n'
+        '(deny mach-lookup (global-name "com.apple.nsurlsessiond"))\n'
+        '(deny mach-lookup (global-name "com.apple.nsurlsessiond.privileged"))\n',
+        helper, tmp_path / "models",
+    ]]
+
+
+def test_frozen_detector_identity_checks_helper_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(studio_select.sys, "platform", "darwin")
+    monkeypatch.setattr(studio_select.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(preflight, "frozen_installation", lambda: tmp_path)
+    monkeypatch.setattr(studio_select, "assets", lambda root, manifest: {})
+    helper = tmp_path / "LightworkVision/LightworkVision"
+    with pytest.raises(ValueError, match="detector unavailable"):
+        studio_select.identity()
+    helper.parent.mkdir()
+    helper.write_bytes(b"detector")
+    _, identity = studio_select.identity()
+    assert dict(identity) == {helper.name: sha256(b"detector").hexdigest()}
 
 
 def test_selector_cache_namespace_and_override(tmp_path, monkeypatch):

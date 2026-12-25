@@ -22,6 +22,12 @@ NAME = "Studio Select v0.2"
 VERSION = (NAME, "v011", "MLX/Metal", "fp16/fp32", "fine", "overlap")
 PORTRAIT = "birefnet-portrait.onnx"
 POSE = "yolo11n-pose.onnx"
+_VISION_POLICY = """(version 1)
+(allow default)
+(deny network*)
+(deny mach-lookup (global-name "com.apple.nsurlsessiond"))
+(deny mach-lookup (global-name "com.apple.nsurlsessiond.privileged"))
+"""
 _lock = threading.Lock()
 _worker = None
 
@@ -69,16 +75,28 @@ def identity():
 class Detector(vision_bridge._Worker):
     def __init__(self, root, command, cache):
         self.lock = threading.Lock()
-        self.proc = subprocess.Popen(
-            [*command, root], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            env={**os.environ, "MPLCONFIGDIR": str(cache / "mpl"), "MPLBACKEND": "Agg",
-                 "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
-                 "PYINSTALLER_RESET_ENVIRONMENT": "1"},
-        )
+        # Keep the launcher out of resources() so identity() hashes only the helper.
+        restricted = sys.platform == "darwin" and getattr(sys, "frozen", False)
+        if restricted:
+            command = ("/usr/bin/sandbox-exec", "-p", _VISION_POLICY, *command)
+        self.proc = None
         try:
+            self.proc = subprocess.Popen(
+                [*command, root], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                env={**os.environ, "MPLCONFIGDIR": str(cache / "mpl"), "MPLBACKEND": "Agg",
+                     "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
+                     "PYINSTALLER_RESET_ENVIRONMENT": "1"},
+            )
             self.version = json.loads(self.proc.stdout.readline())
-        except Exception:
-            self.close()
+            if not isinstance(self.version, str) or not self.version:
+                raise ValueError("Invalid detector version.")
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            if self.proc is not None:
+                self.close()
+            if restricted:
+                raise RuntimeError(
+                    "Studio Select could not start the detector with network access blocked."
+                ) from error
             raise
 
     def close(self):

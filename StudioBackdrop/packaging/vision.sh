@@ -41,4 +41,6 @@ PYTHONPATH="$stage:$vision" "$python" -m PyInstaller --noconfirm \
     --add-binary "$stage/mediapipe/tasks/c/libmediapipe.dylib:mediapipe/tasks/c" \
     --exclude-module matplotlib --exclude-module PySide6 --exclude-module tkinter --exclude-module pytest \
     --exclude-module sounddevice --exclude-module IPython \
+    --exclude-module pillow_heif --exclude-module pyheif --exclude-module pyheif_pillow_opener \
+    --exclude-module heif --exclude-module libheif \
     "$engine/src/studio_backdrop/vision_bridge.py"

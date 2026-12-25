@@ -7,7 +7,7 @@ import pytest
 import tifffile
 from PIL import Image, ImageCms
 
-from StudioBackdrop.app import formats
+from StudioBackdrop.app import apple_imageio, formats
 
 
 @pytest.fixture
@@ -40,8 +40,10 @@ def master(tmp_path):
                              ("png", 16, "none", 90, ".png", True),
                              ("jpeg", 8, "none", 1, ".jpg", False),
                              ("jpeg", 8, "none", 100, ".jpg", False),
-                             ("heic", 8, "none", 90, ".heic", False),
                              ("avif", 8, "none", 90, ".avif", True),
+                             pytest.param("heic", 8, "none", 90, ".heic", False,
+                                          marks=pytest.mark.skipif(sys.platform != "darwin",
+                                                                   reason="Requires Apple ImageIO")),
                          ])
 def test_codecs(master, tmp_path, codec, bits, compression, quality, ext, lossless):
     path, pixels, profile = master
@@ -157,10 +159,70 @@ def test_jxl_requires_icc_support(master, tmp_path):
         formats.encode(master[0], {"codec": "jxl"}, tmp_path / "unavailable")
 
 
+def test_heic_unavailable_blocks_preview_and_encoding(master, tmp_path, monkeypatch):
+    monkeypatch.setattr(apple_imageio, "reason", lambda: "Apple ImageIO unavailable")
+    settings = {"codec": "heic"}
+    assert formats.unavailable_reason("heic") == "Apple ImageIO unavailable"
+    with pytest.raises(ValueError, match="ImageIO unavailable"):
+        formats.preview_sizes(master[0], settings)
+    with pytest.raises(ValueError, match="ImageIO unavailable"):
+        formats.encode(master[0], settings, tmp_path / "encoded")
+    assert not (tmp_path / "encoded").exists()
+
+
+def test_heic_uses_sanitized_tiff_for_preview_and_export(master, tmp_path, monkeypatch):
+    def encode(data):
+        with tifffile.TiffFile(io.BytesIO(data)) as tiff:
+            page = tiff.pages[0]
+            assert page.compression == 1 and page.bitspersample == 8
+            assert page.shape == (96, 64, 3)
+            assert page.tags[34675].value == formats._adobe_rgb()
+            assert page.tags[271].value == "Camera maker"
+            assert 274 not in page.tags and 700 not in page.tags
+        return b"native" + data
+
+    def decode(data):
+        assert data.startswith(b"native")
+        return data[len(b"native"):]
+
+    monkeypatch.setattr(apple_imageio, "reason", lambda: None)
+    monkeypatch.setattr(apple_imageio, "encode", encode)
+    monkeypatch.setattr(apple_imageio, "decode", decode)
+    settings = {"codec": "heic", "color_space": "adobe_rgb"}
+    out = formats.encode(master[0], settings, tmp_path / "encoded")
+    assert formats.preview_sizes(master[0], settings) == (((90, out.stat().st_size),), False)
+
+
+@pytest.mark.parametrize("failure", ["encode", "decode", "profile", "orientation", "multiple"])
+def test_heic_rejects_failed_or_unsafe_output(master, tmp_path, monkeypatch, failure):
+    def fail(data):
+        raise OSError("ImageIO failed")
+
+    def decode(data):
+        if failure == "decode":
+            return fail(data)
+        with Image.open(io.BytesIO(data)) as image:
+            frames = [image.copy()] if failure == "multiple" else []
+            exif = Image.Exif()
+            if failure == "orientation":
+                exif[274] = 6
+            output = io.BytesIO()
+            image.save(output, "TIFF", save_all=True, append_images=frames, exif=exif,
+                       icc_profile=None if failure == "profile" else image.info["icc_profile"])
+            return output.getvalue()
+
+    monkeypatch.setattr(apple_imageio, "reason", lambda: None)
+    monkeypatch.setattr(apple_imageio, "encode", fail if failure == "encode" else lambda data: data)
+    monkeypatch.setattr(apple_imageio, "decode", decode)
+    with pytest.raises((OSError, ValueError), match="ImageIO failed|did not match|single delivery"):
+        formats.encode(master[0], {"codec": "heic"}, tmp_path / "encoded")
+    assert not list((tmp_path / "encoded").iterdir())
+
+
 def test_host_compatibility_is_independent_of_encoder():
     assert formats.host_reason("tiff") is None
+    assert formats.host_reason("heic") is None
     assert formats.host_reason("avif")
-    assert formats.host_reason("heic")
     assert formats.host_reason("jxl")
 
 
@@ -267,7 +329,11 @@ def test_rename_reconciliation_rejects_unrelated_identical_file(tmp_path):
         delivery.verify_journal_file(record, final, stage)
 
 
-def test_tiff_retains_exif_capture_values_from_rendition(master, tmp_path):
+@pytest.mark.parametrize("codec", [
+    "tiff",
+    pytest.param("heic", marks=pytest.mark.skipif(sys.platform != "darwin", reason="Requires Apple ImageIO")),
+])
+def test_retains_exif_capture_values_from_rendition(master, tmp_path, codec):
     from PIL.TiffImagePlugin import IFDRational
 
     capture = tmp_path / "capture.jpg"
@@ -286,7 +352,13 @@ def test_tiff_retains_exif_capture_values_from_rendition(master, tmp_path):
     }
     exif[34665] = capture_tags
     Image.new("RGB", (96, 64)).save(capture, exif=exif)
-    encoded = formats.encode(master[0], {"capture_source": capture}, tmp_path / "encoded")
+    encoded = formats.encode(master[0], {"codec": codec, "capture_source": capture}, tmp_path / "encoded")
+    if codec == "heic":
+        _, _, orientation, observed = formats.inspect(encoded, codec)
+        assert orientation == 1 and observed[271] == "Camera maker"
+        assert 306 not in observed
+        assert {key: observed[key] for key in capture_tags} == capture_tags
+        return
     with Image.open(encoded) as image:
         observed = image.getexif()
         assert observed[271] == "Camera maker"
@@ -299,7 +371,7 @@ def test_tiff_retains_exif_capture_values_from_rendition(master, tmp_path):
 
 
 @pytest.mark.parametrize("invalid", [
-    "broken settings", {"codec": "unknown"}, {}, {"bits": 8},
+    "broken settings", {"codec": "heic", "bits": 16}, {"codec": "unknown"}, {}, {"bits": 8},
     {"codec": "png", "bits": 16, "compression": "lzw", "quality": 90},
 ])
 def test_invalid_saved_export_settings_require_an_explicit_format(tmp_path, qtbot, monkeypatch, invalid):

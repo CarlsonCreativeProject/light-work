@@ -102,3 +102,38 @@ def preflight(bundle: Path) -> dict:
     except (OSError, ValueError, TypeError, KeyError) as error:
         errors.append(f"Could not verify the offline model inventory. {error}")
     return {"ok": not errors, "errors": errors}
+
+
+def check_heic(report: dict) -> None:
+    """Exercise the installed export path with a synthetic, tagged working TIFF."""
+    from tempfile import TemporaryDirectory
+
+    report["heic"] = {"ok": False}
+    try:
+        import imagecodecs
+        import numpy as np
+        import tifffile
+
+        from . import formats
+
+        color = np.array([140, 91, 45], dtype=np.uint16)
+        pixels = np.broadcast_to(color * 257, (64, 96, 3))
+        profile = imagecodecs.cms_profile("srgb")
+        with TemporaryDirectory() as folder:
+            master = Path(folder) / "master.tif"
+            tifffile.imwrite(master, pixels, photometric="rgb", metadata=None, iccprofile=profile,
+                             extratags=[(271, "s", 0, "Light Work", False)])
+            output = formats.encode(master, {"codec": "heic", "color_space": "source"}, Path(folder))
+            size = output.stat().st_size
+            actual, icc, orientation, tags = formats.inspect(output, "heic")
+            if not size or actual.shape != pixels.shape or actual.dtype != np.uint8:
+                raise ValueError("Invalid size or RGB dimensions.")
+            if icc != profile or orientation != 1 or tags.get(271) != "Light Work":
+                raise ValueError("ICC profile or capture metadata changed.")
+            max_error = int(np.abs(actual.astype(np.int16) - color.astype(np.int16)).max())
+            if max_error > 8:
+                raise ValueError(f"Maximum RGB difference of {max_error} exceeds 8.")
+        report["heic"] = {"ok": True, "bytes": size, "shape": list(actual.shape), "max_rgb_error": max_error}
+    except Exception as error:
+        report["ok"] = False
+        report["errors"].append(f"HEIC export check failed. {error}")

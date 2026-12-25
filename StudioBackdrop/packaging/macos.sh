@@ -49,6 +49,7 @@ fi
 
 if [[ "$mode" == private-developer || "$mode" == rehearsal ]]; then
     bash "$studio/packaging/vision.sh" "$output"
+    "$studio/.venv/bin/python" -I -B -S "$studio/packaging/check_codecs.py" "$output/install"
     mkdir -p "$output/install/models"
     for file in birefnet-portrait.onnx yolo11n-pose.onnx hand_landmarker.task hair_segmenter.tflite; do
         source_model="$project/Code-Only-Method/studio-backdrop/models/$file"

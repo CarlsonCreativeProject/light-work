@@ -11,6 +11,25 @@ from PIL import Image, ImageCms
 from StudioBackdrop.app import formats
 
 
+@pytest.mark.parametrize("header", [
+    bytes.fromhex("00000001 6d646174 0000000000000014"),
+    bytes.fromhex("00000000 6d646174"),
+])
+def test_heic_preview_counts_media_without_extended_box_header(header):
+    sample = io.BytesIO(bytes.fromhex("0000000c 66747970 68656963") + header + b"data")
+    assert formats._payload_size(sample, "heic") == 4
+
+
+@pytest.mark.parametrize("header", [
+    bytes.fromhex("00000001 6d646174 00000000"),
+    bytes.fromhex("00000001 6d646174 000000000000000f"),
+    bytes.fromhex("00000001 6d646174 0000000000000020"),
+])
+def test_heic_preview_rejects_invalid_extended_box_size(header):
+    with pytest.raises(ValueError, match="Invalid image container"):
+        formats._payload_size(io.BytesIO(header), "heic")
+
+
 @pytest.fixture
 def master(tmp_path):
     path = tmp_path / "master.tif"

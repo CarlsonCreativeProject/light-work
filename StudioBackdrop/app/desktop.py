@@ -35,10 +35,13 @@ def main(argv=None):
     if argv and argv[0] == "--preflight":
         parser = argparse.ArgumentParser(description=preflight.__doc__)
         parser.add_argument("bundle", nargs="?", type=Path)
+        parser.add_argument("--check-heic", action="store_true", help="Test native HEIC export and readback.")
         args = parser.parse_args(argv[1:])
         if args.bundle is None and not getattr(sys, "frozen", False):
             parser.error("Supply an installation path when running from source.")
         report = preflight.preflight(args.bundle or preflight.frozen_installation())
+        if args.check_heic:
+            preflight.check_heic(report)
         print(json.dumps(report))
         return 0 if report["ok"] else 1
     parser = argparse.ArgumentParser(description=__doc__)

@@ -8,6 +8,10 @@ Light Work is a studio background editor for Lightroom Classic on Apple Silicon 
 
 When a verified beta is available, follow the [Mac installation and recovery guide](INSTALL.md). Begin with a disposable catalog and copies of your photos. Pay particular attention to hair, hands, cast shadows and faint marks in seamless paper. Compare at full resolution before approving.
 
+Light Work returns TIFF, JPEG, PNG and HEIC to Lightroom. On a supported Mac, choose **HEIC** in Export Settings for a compressed 8-bit photo. Light Work uses Apple ImageIO to write and reopen the file. Choose 16-bit TIFF for a lossless master. AVIF encoding remains separate from Lightroom delivery.
+
+See [photo processing and privacy](INSTALL.md#photo-processing-and-privacy) before testing. The packaged app restricts the detector’s network access. Running the Python source directly uses the SDK’s standard behavior.
+
 ## For developers
 
 1. Follow [Building Light Work](BUILDING.md) to prepare a Python 3.12 environment and run the source tests.

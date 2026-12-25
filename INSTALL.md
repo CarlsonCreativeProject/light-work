@@ -6,9 +6,13 @@ Light Work helps studio photographers clean up backgrounds while keeping control
 
 ## Before you start
 
-- You need an Apple Silicon Mac running macOS 27.0 or later and Adobe Lightroom Classic. The current MLX libraries target macOS 27.0. The app rehearsal ran on macOS 27.2.1. The two-photo Lightroom test used Lightroom Classic 16.0.1 on the previous build. This beta does not support Intel Macs or Windows.
+- You need an Apple Silicon Mac running macOS 27.0 or later and Adobe Lightroom Classic. The current MLX libraries target macOS 27.0. The app rehearsal ran on macOS 27.2.1. The three-photo rehearsal used Lightroom Classic 16.0.1 on build 35. This beta does not support Intel Macs or Windows.
 - Use a test catalog and copies of your photos. Start with a small batch. Full-resolution TIFFs, masks and revision history can use substantial disk space.
 - This beta has local signatures and no Apple notarization. macOS may block it and managed Macs may prevent installation. Read [Apple’s guidance](https://support.apple.com/en-us/102445). If you cannot verify the source or see a malware or damage warning, stop. Leave system protections enabled.
+
+## Photo processing and privacy
+
+Light Work analyzes photos locally. The [MediaPipe Tasks notice](https://pypi.org/project/mediapipe/#description) describes separate usage and performance reporting to Google. Starting with build 36, the packaged Mac app launches its hand and hair detector with direct network access blocked. If macOS cannot apply the restriction, automatic subject detection can fail. Keep the folder together and include the macOS version in any bug report. Never attach your photos or catalog to a public issue.
 
 ## Install
 

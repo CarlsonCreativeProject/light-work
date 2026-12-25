@@ -8,8 +8,58 @@ import sys
 
 import pytest
 
-from StudioBackdrop.packaging import release_inputs, verify_install
+from StudioBackdrop.packaging import check_codecs, release_inputs, verify_install
 from StudioBackdrop.app import models
+
+
+def test_desktop_manifest_uses_system_heic_and_retains_avif():
+    manifest = json.loads(models.COMPONENTS.read_text())
+    assert "AVIF" in manifest["encoders"]
+    assert manifest["encoders"]["HEIC"] == ["macOS ImageIO"]
+    for providers in manifest["encoders"].values():
+        for provider in providers:
+            check_codecs.check_codec_name(provider)
+    for item in manifest["dependencies"]:
+        check_codecs.check_codec_name(item["name"])
+    requirements = models.COMPONENTS.parents[1] / "requirements-desktop.txt"
+    for line in requirements.read_text().splitlines():
+        check_codecs.check_codec_name(line.partition("==")[0])
+
+
+@pytest.mark.parametrize("name", [
+    "Light Work.app/Contents/Frameworks/pillow_heif/_pillow_heif.so",
+    "Light Work.app/Contents/Frameworks/libheif.1.dylib",
+    "LightworkVision/_internal/libde265.0.dylib",
+    "LightworkVision/_internal/libx265.217.dylib",
+    "LightworkVision/_internal/imagecodecs/_heif.so",
+    "Light Work.app/Contents/Frameworks/PySide6/Qt/plugins/imageformats/libqmacheif.dylib",
+    "Light Work.app/Contents/Frameworks/PySide6/Qt/plugins/imageformats/libqheif.dylib",
+    "Light Work.app/Contents/Frameworks/PySide6/Qt/plugins/imageformats/libqmacheic.dylib",
+])
+def test_reject_stale_codec_in_either_bundle(tmp_path, name):
+    avif = tmp_path / "Light Work.app/Contents/Frameworks/libavif.dylib"
+    avif.parent.mkdir(parents=True)
+    avif.touch()
+    check_codecs.check_payload(tmp_path)
+    stale = tmp_path / name
+    stale.parent.mkdir(parents=True, exist_ok=True)
+    stale.touch()
+    with pytest.raises(ValueError, match="Forbidden codec"):
+        check_codecs.check_payload(tmp_path)
+
+
+@pytest.mark.parametrize("name", [
+    "Light Work.app/Contents/Frameworks/libavcodec.63.1.102.dylib",
+    "LightworkVision/_internal/libavformat.63.dylib",
+])
+def test_reject_ffmpeg_files_and_native_dependencies(tmp_path, name):
+    library = tmp_path / name
+    library.parent.mkdir(parents=True)
+    library.touch()
+    with pytest.raises(ValueError, match="still-image-only OpenCV"):
+        check_codecs.check_payload(tmp_path)
+    with pytest.raises(ValueError, match="still-image-only OpenCV"):
+        check_codecs.check_codec_name(f"@rpath/{library.name}")
 
 
 def test_provisioning_refuses_current_inventory_before_creating_output(tmp_path):

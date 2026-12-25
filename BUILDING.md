@@ -12,17 +12,32 @@ Use a separate wheel directory outside the checkout. The desktop and detector re
 engine="$PWD/Code-Only-Method/studio-backdrop"
 wheels="$(mktemp -d)"
 python3.12 -c 'import platform, sys; assert platform.machine() == "arm64" and sys.version_info[:3] == (3, 12, 16)'
-sed '/^-e /d' StudioBackdrop/requirements-desktop.txt > "$wheels/desktop.txt"
+sed '/^-e /d; /^opencv-contrib-python-headless==/d' StudioBackdrop/requirements-desktop.txt > "$wheels/desktop.txt"
 python3.12 -m pip download --only-binary=:all: -d "$wheels" \
   -r "$wheels/desktop.txt" 'setuptools==84.2.1' wheel \
   'pyinstaller==6.22.3' 'pyinstaller-hooks-contrib==2026.11'
 python3.12 -m pip download --only-binary=:all: -d "$wheels" \
-  -r "$engine/requirements-vision.txt" 'numpy==2.5.5' 'opencv-contrib-python==5.1.0.95'
+  -r "$engine/requirements-vision.txt" 'numpy==2.5.5'
+python3.12 -m pip download --only-binary=:all: -d "$wheels" 'cmake==3.31.10' 'ninja==1.13.0'
+curl --fail --location --output "$wheels/opencv.tar.gz" \
+  https://files.pythonhosted.org/packages/76/f7/52d9f0730e1e067461e6e91926d666b57ec8659ff530bf9e8a0bce309109/opencv_contrib_python_headless-5.1.0.95.tar.gz
 ```
 
 Alternatively, set `engine` as above and point `wheels` at a trusted, populated local directory. The development wheel collection is not a reviewed release lock. If a pinned version is unavailable for this platform, stop and resolve the dependency before continuing.
 
-## 2. Install offline
+## 2. Build still-image OpenCV and install offline
+
+Use the Apple command line developer tools. The [build script](StudioBackdrop/packaging/still_opencv.sh) checks the source digest, compiles the OpenCV modules needed for masks, subject detection, inpainting, contours, TIFF masks, JPEG and PNGs and [packages](StudioBackdrop/packaging/still_wheels.py) the same extension under the two distribution names expected by the engine and MediaPipe. The local version suffix identifies this restricted build. These wheels are for Light Work only. They omit video I/O, FFmpeg, unused contrib modules and GUI tools. The installer check rejects the FFmpeg libraries bundled with stock wheels. Pillow, imagecodecs and tifffile continue to handle the other delivery formats. AVIF uses AV1.
+
+```sh
+cvwork="$(mktemp -d)"
+python3.12 -m venv "$cvwork/tools"
+"$cvwork/tools/bin/python" -m pip install --no-index --find-links "$wheels" \
+  'numpy==2.5.5' 'cmake==3.31.10' 'ninja==1.13.0'
+PATH="$cvwork/tools/bin:$PATH" bash StudioBackdrop/packaging/still_opencv.sh \
+  "$cvwork/tools/bin/python" "$wheels/opencv.tar.gz" "$cvwork/build"
+cp "$cvwork/build/wheels/"*.whl "$wheels/"
+```
 
 Use fresh environments. The desktop requirements install the engine in editable mode. Installing it from the checkout keeps its default model paths valid. The detector environment contains MediaPipe and non-headless OpenCV. The desktop uses headless OpenCV, Qt and MLX.
 
@@ -36,7 +51,7 @@ vision="$engine/.venv-vision/bin/python"
 "$desktop" -m pip install --no-index --find-links "$wheels" --no-build-isolation \
   -r StudioBackdrop/requirements-desktop.txt
 "$vision" -m pip install --no-index --find-links "$wheels" \
-  -r "$engine/requirements-vision.txt" 'numpy==2.5.5' 'opencv-contrib-python==5.1.0.95'
+  -r "$engine/requirements-vision.txt" 'numpy==2.5.5' 'opencv-contrib-python==5.1.0.95+lightwork.3'
 "$desktop" -m pip check
 "$vision" -m pip check
 ```
@@ -69,6 +84,12 @@ QT_QPA_PLATFORM=offscreen "$desktop" -m pytest -q StudioBackdrop/tests
 
 Use a disposable catalog and copied photos. Check that no other enabled Light Work entry or saved launcher override points at an older installation. In **File → Plug-in Manager → Add**, select the checkout’s `StudioBackdrop/Lightwork.lrplugin`. The plug-in can launch the sibling `app/desktop.py` with `.venv/bin/python` from a fresh checkout. Select a copy and choose **Library → Plug-in Extras → Open in Light Work**. Review the result and confirm that approval and delivery create a separate output in the intended catalog.
 
+## Detector privacy during testing
+
+The packaged macOS app starts LightworkVision under a process-local network restriction. It requires the deprecated macOS utility `/usr/bin/sandbox-exec`. Missing support or an incompatible outer sandbox can prevent detector startup. The app never retries without the policy. Verify both the denial and a successful hand and hair run on each supported system. A nested sandbox can prevent that check. This is a beta compatibility constraint.
+
+Developer Python sessions and standalone helper launches bypass the packaged launcher. Read the [SDK notice](https://pypi.org/project/mediapipe/#description) before using them. Use synthetic inputs and a controlled network for detector testing.
+
 ## 5. Build an internal rehearsal
 
 Provision all six [model files](MODEL-FILES.md). The build needs macOS developer tools including `codesign`, `otool` and `lipo`. Use a fresh absolute path with room for the build, models and verification files. The following route requires a new sibling directory named `Rehearsal` for the optional internal image command.
@@ -76,8 +97,10 @@ Provision all six [model files](MODEL-FILES.md). The build needs macOS developer
 ```sh
 rehearsal="$(dirname "$PWD")/Rehearsal"
 STUDIO_BUILD_MODE=rehearsal bash StudioBackdrop/packaging/macos.sh "$rehearsal"
-"$rehearsal/install/Light Work.app/Contents/MacOS/Lightwork" --preflight
+"$rehearsal/install/Light Work.app/Contents/MacOS/Lightwork" --preflight --check-heic
 ```
+
+The optional `--check-heic` flag writes a synthetic test photo in temporary storage and checks the native ImageIO round trip. Look for `heic.ok` in its JSON output. Run this on a Mac with access to the system encoder. The ordinary startup check does no encoding.
 
 Keep the application, Lightroom plug-in, `LightworkVision` and `models` together. The app contains the project license, engine license and source notice under `Contents/Resources/Licenses`. The script verifies their contents and writes `fingerprint.json` outside it. Optional local image verification uses `hdiutil` to create, mount read-only, extract and eject an internal disk image. Run only after the rehearsal succeeds. The image builder puts the app’s `Lightwork.icns` on the draggable folder using a hidden Finder resource fork. It checks the icon on the mounted volume and the extracted copy, then compares the rest of the contents with the original installation. The signed app stays unchanged.
 

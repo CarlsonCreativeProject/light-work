@@ -15,6 +15,8 @@ from PIL import Image, TiffTags, features
 from PIL.TiffImagePlugin import ImageFileDirectory_v2
 from studio_backdrop import image_io
 
+from . import apple_imageio
+
 CODECS = {
     "tiff": ("TIFF", ".tif"),
     "jpeg": ("JPEG", ".jpg"),
@@ -23,7 +25,7 @@ CODECS = {
     "avif": ("AVIF", ".avif"),
     "jxl": ("JPEG XL", ".jxl"),
 }
-HOST_EXTENSIONS = {CODECS[key][1] for key in ("tiff", "jpeg", "png")}
+HOST_EXTENSIONS = {CODECS[key][1] for key in ("tiff", "jpeg", "png", "heic")}
 DEFAULT_JPEG_QUALITY = 80
 COLOR_SPACES = {
     "source": "Source ICC profile",
@@ -57,31 +59,23 @@ def _has_avif():
     return imagecodecs.AVIF.available and features.check("avif")
 
 
-def _heic_reason():
-    try:
-        import pillow_heif
-
-        info = pillow_heif.libheif_info()
-        if info["HEIF"] and info["decoders"]:
-            return None
-    except (ImportError, OSError, RuntimeError):
-        pass
-    return "HEIC requires an installed HEVC encoder and decoder."
-
-
 def host_reason(codec):
+    if codec not in CODECS:
+        return "Choose an available export format."
     if CODECS[codec][1] in HOST_EXTENSIONS:
         return None
     return f"{CODECS[codec][0]} import is not enabled without a verified Lightroom host configuration."
 
 
 def unavailable_reason(codec, *, compression="none", lightroom=False):
+    if codec not in CODECS:
+        return "Choose an available export format."
     if codec == "jxl":
         return "JPEG XL requires a verified encoder that embeds and reads back the ICC profile."
+    if codec == "heic" and (reason := apple_imageio.reason()):
+        return reason
     if codec == "avif" and not _has_avif():
         return "AVIF requires both an AVIF encoder and an independent reader."
-    if codec == "heic" and (reason := _heic_reason()):
-        return reason
     if codec == "jpeg" and not features.check("jpg"):
         return "JPEG support is missing from Pillow."
     if codec == "tiff" and compression == "lzw" and not imagecodecs.LZW.available:
@@ -92,7 +86,7 @@ def unavailable_reason(codec, *, compression="none", lightroom=False):
 def normalize(settings):
     codec = settings.get("codec", "tiff")
     if codec not in CODECS:
-        raise ValueError(f"Unknown delivery format {codec!r}.")
+        raise ValueError(f"Unknown delivery format {codec!r}. Choose an available export format.")
     depths = (8, 16) if codec in ("tiff", "png") else (8,)
     bits = settings.get("bits", depths[-1])
     compression = settings.get("compression", "none")
@@ -199,27 +193,27 @@ def _attach_tiff_exif(path, tags):
 
 def inspect(path, codec):
     """Reopen a single delivery and report native samples and embedded metadata."""
+    if codec not in CODECS:
+        raise ValueError(f"Unknown delivery format {codec!r}. Choose an available export format.")
     if codec == "heic":
-        import pillow_heif
-
-        heif = pillow_heif.open_heif(path, convert_hdr_to_8bit=False)
-        if len(heif) != 1:
-            raise ValueError("Expected a single HEIC image.")
-        im = heif.to_pillow()
-    else:
-        im = Image.open(path)
-    with im:
-        if codec != "heic" and im.format != CODECS[codec][0]:
+        path = BytesIO(apple_imageio.decode(path.read_bytes()))
+    with Image.open(path) as im:
+        expected_format = "TIFF" if codec == "heic" else CODECS[codec][0]
+        if im.format != expected_format:
             raise ValueError(f"Output is not {CODECS[codec][0]}.")
         if getattr(im, "n_frames", 1) != 1:
             raise ValueError("Expected a single delivery image.")
         exif = im.getexif()
-        orientation = (im.info.get("original_orientation") or 1) if codec == "heic" else exif.get(274, 1)
+        orientation = exif.get(274, 1)
         profile = im.info.get("icc_profile")
         tags = {**exif, **exif.get_ifd(34665)}
         if "xmp" in im.info:
             tags["xmp"] = im.info["xmp"]
-        if codec == "tiff":
+        if codec == "heic":
+            if im.mode != "RGB" or im.tag_v2.get(258) != (8, 8, 8):
+                raise ValueError("Expected an 8-bit RGB HEIC image.")
+            pixels = np.asarray(im)
+        elif codec == "tiff":
             pixels = tifffile.imread(path)
         elif codec == "png":
             raw = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_UNCHANGED)
@@ -256,22 +250,22 @@ def _write(path, pixels, profile, tags, settings):
         icc = image_io.chunk(b"iCCP", icc_name + b"\0\0" + zlib.compress(profile))
         exif = image_io.chunk(b"eXIf", _exif(tags)[6:]) if tags else b""
         path.write_bytes(data[:33] + icc + exif + data[33:])
+    elif codec == "heic":
+        # Supply only the oriented pixels, selected ICC and allowed capture tags.
+        with BytesIO() as tiff:
+            _write(tiff, pixels, profile, tags, {**settings, "codec": "tiff", "compression": "none"})
+            path.write_bytes(apple_imageio.encode(tiff.getvalue()))
     elif codec == "avif":
         # The identity matrix keeps RGB samples exact. This API exposes ICC but no EXIF.
         path.write_bytes(imagecodecs.avif_encode(
             pixels, level=100, pixelformat="yuv444", matrix="identity", iccprofile=profile,
         ))
-    else:
+    elif codec == "jpeg":
         with Image.fromarray(pixels) as image:
-            if codec == "jpeg":
-                image.save(path, "JPEG", quality=settings["quality"], subsampling=0,
-                           icc_profile=profile, exif=_exif(tags))
-            else:
-                import pillow_heif
-
-                pillow_heif.from_pillow(image).save(
-                    path, quality=-1, chroma="444", icc_profile=profile, exif=_exif(tags),
-                )
+            image.save(path, "JPEG", quality=settings["quality"], subsampling=0,
+                       icc_profile=profile, exif=_exif(tags))
+    else:
+        raise ValueError(f"Unknown delivery format {codec!r}. Choose an available export format.")
 
 
 def encode(master: Path, settings: dict, temp: Path) -> Path:
@@ -343,11 +337,23 @@ def _payload_size(buffer, codec):
                 payload += length + 12
             buffer.seek(length + 4, 1)
         else:
-            if length < 8:
+            # ImageIO can use a 64-bit size even for a small HEIC sample.
+            header_size = 8
+            if length == 1:
+                extended = buffer.read(8)
+                if len(extended) != 8:
+                    raise ValueError("Invalid image container.")
+                length = int.from_bytes(extended, "big")
+                header_size = 16
+            remaining = len(buffer.getbuffer()) - buffer.tell()
+            if length == 0 and header_size == 8:
+                length = remaining + header_size
+            data_size = length - header_size
+            if not 0 <= data_size <= remaining:
                 raise ValueError("Invalid image container.")
             if header[4:] == b"mdat":
-                payload += length - 8
-            buffer.seek(length - 8, 1)
+                payload += data_size
+            buffer.seek(data_size, 1)
     if not payload:
         raise ValueError("Missing compressed image data.")
     return payload

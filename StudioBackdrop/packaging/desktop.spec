@@ -74,6 +74,8 @@ else:
     raise SystemExit("Unknown Lightwork build mode.")
 
 def shipped_codec(name):
+    if name.partition(".")[2].lstrip("_").split(".")[0] in {"heif", "heic", "hevc", "x265"}:
+        return False
     return all(not part.startswith("test") and part != "__main__"
                for part in name.split("."))
 
@@ -88,8 +90,14 @@ analysis = Analysis(
     ],
     # PyMatting uses cached Numba functions that need their source paths.
     module_collection_mode={"pymatting": "py"},
-    excludes=["pytest", "pytest_qt", "lupa", "tkinter", "matplotlib", "IPython"],
+    excludes=["pytest", "pytest_qt", "lupa", "tkinter", "matplotlib", "IPython",
+              "pillow_heif", "pyheif", "pyheif_pillow_opener", "heif", "libheif"],
 )
+# Qt can decode HEIF through macOS even without a bundled libheif.
+analysis.binaries = [
+    entry for entry in analysis.binaries
+    if Path(entry[0]).name not in {"libqmacheif.dylib", "libqheif.dylib", "libqmacheic.dylib"}
+]
 pyz = PYZ(analysis.pure)
 icon = str(studio / "packaging" / "Lightwork.icns")
 exe_options = {}
