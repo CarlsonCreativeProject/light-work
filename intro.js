@@ -29,7 +29,7 @@
   reduced.addEventListener("change", finish);
 
   let interacted = false;
-  for (const event of ["focus", "pointerdown", "input"]) {
+  for (const event of ["focus", "input"]) {
     slider.addEventListener(event, () => {
       if (event === "input" && !frame.classList.contains("intro-running")) return;
       interacted = true;

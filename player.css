@@ -1,3 +1,16 @@
+.compare {
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The frame handles taps and drags. The range stays available to keyboards and VoiceOver. */
+.compare input { pointer-events: none; }
+.compare img { -webkit-user-drag: none; }
+.detail[data-phase="playing"] { cursor: default; }
+.demo-controls button, .scenes button, .intro-control { touch-action: manipulation; }
+
 .detail video {
   position: absolute;
   inset: 0;
@@ -55,6 +68,62 @@
 @media (max-width: 35rem) {
   .demo-controls { bottom: 8px; left: 8px; }
   .demo-controls button { padding-inline: 12px; font-size: 13px; }
+}
+
+@media (pointer: coarse) {
+  .compare { --handle: 44px; }
+  .tour select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: max(48px, 3rem);
+    font-size: max(16px, 1rem);
+    padding-right: var(--space-xl);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 16px;
+    background-position: right var(--space-md) center;
+  }
+  .light .tour select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23232323' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+@media (max-width: 46rem), (pointer: coarse) and (orientation: landscape) and (max-height: 32rem) {
+  .tour {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    gap: var(--space-sm);
+  }
+  .tour .detail { border-radius: var(--radius-card); }
+  .tour .tip { padding: 0; font-size: var(--text-md); }
+  .scenes { margin-block: var(--space-sm); }
+  .scenes strong { padding-inline: 0; }
+  .scenes:has(button) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--space-xs);
+    padding: var(--space-2xs);
+  }
+  .scenes:has(button:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .scenes button {
+    padding-inline: var(--space-2xs);
+    font-size: var(--text-sm);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .detail .label { left: var(--space-xs); }
+  .detail .label.right { left: auto; right: var(--space-xs); }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 32rem) {
+  .tour {
+    max-width: 136svh;
+    margin-inline: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -125,20 +125,20 @@ const examples = [
     "icon": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M7.6 11.7 15.8 3.4a1.45 1.45 0 0 1 2.1 2L9.7 13.8M7.6 11.7c-1.92-.24-3.35 1.06-3.47 2.59-.07.85-.4 1.31-1.32 1.91 2.9.57 5.95-.3 6.89-2.4Z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.72\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8 19.5h13m-10.7-2.3L8 19.5l2.3 2.3m8.4-4.6 2.3 2.3-2.3 2.3\"/>",
     "scenes": [
       {
-        "label": "Upper arm",
-        "tip": "Move the mask inward along the arm to exclude a thin strip of backdrop.",
-        "split": 47,
-        "before": "assets/demos/shift-arm-before.webp",
-        "after": "assets/demos/shift-arm-after.webp",
-        "video": "assets/demos/shift-arm.mp4"
-      },
-      {
         "label": "Hand",
         "tip": "Adjust the mask along the outside of the hand without moving the rest of the selection.",
         "split": 63,
         "before": "assets/demos/shift-hand-before.webp",
         "after": "assets/demos/shift-hand-after.webp",
         "video": "assets/demos/shift-hand.mp4"
+      },
+      {
+        "label": "Upper arm",
+        "tip": "Move the mask inward along the arm to exclude a thin strip of backdrop.",
+        "split": 47,
+        "before": "assets/demos/shift-arm-before.webp",
+        "after": "assets/demos/shift-arm-after.webp",
+        "video": "assets/demos/shift-arm.mp4"
       }
     ]
   },

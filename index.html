@@ -2,7 +2,7 @@
 <html lang="en" class="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Light Work for Mac | Studio retouching for Lightroom Classic</title>
   <meta name="description" content="Light Work 0.1.2 is a free, open-source studio retouching app and plug-in for Lightroom Classic on Apple Silicon Macs running macOS 15 or later.">
   <link rel="icon" href="assets/icon.png">
@@ -22,11 +22,18 @@
     <header class="container">
       <a class="brand" href="#top"><img src="assets/mark.png" width="34" height="34" alt="">Light Work</a>
       <nav aria-label="Main">
-        <a href="#tools">Tools</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#speed-title">Speed</a>
-        <a href="#faq">FAQ</a>
-        <a class="pill dark" href="https://github.com/CarlsonCreativeProject/light-work/releases" target="_blank" rel="noopener noreferrer" aria-label="Download Light Work on GitHub (opens in a new tab)">GitHub
+        <button hidden class="menu-toggle" type="button" aria-label="Section links" aria-expanded="false" aria-controls="section-links">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+        <div id="section-links">
+          <a href="#tools">Tools</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#speed-title">Speed</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="pill dark" href="https://github.com/CarlsonCreativeProject/light-work/releases" target="_blank" rel="noopener noreferrer" aria-label="Download Light Work on GitHub (opens in a new tab)"><span>GitHub</span>
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor">
             <path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.72-.49.06-.48.06-.48.8.06 1.22.82 1.22.82.71 1.22 1.86.87 2.31.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.7 7.7 0 0 1 4.02 0c1.52-1.03 2.19-.82 2.19-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.18c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/>
           </svg>

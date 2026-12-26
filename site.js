@@ -9,22 +9,56 @@ function connectComparison(frame) {
     slider.setAttribute("aria-valuetext", split + "% " + left + ", " + (100 - split) + "% " + right);
   }
 
+  let gesture;
   function move(event) {
-    const bounds = frame.getBoundingClientRect();
-    slider.value = Math.round(100 * (event.clientX - bounds.left) / bounds.width);
-    update();
+    const { left, width } = gesture.bounds;
+    slider.value = Math.round(100 * (event.clientX - left) / width);
+    slider.dispatchEvent(new Event("input"));
   }
 
   slider.addEventListener("input", update);
-  slider.addEventListener("pointerdown", event => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    slider.focus({ preventScroll: true });
-    slider.setPointerCapture(event.pointerId);
+  frame.addEventListener("pointerdown", event => {
+    if (!event.isPrimary) {
+      gesture = undefined;
+      return;
+    }
+    if (event.button !== 0 || event.target.closest("button") || frame.dataset.phase === "playing") return;
+    const touch = event.pointerType === "touch";
+    gesture = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      bounds: frame.getBoundingClientRect(),
+      dragging: !touch
+    };
+    frame.setPointerCapture(event.pointerId);
+    if (!touch) {
+      event.preventDefault();
+      slider.focus({ preventScroll: true });
+      move(event);
+    }
+  });
+  frame.addEventListener("pointermove", event => {
+    if (gesture?.id !== event.pointerId) return;
+    if (!gesture.dragging) {
+      const dx = Math.abs(event.clientX - gesture.x);
+      const dy = Math.abs(event.clientY - gesture.y);
+      if (Math.max(dx, dy) < 8) return;
+      if (dy >= dx) {
+        gesture = undefined;
+        return;
+      }
+      gesture.dragging = true;
+    }
     move(event);
   });
-  slider.addEventListener("pointermove", event => {
-    if (slider.hasPointerCapture(event.pointerId)) move(event);
+  frame.addEventListener("pointerup", event => {
+    if (gesture?.id !== event.pointerId) return;
+    move(event);
+    gesture = undefined;
+  });
+  frame.addEventListener("lostpointercapture", event => {
+    if (gesture?.id === event.pointerId) gesture = undefined;
   });
   update();
 }
@@ -177,12 +211,10 @@ function setupTour() {
     }
   });
   skip.addEventListener("click", compare);
-  for (const event of ["pointerdown", "keydown"]) {
-    slider.addEventListener(event, () => {
-      initial = false;
-      if (frame.dataset.phase === "playing") compare();
-    });
-  }
+  slider.addEventListener("keydown", () => {
+    initial = false;
+    if (frame.dataset.phase === "playing") compare();
+  });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) return;
     if (frame.dataset.phase === "playing") pause();
@@ -332,5 +364,30 @@ function setupWorkspace() {
   views.hidden = false;
 }
 
+function setupNavigation() {
+  const button = document.querySelector(".menu-toggle");
+  const links = document.querySelector("#section-links");
+  const compact = matchMedia("(max-width: 46rem)");
+  const close = () => button.setAttribute("aria-expanded", "false");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+  });
+  compact.addEventListener("change", close);
+  document.addEventListener("click", event => {
+    if (!button.contains(event.target)) close();
+  });
+  document.addEventListener("focusin", event => {
+    if (!button.contains(event.target) && !links.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      close();
+      button.focus();
+    }
+  });
+}
+
+setupNavigation();
 setupWorkspace();
 setupTour();
