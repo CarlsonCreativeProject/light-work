@@ -249,8 +249,6 @@ h1 span { color: var(--silver); }
   h1 br:last-of-type { display: none; }
   .hero .lead { font-size: 1.0625rem; line-height: 1.45; margin-block: var(--space-sm) var(--space-md); max-width: 36ch; }
   .hero .pill { min-height: 44px; padding-inline: var(--space-md); }
-  /* Reserve the height of the headline, controls and browser toolbar. */
-  .portrait { max-width: min(420px, max(164px, 68.875svh - 228px)); }
   .brand { font-size: 21px; }
   .sky { background: radial-gradient(ellipse 90% 44% at 50% 75%, var(--glow), transparent); }
   header { padding-block: max(var(--space-sm), env(safe-area-inset-top)) var(--space-sm); }
@@ -292,7 +290,13 @@ h1 span { color: var(--silver); }
 @media (max-width: 46rem) and (max-height: 45rem) {
   .hero { gap: var(--space-md); padding-top: var(--space-sm); }
   .hero .lead { font-size: 1rem; margin-block: var(--space-xs) var(--space-sm); }
-  .portrait { max-width: max(164px, 68.875svh - 217px); }
+}
+@media (max-width: 46rem) and (orientation: portrait) {
+  .hero { gap: var(--space-md); }
+  .hero > div:first-child { display: contents; }
+  .hero .portrait { grid-row: 2; max-width: min(78vw, 420px); }
+  .hero .lead { margin: 0; }
+  .hero .pill { justify-self: start; }
 }
 @media (orientation: landscape) and (max-height: 31rem) {
   header { padding-block: max(var(--space-xs), env(safe-area-inset-top)) var(--space-xs); }
