@@ -1,14 +1,18 @@
 # Light Work
 
-Light Work is a studio background editor for Lightroom Classic on Apple Silicon Macs. The 0.1.2 beta targets macOS 15.0 or later. Lightroom Classic integration on macOS 15 and 26 has not been tested live. Review a batch in Grid, refine a subject or backdrop in Retouch, then return approved edits to your catalog as separate files.
+Light Work is a studio background editor for Lightroom Classic. Review a batch in Grid, refine a subject or backdrop in Retouch, then return approved edits to your catalog as separate files.
 
-**Light Work 0.1.2 beta · build 43** includes all six models in one download. Developers who build from source supply the model files separately.
+Light Work requires an Apple silicon Mac with an M-series chip, macOS 15 Sequoia or newer and a compatible version of Adobe Lightroom Classic. Intel Macs, Windows and the cloud version of Lightroom are unsupported.
+
+We tested the standalone app in virtual machines running macOS 15.6.1 and 26.6.2. Live Lightroom Classic integration remains untested on both systems. The development Mac runs macOS 27.2.1.
+
+**Light Work 0.1.2 beta** includes all six models in one download. Developers who build from source supply the model files separately.
 
 ## For photographers
 
 Use the matching 0.1.2 disk image and follow the [Mac installation and recovery guide](INSTALL.md). Begin with a disposable catalog and copies of your photos. Pay particular attention to hair, hands, cast shadows and faint marks in seamless paper. Compare at full resolution before approving.
 
-Open **Help → Check for Updates…** to [check for new betas and manage signed updates](INSTALL.md#checking-for-updates). Install 0.1.2 manually if you have 0.1.0.
+Open **Help → Check for Updates…** to [check for new betas and manage signed updates](INSTALL.md#checking-for-updates). From 0.1.1, use the signed 85.4 MB update. From 0.1.0, install 0.1.2 manually with the full 1.48 GB disk image.
 
 Light Work returns TIFF, JPEG, PNG and HEIC to Lightroom. On a supported Mac, choose **HEIC** in Export Settings for a compressed 8-bit photo. Light Work uses Apple ImageIO to write and reopen the file. On macOS 15, ImageIO may use Apple’s [equivalent sRGB profile](StudioBackdrop/tools/export-settings/README.md). If verification fails with a custom source profile, choose sRGB or save a 16-bit TIFF. Choose 16-bit TIFF for a lossless master. AVIF encoding remains separate from Lightroom delivery.
 
@@ -16,15 +20,17 @@ See [photo processing and privacy](INSTALL.md#photo-processing-and-privacy) befo
 
 ## Matching source and downloads
 
-For a published build, look for v0.1.2 on [GitHub Releases](https://github.com/CarlsonCreativeProject/light-work/releases). Use `SHA256SUMS.txt` from the same release to check each download. To rebuild the app, use all three source archives listed below.
+Download [Light Work 0.1.2 on GitHub](https://github.com/CarlsonCreativeProject/light-work/releases/tag/v0.1.2). Use `SHA256SUMS.txt` from the same release to check each download. To rebuild the app, use all three source archives listed below.
 
 | File | Contents |
 | --- | --- |
-| `Light-Work-0.1.2.dmg` | Mac app, Lightroom plug-in, detector, six models and notices |
+| `Light-Work-0.1.2.dmg` | 1.48 GB disk image with the Mac app, Lightroom plug-in, detector, six models and notices |
+| `Light-Work-0.1.1-to-0.1.2.zip` | 85.4 MB incremental update from 0.1.1 |
+| `Light-Work-0.1.1-to-0.1.2.zip.sig` | Signature for the incremental update |
 | `Light-Work-0.1.2-source.tar.gz` | Full matching application, plug-in and engine source, tests, build scripts and input manifest |
 | `Light-Work-0.1.2-YOLO11n-pose-source.zip` | Pose checkpoint, Ultralytics source, training configuration and reconstructed export procedure |
 | `Light-Work-0.1.2-runtime-sources.tar.gz` | Runtime sources, notices, library replacement instructions, build inputs and the input restoration script |
-| `SHA256SUMS.txt` | SHA-256 checksums for the disk image and three source archives |
+| `SHA256SUMS.txt` | SHA-256 checksums for all six files above |
 
 See [building from the release archives](BUILDING.md#build-from-release-archives) and [third-party notices](THIRD-PARTY-NOTICES.md) for details.
 

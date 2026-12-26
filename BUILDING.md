@@ -1,8 +1,8 @@
 # Build Light Work 0.1.2
 
-Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The build host runs 27.2.1. The arm64 application targets macOS 15.0. Use the exact MLX and Metal wheels in the release manifest. A newer host can select variants that require a newer OS even at the same MLX version. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
+Use a fresh checkout on Apple silicon with macOS 27.0 or later and native arm64 CPython 3.12.16. The build host runs macOS 27.2.1. Light Work requires an Apple silicon Mac with an M-series chip, macOS 15 Sequoia or newer and a compatible version of Adobe Lightroom Classic. Intel Macs, Windows and the cloud version of Lightroom are unsupported. Use the exact MLX and Metal wheels in the release manifest. A newer host can select variants that require a newer OS even at the same MLX version. Run commands in the same shell from the directory containing `StudioBackdrop` and `Code-Only-Method`. The source tree includes the Lightroom plug-in, desktop, engine, tests and packaging code. Bring your own Python, dependencies, model files and test photos.
 
-**Scope.** The first five sections cover development and internal rehearsals. For the build 43 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
+**Scope.** The first five sections cover development and internal rehearsals. For the 0.1.2 release, follow [Build from release archives](#build-from-release-archives) instead. The Light Work source is AGPL-3.0-only. The [engine](Code-Only-Method/studio-backdrop/LICENSE) retains Apache-2.0. Dependencies, models and artwork keep their respective terms.
 
 ## 1. Prepare local dependencies
 
@@ -115,7 +115,7 @@ The image and its verification files are for internal testing only. The launcher
 
 ## Build from release archives
 
-These instructions describe the 0.1.2 build 43 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
+These instructions describe the 0.1.2 beta. Use the [matching source archives](README.md#matching-source-and-downloads) and a trusted native arm64 CPython 3.12.16 bootstrap on macOS 27.0 or later. Install the Apple command line developer tools. The release builder creates separate desktop and detector environments.
 
 ### Verify and unpack
 
@@ -174,6 +174,8 @@ PYTHONPATH="$source_root/Code-Only-Method/studio-backdrop/src" \
 The local image is `$work/image/Light-Work-0.1.2.dmg`. Its checksum verifies this build. Signing and image metadata can vary. For a downloaded image use the release’s `SHA256SUMS.txt`. Check the actual installer on a clean Mac, including offline startup, Lightroom delivery and session recovery. See [third-party notices](THIRD-PARTY-NOTICES.md#qt-and-library-replacement) for library replacements.
 
 ### Checking macOS 15 compatibility
+
+We tested the standalone app in virtual machines running macOS 15.6.1 and 26.6.2. Live Lightroom Classic integration remains untested on both systems. The development Mac runs macOS 27.2.1.
 
 The 0.1.2 release build uses the macOS 15 variants of MLX and MLX Metal 0.33.0 with PySide6 Essentials and Shiboken 6.11.3. The installer verifies the application minimum, each native arm64 load command and the MLX Metal shader targets on both the original installation and its extracted copy. Pip sees only the exact wheels listed for the current environment. A wheel filename alone cannot establish compatibility.
 

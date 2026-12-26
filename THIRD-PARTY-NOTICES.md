@@ -14,7 +14,7 @@ The source archive excludes model weights and third-party runtime binaries. The 
 
 ## Binary releases
 
-For the 0.1.2 build 43 beta, obtain the three [matching source archives](README.md#matching-source-and-downloads) alongside the disk image at no additional charge. The `Notices` folder beside the installed app contains the pinned credits, licenses and change records. The app’s `Contents/Resources/Licenses` directory contains both project licenses and this notice.
+For the 0.1.2 beta, obtain the three [matching source archives](README.md#matching-source-and-downloads) alongside the disk image at no additional charge. The `Notices` folder beside the installed app contains the pinned credits, licenses and change records. The app’s `Contents/Resources/Licenses` directory contains both project licenses and this notice.
 
 - `Light-Work-0.1.2-source.tar.gz` supplies the desktop app, Lightroom plug-in, engine and scripts used to build and install the app.
 - `Light-Work-0.1.2-YOLO11n-pose-source.zip` contains the original checkpoint, Ultralytics source archives, architecture and settings, credits, license and conversion instructions. See `YOLO-source/Architecture.md` and `YOLO-source/Export.md` in the extracted archive.
